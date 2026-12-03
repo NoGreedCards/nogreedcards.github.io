@@ -1,11 +1,11 @@
-// PREISE in Cent je Karte. Bestätigt am 10.11.2026, C/U am 10.11.2026 auf 0,8 ct erhöht.
+// PREISE in Cent je Karte. Bestätigt am 10.11.2026. Seit 03.12.2026: C/U 0,9 ct, unsortiert 0,8 ct.
 // Gleiche Werte stehen in der Preistabelle auf der Startseite.
 var NGC_PREISE = {
   MIN: 500,                         // Mindestmenge Bulk, alle Karten zusammen
-  cu: 0.8,                          // Common & Uncommon
+  cu: 0.9,                          // Common & Uncommon
   holo: 1.5, holoBonus: 2, holoAb: 500,
   ex: 25, exBonus: 35, exAb: 20,    // EX, V, GX, VMAX, ex unter 1 € Marktwert
-  un: 0.6,                          // unsortiert
+  un: 0.8,                          // unsortiert
   quote: 0.7                        // Einzelkarten: 70 % vom Cardmarket-Preis
 };
 function ngcNum(s){ var v=parseFloat(String(s).replace(/\./g,'').replace(',','.')); return isFinite(v)&&v>0?v:0; }
