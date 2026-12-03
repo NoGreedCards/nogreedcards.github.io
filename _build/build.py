@@ -477,9 +477,10 @@ ankauf = f'''<main>
             <small id="kw-hint">Ich schreibe dir von meiner Geschäftsnummer. Fotos von Karten kannst du mir dort direkt schicken.</small>
           </div>
           <div class="row2">
-            <label class="f" id="f-tel"><span>WhatsApp-Nummer <em class="opt-tag" id="tel-tag" hidden>(optional)</em></span><input id="tel" name="whatsapp" type="tel" autocomplete="tel" placeholder="z. B. 0151 23456789"><span class="err" id="err-tel" hidden>Bitte gib deine WhatsApp-Nummer an.</span></label>
-            <label class="f" id="f-mail"><span>E-Mail <em class="opt-tag" id="mail-tag">(optional, für den Ankaufbeleg)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige E-Mail an.</span></label>
+            <label class="f" id="f-tel"><span>WhatsApp-Nummer <em class="opt-tag">(optional)</em></span><input id="tel" name="whatsapp" type="tel" autocomplete="tel" placeholder="z. B. 0151 23456789"><span class="err" id="err-tel" hidden>Bitte prüf deine WhatsApp-Nummer.</span></label>
+            <label class="f" id="f-mail"><span>E-Mail <em class="opt-tag">(optional)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige E-Mail an.</span></label>
           </div>
+          <div class="f" id="f-kontakt"><small>Eins von beiden reicht. Mit E-Mail bekommst du den Ankaufbeleg auch per E-Mail.</small><span class="err" id="err-kontakt" hidden>Bitte gib eine WhatsApp-Nummer oder eine E-Mail an.</span></div>
           <label class="f"><span>Wie hast du von mir gehört? <em class="opt-tag">(optional)</em></span>
             <select id="quelle" name="quelle">
               <option value="">Bitte wählen</option>
@@ -615,11 +616,9 @@ ankauf_js = read("prices.js") + r"""
   function kontaktweg(){ var r=form.querySelector('input[name="kontaktweg"]:checked'); return r?r.value:'WhatsApp'; }
   function setKontakt(){
     var wa=kontaktweg()==='WhatsApp';
-    $('tel-tag').hidden=wa;
-    $('mail-tag').hidden=!wa;
     $('kw-hint').textContent = wa ? 'Ich schreibe dir von meiner Geschäftsnummer. Fotos von Karten kannst du mir dort direkt schicken.'
                                   : 'Du bekommst Angebot, Versandadresse und Ankaufbeleg per E-Mail.';
-    flag('f-tel','err-tel',false); flag('f-mail','err-mail',false);
+    flag('f-tel','err-tel',false); flag('f-mail','err-mail',false); $('err-kontakt').hidden=true;
   }
   form.querySelectorAll('input[name="kontaktweg"]').forEach(function(r){ r.addEventListener('change', setKontakt); });
   setKontakt();
@@ -632,11 +631,18 @@ ankauf_js = read("prices.js") + r"""
     chk('f-name','err-name',!$('name').value.trim(),'name');
     var kw=kontaktweg(), mailV=$('mail').value.trim(), telV=$('tel').value.replace(/[^0-9]/g,'');
     var mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailV);
-    chk('f-tel','err-tel', kw==='WhatsApp' ? telV.length<8 : (telV.length>0 && telV.length<8),'tel');
-    chk('f-mail','err-mail', kw==='E-Mail' ? !mailOk : (mailV.length>0 && !mailOk),'mail');
+    // Beide Felder optional, aber mindestens eins muss ausgefüllt sein
+    var keins = !telV.length && !mailV.length;
+    $('err-kontakt').hidden = !keins;
+    if (keins){ bad=true; $('f-tel').classList.add('bad'); $('f-mail').classList.add('bad'); if(!first) first=$(kw==='E-Mail'?'mail':'tel'); }
+    else { chk('f-tel','err-tel', telV.length>0 && telV.length<8,'tel');
+           chk('f-mail','err-mail', mailV.length>0 && !mailOk,'mail'); }
     $('err-ok').hidden = $('ok-18').checked && $('ok-agb').checked;
     if (!$('err-ok').hidden){ bad=true; if(!first) first=$('ok-18'); }
     if (bad){ first.focus(); return; }
+    // Gewählter Weg ohne Angabe: auf den ausgefüllten Weg umstellen
+    if (kw==='WhatsApp' && !telV.length) form.querySelector('input[name="kontaktweg"][value="E-Mail"]').checked=true;
+    if (kw==='E-Mail' && !mailV.length) form.querySelector('input[name="kontaktweg"][value="WhatsApp"]').checked=true;
 
     var d=new Date(), pad=function(x){return String(x).padStart(2,'0');};
     var id='NGC-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
