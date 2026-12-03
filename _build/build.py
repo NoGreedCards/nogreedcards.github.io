@@ -416,12 +416,12 @@ ankauf = f'''<main>
             <small>Unsicher? <a href="index.html#sortieren" style="color:var(--gold-soft)">So sortierst du in 10 Minuten</a>. Grob schätzen reicht: ein voller Schuhkarton sind etwa 800 bis 1.000 Karten.</small>
           </div>
           <div class="row3" id="grp-sorted">
-            <label class="f"><span>Common &amp; Uncommon</span><input id="cu" name="common_uncommon" type="text" inputmode="numeric" placeholder="z. B. 1.500" autocomplete="off"><small>0,8 ct je Karte</small></label>
+            <label class="f"><span>Common &amp; Uncommon</span><input id="cu" name="common_uncommon" type="text" inputmode="numeric" placeholder="z. B. 1.500" autocomplete="off"><small>0,9 ct je Karte</small></label>
             <label class="f"><span>Holo &amp; Reverse</span><input id="holo" name="holo_reverse" type="text" inputmode="numeric" placeholder="z. B. 400" autocomplete="off"><small>1,5 ct, ab 500: 2 ct</small></label>
             <label class="f"><span>EX, V, GX, ex</span><input id="ex" name="ex_v_gx" type="text" inputmode="numeric" placeholder="z. B. 10" autocomplete="off"><small>25 ct, ab 20: 35 ct</small></label>
           </div>
           <div id="grp-un" hidden>
-            <label class="f"><span>Anzahl, alles gemischt</span><input id="un" name="unsortiert" type="text" inputmode="numeric" placeholder="z. B. 2.000" autocomplete="off"><small>0,6 ct je Karte</small></label>
+            <label class="f"><span>Anzahl, alles gemischt</span><input id="un" name="unsortiert" type="text" inputmode="numeric" placeholder="z. B. 2.000" autocomplete="off"><small>0,8 ct je Karte</small></label>
           </div>
           <div class="f" id="f-menge"><span class="err" id="err-menge" hidden>Ich kaufe Bulk ab 500 Karten an.</span></div>
           <label class="check"><input type="checkbox" name="energien" value="ja"><span>Ich schicke auch Basis-Energien mit (kostenlos, ich nehme sie gern).</span></label>
@@ -814,7 +814,7 @@ ablauf = f'''<main>
       <div class="wrap">
         <div class="sec-head"><div class="eyebrow">Häufige Fragen</div><h2>Noch Fragen?</h2></div>
         <div style="max-width:780px">
-          <details><summary>Muss ich meine Karten vorher sortieren?</summary><p>Nein. Dann wählst du im Formular „Unsortiert“ und bekommst 6 € je 1.000 Karten. Sortiert bekommst du mehr, <a href="index.html#sortieren" style="color:var(--gold-soft)">so geht es in 10 Minuten</a>.</p></details>
+          <details><summary>Muss ich meine Karten vorher sortieren?</summary><p>Nein. Dann wählst du im Formular „Unsortiert“ und bekommst 8 € je 1.000 Karten. Sortiert bekommst du mehr, <a href="index.html#sortieren" style="color:var(--gold-soft)">so geht es in 10 Minuten</a>.</p></details>
           <details><summary>Wie schätze ich die Anzahl?</summary><p>100 Karten wiegen etwa 180 g. Ein voller Schuhkarton sind ungefähr 800 bis 1.000 Karten. Beispiele, was ein Karton bringt, findest du unter <a href="bulk-wert.html" style="color:var(--gold-soft)">Was ist mein Bulk wert?</a></p></details>
           <details><summary>Kaufst du auch englische oder japanische Karten?</summary><p>Englische ja. Bei anderen Sprachen schreib es bitte in die Nachricht, dann mache ich ein eigenes Angebot.</p></details>
           <details><summary>Was ist mit Karten in Sammelalben?</summary><p>Bitte nimm sie vorher heraus. Alben und Hüllen kann ich nicht mit ankaufen.</p></details>
