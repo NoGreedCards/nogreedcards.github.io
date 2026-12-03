@@ -3,12 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ankauf-Anfrage · NoGreedCards</title>
-<meta name="description" content="Verkauf deinen Pokémon-Bulk oder deine Einzelkarten an NoGreedCards: Anfrage in 2 Minuten.">
+<title>Pokémon Karten verkaufen: Ankauf-Anfrage · NoGreedCards</title>
+<meta name="description" content="Verkauf deinen Pokémon-Bulk oder deine Einzelkarten an NoGreedCards: Schätzung sofort, Anfrage in 2 Minuten, Ankauf per Post.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#181121">
+<link rel="canonical" href="https://www.nogreedcards.de/ankauf.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoGreedCards">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Pokémon Karten verkaufen: Ankauf-Anfrage · NoGreedCards">
+<meta property="og:description" content="Verkauf deinen Pokémon-Bulk oder deine Einzelkarten an NoGreedCards: Schätzung sofort, Anfrage in 2 Minuten, Ankauf per Post.">
+<meta property="og:url" content="https://www.nogreedcards.de/ankauf.html">
+<meta property="og:image" content="https://www.nogreedcards.de/ngc-logo.png">
+<script data-goatcounter="https://nogreedcards.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-standard-normal.woff2) format("woff2")}
@@ -272,6 +281,8 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .summary div{display:flex;justify-content:space-between;gap:16px;padding-block:10px;border-bottom:1px dashed var(--line-soft);font-size:15px}
 .summary dt{color:var(--muted)}
 .summary dd{margin:0;text-align:right;font-family:var(--font-mono);font-size:14px;overflow-wrap:anywhere}
+.summary.nums dd{white-space:nowrap}
+.dd-sub{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
 .callout{border:1px solid color-mix(in srgb, var(--warn) 50%, transparent);background:color-mix(in srgb, var(--warn) 9%, transparent);border-radius:var(--r);padding:16px 18px;font-size:15px}
 .callout b{color:var(--fg)}
 
@@ -403,13 +414,135 @@ footer nav a,footer a{display:inline-block;padding-block:6px}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .btn:hover,.shop:hover,.btn:active{transform:none}
 }
+/* ===== Glas-Optik wie die Turnierseite, Farben der Ankaufseite (Vorschlag 23.11.2026) ===== */
+:root{
+  --glass-line:rgba(255,255,255,.18); --glass-2:rgba(255,255,255,.11);
+  --r-xl:32px; --r-lg:24px; --r:24px;
+  --violet:#7a52c7;   /* Lila aus dem Grund, nur für die Farbflächen dahinter */
+}
+body{position:relative;overflow-x:hidden;background:var(--bg)}
+body::before{display:none}
+::selection{background:rgba(217,181,99,.45);color:#fff}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:8px}
+
+/* weiche Farbflächen hinter dem Glas */
+.orbs{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:radial-gradient(1200px 800px at 50% -10%, #241634, var(--bg) 70%)}
+.orbs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;animation:drift 22s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:min(560px,120vw);aspect-ratio:1;left:-200px;top:40px;background:var(--gold);opacity:.32}
+.orbs i:nth-child(2){width:min(620px,130vw);aspect-ratio:1;right:-220px;top:-160px;background:var(--violet)}
+.orbs i:nth-child(3){width:min(480px,110vw);aspect-ratio:1;right:-140px;top:34%;background:#b8913f;opacity:.22;animation-delay:-4s}
+.orbs i:nth-child(4){width:min(520px,120vw);aspect-ratio:1;left:-160px;top:58%;background:var(--violet);opacity:.3;animation-delay:-12s}
+.orbs i:nth-child(5){width:min(520px,120vw);aspect-ratio:1;right:-180px;top:82%;background:var(--gold);opacity:.2;animation-delay:-8s}
+@keyframes drift{to{transform:translate3d(40px,30px,0) scale(1.08)}}
+
+/* Glas-Flächen: alle Karten der Seite */
+.receipt,.path,.card,.score,.ebay-box,.mini-score,.shop,fieldset,.tab,.ticket,.trustband .who,.promise,.glass{
+  position:relative;isolation:isolate;
+  background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 55%,rgba(255,255,255,.07));
+  border:1px solid var(--glass-line);border-radius:var(--r-xl);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 24px 60px -28px rgba(6,3,14,.8)}
+.receipt::before,.path::before,.card::before,.score::before,.ebay-box::before,.shop::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 38%)}
+.receipt::after{display:none}
+.card,.mini-score,.tab,fieldset{border-radius:var(--r-lg)}
+.receipt{padding:clamp(22px,3vw,30px)}
+.path,.ebay-box,.shop{padding:clamp(22px,3.4vw,34px)}
+.mini-score:hover,.score:hover,.shop:hover{border-color:color-mix(in srgb, var(--gold) 60%, transparent)}
+.shop:hover{transform:translateY(-2px)}
+.sort-grid .card{transition:transform .2s ease-out, border-color .2s}
+.sort-grid .card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
+
+/* Vertrauensleiste: einzelne Glas-Chips statt Linie */
+.trustband{border-top:0;padding-block:12px 28px}
+.trustband .who{padding:14px 18px;border-radius:var(--r-lg)}
+.promise{border-left:1px solid var(--glass-line);padding:14px 18px;border-radius:var(--r-lg)}
+.avatar{background:radial-gradient(circle at 32% 26%,#fff3d1 0%,#f0dba8 30%,#d9b563 62%,#a9822f 100%);color:#2a1d06;border:2px solid #fff;
+  box-shadow:inset 0 -4px 8px rgba(120,86,20,.45),0 8px 18px -8px rgba(217,181,99,.8)}
+
+/* Felder in Glas */
+.field,.f input,.f select,.f textarea{background:rgba(10,6,18,.45);border-color:rgba(255,255,255,.16);border-radius:14px}
+.receipt-flat{background:rgba(10,6,18,.35);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:none;backdrop-filter:none}
+.receipt-head,.receipt-total,.rates td,.shop li,.score-link,.summary div{border-color:rgba(255,255,255,.12)}
+.opt > span{border-radius:999px;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+.opt input:checked + span{background:linear-gradient(165deg,rgba(240,219,168,.28),rgba(217,181,99,.18));border-color:rgba(240,219,168,.7);color:#fff}
+
+/* Kopfzeile als schwebende Glas-Pille */
+header{position:sticky;top:max(12px, env(safe-area-inset-top));z-index:10;margin:12px auto 0;width:min(1120px,100% - 40px);
+  border:1px solid var(--glass-line);border-radius:999px;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 55%,rgba(255,255,255,.08));
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 20px 50px -26px rgba(6,3,14,.85)}
+header .wrap.bar{width:auto;max-width:none;padding:8px 8px 8px 12px}
+.brand img{width:36px;height:36px;flex-shrink:0}
+.brand-name{font-stretch:118%;letter-spacing:.02em}
+nav{gap:6px}
+nav a.nav-link{padding:10px 12px;border-radius:999px;transition:color .15s, background .15s}
+nav a.nav-link:hover{background:var(--glass-2);color:#fff}
+
+/* Knöpfe: Gel-Optik wie auf der Turnierseite, in Gold */
+.btn{font-weight:700;padding:13px 22px;transition:transform .15s ease-out, filter .15s ease-out, background .15s}
+.btn-gold{color:#2a1d06;background:linear-gradient(165deg,#fff3d1 0%,#f0dba8 38%,#d9b563 74%,#b8913f 100%);border-color:rgba(255,255,255,.6);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(150,110,30,.55),0 10px 24px -10px rgba(217,181,99,.85)}
+.btn-gold:hover{background:linear-gradient(165deg,#fff3d1 0%,#f0dba8 38%,#d9b563 74%,#b8913f 100%);filter:brightness(1.06)}
+.btn-line{color:#fff;background:var(--glass-2);border-color:var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn-line:hover{background:rgba(255,255,255,.18);border-color:var(--glass-line)}
+.btn:active{transform:scale(.98)}
+.btn-sm{padding:9px 16px}
+
+/* Kopfbereich */
+.hero{padding-block:clamp(56px,9vw,104px) 40px}
+.hero > div:first-child > .eyebrow:first-child{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;width:max-content;max-width:100%;
+  color:var(--gold-soft);background:rgba(217,181,99,.14);border:1px solid rgba(240,219,168,.35)}
+.hero > div:first-child > .eyebrow:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.hero h1{font-stretch:120%;line-height:1.02;margin-top:18px}
+.hero h1 em{background:linear-gradient(120deg,#fff3d1,var(--gold) 45%,#c9a14e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big,.score-num,.receipt-total b{background:linear-gradient(120deg,#fff3d1,var(--gold) 55%,#c9a14e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score-num.ph{color:var(--muted);background:none}
+
+/* Abschnitte ohne harte Bänder */
+.band{background:transparent;border-block:0}
+.tear{border-top:1px solid rgba(255,255,255,.1)}
+section{padding-block:clamp(40px,7vw,80px)}
+
+/* Ablauf: runde Nummern wie die Season-Leiste */
+.steps{border-top:0;gap:12px;margin-top:28px}
+.steps li{padding:20px;border-radius:var(--r-lg);border:1px solid var(--glass-line);background:rgba(255,255,255,.05);grid-template-columns:auto;gap:8px}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#2a1d06;
+  background:linear-gradient(160deg,#fff3d1,#d9b563);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.steps li:last-child::before{color:#0b2a18;background:linear-gradient(160deg,#c8ffe0,#39d47c)}
+
+/* Zitate */
+.quotes .quote{border-left:0;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.chip{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+.chip-gold{border-color:rgba(240,219,168,.45);background:rgba(217,181,99,.14);color:var(--gold-soft)}
+
+/* Fußzeile als Glas-Leiste */
+footer{border-top:0;background:transparent;padding-block:16px 48px}
+footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;border-radius:var(--r-lg);border:1px solid var(--glass-line);
+  background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+
+@media (max-width:720px){ header{width:calc(100% - 24px)} footer .foot{width:calc(100% - 24px)} }
+@media (prefers-reduced-motion: reduce){ .orbs i{animation:none} .btn:hover,.shop:hover,.sort-grid .card:hover{transform:none} }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .receipt,.path,.card,.score,.ebay-box,.mini-score,.shop,fieldset,.tab,.ticket,header,footer .foot{background:rgba(36,24,52,.94)} }
+
+/* Ablauf-Seite: Zeitleiste mit Gel-Nummern */
+.t-num{border:2px solid #fff;color:#2a1d06;font-weight:600;background:radial-gradient(circle at 32% 26%,#fff3d1 0%,#f0dba8 30%,#d9b563 62%,#a9822f 100%);
+  box-shadow:inset 0 -4px 8px rgba(120,86,20,.45),0 8px 18px -8px rgba(217,181,99,.8)}
+.timeline > li::before{border-left:2px solid rgba(255,255,255,.12)}
+.chip-gold,.t-meta .chip{backdrop-filter:blur(8px)}
 </style>
 </head>
 <body>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <header>
   <div class="wrap bar">
     <a href="index.html" class="brand" aria-label="NoGreedCards Startseite">
-      <span class="seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <img src="ngc-logo.png" alt="" width="36" height="36">
       <span class="brand-name">NOGREEDCARDS</span>
     </a>
     <nav aria-label="Hauptnavigation">
@@ -516,9 +649,24 @@ footer nav a,footer a{display:inline-block;padding-block:6px}
             <small id="kw-hint">Ich schreibe dir von meiner Geschäftsnummer. Fotos von Karten kannst du mir dort direkt schicken.</small>
           </div>
           <div class="row2">
-            <label class="f" id="f-tel"><span>WhatsApp-Nummer <em class="opt-tag" id="tel-tag" hidden>(optional)</em></span><input id="tel" name="whatsapp" type="tel" autocomplete="tel" placeholder="z. B. 0151 23456789"><span class="err" id="err-tel" hidden>Bitte gib deine WhatsApp-Nummer an.</span></label>
-            <label class="f" id="f-mail"><span><span class="nobr">E-Mail</span> <em class="opt-tag" id="mail-tag">(optional, für den Ankaufbeleg)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige <span class="nobr">E-Mail</span> an.</span></label>
+            <label class="f" id="f-tel"><span>WhatsApp-Nummer <em class="opt-tag">(optional)</em></span><input id="tel" name="whatsapp" type="tel" autocomplete="tel" placeholder="z. B. 0151 23456789"><span class="err" id="err-tel" hidden>Bitte prüf deine WhatsApp-Nummer.</span></label>
+            <label class="f" id="f-mail"><span><span class="nobr">E-Mail</span> <em class="opt-tag">(optional)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige <span class="nobr">E-Mail</span> an.</span></label>
           </div>
+          <div class="f" id="f-kontakt"><small>Eins von beiden reicht. Mit <span class="nobr">E-Mail</span> bekommst du den Ankaufbeleg auch per <span class="nobr">E-Mail</span>.</small><span class="err" id="err-kontakt" hidden>Bitte gib eine WhatsApp-Nummer oder eine <span class="nobr">E-Mail</span> an.</span></div>
+          <label class="f"><span>Wie hast du von mir gehört? <em class="opt-tag">(optional)</em></span>
+            <select id="quelle" name="quelle">
+              <option value="">Bitte wählen</option>
+              <option>Google oder andere Suche</option>
+              <option>Instagram</option>
+              <option>Kleinanzeigen</option>
+              <option>Zettel in einer Bestellung (eBay oder Cardmarket)</option>
+              <option>Turnier oder Laden</option>
+              <option>YouTube</option>
+              <option>WhatsApp-Gruppe</option>
+              <option>Freunde oder Familie</option>
+              <option>Anderes</option>
+            </select>
+          </label>
           <label class="f"><span>Nachricht (optional)</span><textarea id="nachricht" name="nachricht" style="min-height:90px;font-family:var(--font-body)"></textarea></label>
           <label class="check"><input type="checkbox" id="ok-18" name="volljaehrig"><span>Ich bin mindestens 18 Jahre alt oder meine Eltern sind einverstanden.</span></label>
           <label class="check"><input type="checkbox" id="ok-agb" name="bedingungen"><span>Ich habe die <a href="ablauf.html#bedingungen" style="color:var(--gold-soft)">Ankaufbedingungen</a> und die <a href="datenschutz.html" style="color:var(--gold-soft)">Datenschutzerklärung</a> gelesen.</span></label>
@@ -554,6 +702,7 @@ footer nav a,footer a{display:inline-block;padding-block:6px}
     </div>
     <nav aria-label="Fußzeile">
       <a href="ablauf.html">Ankauf</a>
+      <a href="bulk-wert.html">Was ist mein Bulk wert?</a>
       <a href="versand.html">Versand</a>
       <a href="https://www.youtube.com/@NoGreedCollector" target="_blank" rel="noopener">YouTube</a>
       <a href="turniere.html">Turniere</a>
@@ -684,11 +833,9 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
   function kontaktweg(){ var r=form.querySelector('input[name="kontaktweg"]:checked'); return r?r.value:'WhatsApp'; }
   function setKontakt(){
     var wa=kontaktweg()==='WhatsApp';
-    $('tel-tag').hidden=wa;
-    $('mail-tag').hidden=!wa;
     $('kw-hint').textContent = wa ? 'Ich schreibe dir von meiner Geschäftsnummer. Fotos von Karten kannst du mir dort direkt schicken.'
                                   : 'Du bekommst Angebot, Versandadresse und Ankaufbeleg per E-Mail.';
-    flag('f-tel','err-tel',false); flag('f-mail','err-mail',false);
+    flag('f-tel','err-tel',false); flag('f-mail','err-mail',false); $('err-kontakt').hidden=true;
   }
   form.querySelectorAll('input[name="kontaktweg"]').forEach(function(r){ r.addEventListener('change', setKontakt); });
   setKontakt();
@@ -701,11 +848,18 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
     chk('f-name','err-name',!$('name').value.trim(),'name');
     var kw=kontaktweg(), mailV=$('mail').value.trim(), telV=$('tel').value.replace(/[^0-9]/g,'');
     var mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailV);
-    chk('f-tel','err-tel', kw==='WhatsApp' ? telV.length<8 : (telV.length>0 && telV.length<8),'tel');
-    chk('f-mail','err-mail', kw==='E-Mail' ? !mailOk : (mailV.length>0 && !mailOk),'mail');
+    // Beide Felder optional, aber mindestens eins muss ausgefüllt sein
+    var keins = !telV.length && !mailV.length;
+    $('err-kontakt').hidden = !keins;
+    if (keins){ bad=true; $('f-tel').classList.add('bad'); $('f-mail').classList.add('bad'); if(!first) first=$(kw==='E-Mail'?'mail':'tel'); }
+    else { chk('f-tel','err-tel', telV.length>0 && telV.length<8,'tel');
+           chk('f-mail','err-mail', mailV.length>0 && !mailOk,'mail'); }
     $('err-ok').hidden = $('ok-18').checked && $('ok-agb').checked;
     if (!$('err-ok').hidden){ bad=true; if(!first) first=$('ok-18'); }
     if (bad){ first.focus(); return; }
+    // Gewählter Weg ohne Angabe: auf den ausgefüllten Weg umstellen
+    if (kw==='WhatsApp' && !telV.length) form.querySelector('input[name="kontaktweg"][value="E-Mail"]').checked=true;
+    if (kw==='E-Mail' && !mailV.length) form.querySelector('input[name="kontaktweg"][value="WhatsApp"]').checked=true;
 
     var d=new Date(), pad=function(x){return String(x).padStart(2,'0');};
     var id='NGC-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
