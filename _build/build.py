@@ -312,7 +312,7 @@ SITE = "https://www.nogreedcards.de/"
 
 # Besucherzählung mit GoatCounter (ohne Cookies, keine IP-Speicherung).
 # Code des GoatCounter-Kontos eintragen, z. B. "nogreedcards". Leer = keine Zählung.
-GC_CODE = os.environ.get("NGC_GC_CODE", "")  # z. B. "nogreedcards"
+GC_CODE = os.environ.get("NGC_GC_CODE", "nogreedcards")
 def analytics():
     if not GC_CODE: return ""
     return f'<script data-goatcounter="https://{GC_CODE}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
