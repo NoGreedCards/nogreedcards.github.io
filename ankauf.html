@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ankauf-Anfrage · NoGreedCards</title>
-<meta name="description" content="Verkauf deinen Pokémon-Bulk oder deine Einzelkarten an NoGreedCards: Anfrage in 2 Minuten.">
+<title>Pokémon Karten verkaufen: Ankauf-Anfrage · NoGreedCards</title>
+<meta name="description" content="Verkauf deinen Pokémon-Bulk oder deine Einzelkarten an NoGreedCards: Schätzung sofort, Anfrage in 2 Minuten, Ankauf per Post.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#181121">
+<link rel="canonical" href="https://www.nogreedcards.de/ankauf.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoGreedCards">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Pokémon Karten verkaufen: Ankauf-Anfrage · NoGreedCards">
+<meta property="og:description" content="Verkauf deinen Pokémon-Bulk oder deine Einzelkarten an NoGreedCards: Schätzung sofort, Anfrage in 2 Minuten, Ankauf per Post.">
+<meta property="og:url" content="https://www.nogreedcards.de/ankauf.html">
+<meta property="og:image" content="https://www.nogreedcards.de/ngc-logo.png">
 <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-standard-normal.woff2) format("woff2")}
@@ -272,6 +280,8 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .summary div{display:flex;justify-content:space-between;gap:16px;padding-block:10px;border-bottom:1px dashed var(--line-soft);font-size:15px}
 .summary dt{color:var(--muted)}
 .summary dd{margin:0;text-align:right;font-family:var(--font-mono);font-size:14px;overflow-wrap:anywhere}
+.summary.nums dd{white-space:nowrap}
+.dd-sub{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
 .callout{border:1px solid color-mix(in srgb, var(--warn) 50%, transparent);background:color-mix(in srgb, var(--warn) 9%, transparent);border-radius:var(--r);padding:16px 18px;font-size:15px}
 .callout b{color:var(--fg)}
 
@@ -638,9 +648,24 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
             <small id="kw-hint">Ich schreibe dir von meiner Geschäftsnummer. Fotos von Karten kannst du mir dort direkt schicken.</small>
           </div>
           <div class="row2">
-            <label class="f" id="f-tel"><span>WhatsApp-Nummer <em class="opt-tag" id="tel-tag" hidden>(optional)</em></span><input id="tel" name="whatsapp" type="tel" autocomplete="tel" placeholder="z. B. 0151 23456789"><span class="err" id="err-tel" hidden>Bitte gib deine WhatsApp-Nummer an.</span></label>
-            <label class="f" id="f-mail"><span><span class="nobr">E-Mail</span> <em class="opt-tag" id="mail-tag">(optional, für den Ankaufbeleg)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige <span class="nobr">E-Mail</span> an.</span></label>
+            <label class="f" id="f-tel"><span>WhatsApp-Nummer <em class="opt-tag">(optional)</em></span><input id="tel" name="whatsapp" type="tel" autocomplete="tel" placeholder="z. B. 0151 23456789"><span class="err" id="err-tel" hidden>Bitte prüf deine WhatsApp-Nummer.</span></label>
+            <label class="f" id="f-mail"><span><span class="nobr">E-Mail</span> <em class="opt-tag">(optional)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige <span class="nobr">E-Mail</span> an.</span></label>
           </div>
+          <div class="f" id="f-kontakt"><small>Eins von beiden reicht. Mit <span class="nobr">E-Mail</span> bekommst du den Ankaufbeleg auch per <span class="nobr">E-Mail</span>.</small><span class="err" id="err-kontakt" hidden>Bitte gib eine WhatsApp-Nummer oder eine <span class="nobr">E-Mail</span> an.</span></div>
+          <label class="f"><span>Wie hast du von mir gehört? <em class="opt-tag">(optional)</em></span>
+            <select id="quelle" name="quelle">
+              <option value="">Bitte wählen</option>
+              <option>Google oder andere Suche</option>
+              <option>Instagram</option>
+              <option>Kleinanzeigen</option>
+              <option>Zettel in einer Bestellung (eBay oder Cardmarket)</option>
+              <option>Turnier oder Laden</option>
+              <option>YouTube</option>
+              <option>WhatsApp-Gruppe</option>
+              <option>Freunde oder Familie</option>
+              <option>Anderes</option>
+            </select>
+          </label>
           <label class="f"><span>Nachricht (optional)</span><textarea id="nachricht" name="nachricht" style="min-height:90px;font-family:var(--font-body)"></textarea></label>
           <label class="check"><input type="checkbox" id="ok-18" name="volljaehrig"><span>Ich bin mindestens 18 Jahre alt oder meine Eltern sind einverstanden.</span></label>
           <label class="check"><input type="checkbox" id="ok-agb" name="bedingungen"><span>Ich habe die <a href="ablauf.html#bedingungen" style="color:var(--gold-soft)">Ankaufbedingungen</a> und die <a href="datenschutz.html" style="color:var(--gold-soft)">Datenschutzerklärung</a> gelesen.</span></label>
@@ -676,6 +701,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
     </div>
     <nav aria-label="Fußzeile">
       <a href="ablauf.html">Ankauf</a>
+      <a href="bulk-wert.html">Was ist mein Bulk wert?</a>
       <a href="versand.html">Versand</a>
       <a href="https://www.youtube.com/@NoGreedCollector" target="_blank" rel="noopener">YouTube</a>
       <a href="turniere.html">Turniere</a>
@@ -806,11 +832,9 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
   function kontaktweg(){ var r=form.querySelector('input[name="kontaktweg"]:checked'); return r?r.value:'WhatsApp'; }
   function setKontakt(){
     var wa=kontaktweg()==='WhatsApp';
-    $('tel-tag').hidden=wa;
-    $('mail-tag').hidden=!wa;
     $('kw-hint').textContent = wa ? 'Ich schreibe dir von meiner Geschäftsnummer. Fotos von Karten kannst du mir dort direkt schicken.'
                                   : 'Du bekommst Angebot, Versandadresse und Ankaufbeleg per E-Mail.';
-    flag('f-tel','err-tel',false); flag('f-mail','err-mail',false);
+    flag('f-tel','err-tel',false); flag('f-mail','err-mail',false); $('err-kontakt').hidden=true;
   }
   form.querySelectorAll('input[name="kontaktweg"]').forEach(function(r){ r.addEventListener('change', setKontakt); });
   setKontakt();
@@ -823,11 +847,18 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
     chk('f-name','err-name',!$('name').value.trim(),'name');
     var kw=kontaktweg(), mailV=$('mail').value.trim(), telV=$('tel').value.replace(/[^0-9]/g,'');
     var mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailV);
-    chk('f-tel','err-tel', kw==='WhatsApp' ? telV.length<8 : (telV.length>0 && telV.length<8),'tel');
-    chk('f-mail','err-mail', kw==='E-Mail' ? !mailOk : (mailV.length>0 && !mailOk),'mail');
+    // Beide Felder optional, aber mindestens eins muss ausgefüllt sein
+    var keins = !telV.length && !mailV.length;
+    $('err-kontakt').hidden = !keins;
+    if (keins){ bad=true; $('f-tel').classList.add('bad'); $('f-mail').classList.add('bad'); if(!first) first=$(kw==='E-Mail'?'mail':'tel'); }
+    else { chk('f-tel','err-tel', telV.length>0 && telV.length<8,'tel');
+           chk('f-mail','err-mail', mailV.length>0 && !mailOk,'mail'); }
     $('err-ok').hidden = $('ok-18').checked && $('ok-agb').checked;
     if (!$('err-ok').hidden){ bad=true; if(!first) first=$('ok-18'); }
     if (bad){ first.focus(); return; }
+    // Gewählter Weg ohne Angabe: auf den ausgefüllten Weg umstellen
+    if (kw==='WhatsApp' && !telV.length) form.querySelector('input[name="kontaktweg"][value="E-Mail"]').checked=true;
+    if (kw==='E-Mail' && !mailV.length) form.querySelector('input[name="kontaktweg"][value="WhatsApp"]').checked=true;
 
     var d=new Date(), pad=function(x){return String(x).padStart(2,'0');};
     var id='NGC-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();

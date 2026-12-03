@@ -98,6 +98,8 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .summary div{display:flex;justify-content:space-between;gap:16px;padding-block:10px;border-bottom:1px dashed var(--line-soft);font-size:15px}
 .summary dt{color:var(--muted)}
 .summary dd{margin:0;text-align:right;font-family:var(--font-mono);font-size:14px;overflow-wrap:anywhere}
+.summary.nums dd{white-space:nowrap}
+.dd-sub{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
 .callout{border:1px solid color-mix(in srgb, var(--warn) 50%, transparent);background:color-mix(in srgb, var(--warn) 9%, transparent);border-radius:var(--r);padding:16px 18px;font-size:15px}
 .callout b{color:var(--fg)}
 
@@ -272,6 +274,7 @@ FOOTER = '''<footer>
     </div>
     <nav aria-label="Fußzeile">
       <a href="ablauf.html">Ankauf</a>
+      <a href="bulk-wert.html">Was ist mein Bulk wert?</a>
       <a href="versand.html">Versand</a>
       <a href="https://www.youtube.com/@NoGreedCollector" target="_blank" rel="noopener">YouTube</a>
       <a href="turniere.html">Turniere</a>
@@ -305,16 +308,38 @@ def typo(html):
     """Geschützte Leerzeichen und Umbruchschutz (deutsche Detailtypografie), nur im sichtbaren Text."""
     return "".join(part if _SKIP.fullmatch(part) else _typo_text(part) for part in _SKIP.split(html))
 
+SITE = "https://www.nogreedcards.de/"
+
+# Besucherzählung mit GoatCounter (ohne Cookies, keine IP-Speicherung).
+# Code des GoatCounter-Kontos eintragen, z. B. "nogreedcards". Leer = keine Zählung.
+GC_CODE = os.environ.get("NGC_GC_CODE", "")  # z. B. "nogreedcards"
+def analytics():
+    if not GC_CODE: return ""
+    return f'<script data-goatcounter="https://{GC_CODE}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
+
+def meta_tags(name, title, desc, jsonld=""):
+    url = SITE + ("" if name == "index.html" else name)
+    return (f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="website">\n'
+            f'<meta property="og:site_name" content="NoGreedCards">\n'
+            f'<meta property="og:locale" content="de_DE">\n'
+            f'<meta property="og:title" content="{title}">\n'
+            f'<meta property="og:description" content="{desc}">\n'
+            f'<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:image" content="{SITE}ngc-logo.png">\n'
+            + (f'<script type="application/ld+json">{jsonld}</script>\n' if jsonld else "")
+            + analytics())
+
 ORBS = '<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'
 
-def page(name, title, desc, cur, body, script=""):
+def page(name, title, desc, cur, body, script="", jsonld=""):
     head = f'''<title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#181121">
-{FONTS}
+{meta_tags(name, title, desc, jsonld)}{FONTS}
 <style>{FONT_CSS}{CSS}</style>
 '''
     content = ORBS + typo(f"{header(cur)}\n{body}\n{FOOTER}\n") + (f"<script>{script}</script>\n" if script else "")
@@ -342,9 +367,19 @@ landing = landing.replace(old_steps, '''      <ol class="steps" aria-label="So l
       </ol>
       <p style="margin-top:24px"><a href="ablauf.html" style="color:var(--gold-soft)">Alle Schritte und Ankaufbedingungen ansehen →</a></p>''')
 assert landing.count("kontakt.html") == 0
-page("index.html", "NoGreedCards",
-     "NoGreedCards aus dem Saarland kauft deine Pokémon-Sammlung und deinen Bulk zu festen Preisen und Einzelkarten zu 70 % des Cardmarket-Preises.",
-     "", landing, read("prices.js") + read("landing.js"))
+import json
+ORG_LD = json.dumps({
+    "@context": "https://schema.org", "@type": "Organization",
+    "name": "NoGreedCards", "url": SITE, "logo": SITE + "ngc-logo.png",
+    "email": "nogreedtcg@gmail.com",
+    "description": "Ankauf von Pokémon-Karten: Bulk zu festen Preisen, Einzelkarten zu 70 % des Cardmarket-Preises. Aus dem Saarland, Ankauf per Post.",
+    "areaServed": [{"@type": "State", "name": "Saarland"}, {"@type": "Country", "name": "Deutschland"}],
+    "knowsAbout": ["Pokémon-Sammelkarten", "Bulk-Ankauf"],
+    "sameAs": ["https://www.youtube.com/@NoGreedCollector"]
+}, ensure_ascii=False)
+page("index.html", "Pokémon Karten verkaufen im Saarland: Bulk-Ankauf · NoGreedCards",
+     "Pokémon-Karten verkaufen: NoGreedCards aus dem Saarland kauft deinen Bulk ab 500 Karten zu festen Preisen und Einzelkarten zu 70 % des Cardmarket-Preises. Ankauf per Post.",
+     "", landing, read("prices.js") + read("landing.js"), ORG_LD)
 
 # ---------------- Anfrage ----------------
 ankauf = f'''<main>
@@ -442,9 +477,24 @@ ankauf = f'''<main>
             <small id="kw-hint">Ich schreibe dir von meiner Geschäftsnummer. Fotos von Karten kannst du mir dort direkt schicken.</small>
           </div>
           <div class="row2">
-            <label class="f" id="f-tel"><span>WhatsApp-Nummer <em class="opt-tag" id="tel-tag" hidden>(optional)</em></span><input id="tel" name="whatsapp" type="tel" autocomplete="tel" placeholder="z. B. 0151 23456789"><span class="err" id="err-tel" hidden>Bitte gib deine WhatsApp-Nummer an.</span></label>
-            <label class="f" id="f-mail"><span>E-Mail <em class="opt-tag" id="mail-tag">(optional, für den Ankaufbeleg)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige E-Mail an.</span></label>
+            <label class="f" id="f-tel"><span>WhatsApp-Nummer <em class="opt-tag">(optional)</em></span><input id="tel" name="whatsapp" type="tel" autocomplete="tel" placeholder="z. B. 0151 23456789"><span class="err" id="err-tel" hidden>Bitte prüf deine WhatsApp-Nummer.</span></label>
+            <label class="f" id="f-mail"><span>E-Mail <em class="opt-tag">(optional)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige E-Mail an.</span></label>
           </div>
+          <div class="f" id="f-kontakt"><small>Eins von beiden reicht. Mit E-Mail bekommst du den Ankaufbeleg auch per E-Mail.</small><span class="err" id="err-kontakt" hidden>Bitte gib eine WhatsApp-Nummer oder eine E-Mail an.</span></div>
+          <label class="f"><span>Wie hast du von mir gehört? <em class="opt-tag">(optional)</em></span>
+            <select id="quelle" name="quelle">
+              <option value="">Bitte wählen</option>
+              <option>Google oder andere Suche</option>
+              <option>Instagram</option>
+              <option>Kleinanzeigen</option>
+              <option>Zettel in einer Bestellung (eBay oder Cardmarket)</option>
+              <option>Turnier oder Laden</option>
+              <option>YouTube</option>
+              <option>WhatsApp-Gruppe</option>
+              <option>Freunde oder Familie</option>
+              <option>Anderes</option>
+            </select>
+          </label>
           <label class="f"><span>Nachricht (optional)</span><textarea id="nachricht" name="nachricht" style="min-height:90px;font-family:var(--font-body)"></textarea></label>
           <label class="check"><input type="checkbox" id="ok-18" name="volljaehrig"><span>Ich bin mindestens 18 Jahre alt oder meine Eltern sind einverstanden.</span></label>
           <label class="check"><input type="checkbox" id="ok-agb" name="bedingungen"><span>Ich habe die <a href="ablauf.html#bedingungen" style="color:var(--gold-soft)">Ankaufbedingungen</a> und die <a href="datenschutz.html" style="color:var(--gold-soft)">Datenschutzerklärung</a> gelesen.</span></label>
@@ -566,11 +616,9 @@ ankauf_js = read("prices.js") + r"""
   function kontaktweg(){ var r=form.querySelector('input[name="kontaktweg"]:checked'); return r?r.value:'WhatsApp'; }
   function setKontakt(){
     var wa=kontaktweg()==='WhatsApp';
-    $('tel-tag').hidden=wa;
-    $('mail-tag').hidden=!wa;
     $('kw-hint').textContent = wa ? 'Ich schreibe dir von meiner Geschäftsnummer. Fotos von Karten kannst du mir dort direkt schicken.'
                                   : 'Du bekommst Angebot, Versandadresse und Ankaufbeleg per E-Mail.';
-    flag('f-tel','err-tel',false); flag('f-mail','err-mail',false);
+    flag('f-tel','err-tel',false); flag('f-mail','err-mail',false); $('err-kontakt').hidden=true;
   }
   form.querySelectorAll('input[name="kontaktweg"]').forEach(function(r){ r.addEventListener('change', setKontakt); });
   setKontakt();
@@ -583,11 +631,18 @@ ankauf_js = read("prices.js") + r"""
     chk('f-name','err-name',!$('name').value.trim(),'name');
     var kw=kontaktweg(), mailV=$('mail').value.trim(), telV=$('tel').value.replace(/[^0-9]/g,'');
     var mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailV);
-    chk('f-tel','err-tel', kw==='WhatsApp' ? telV.length<8 : (telV.length>0 && telV.length<8),'tel');
-    chk('f-mail','err-mail', kw==='E-Mail' ? !mailOk : (mailV.length>0 && !mailOk),'mail');
+    // Beide Felder optional, aber mindestens eins muss ausgefüllt sein
+    var keins = !telV.length && !mailV.length;
+    $('err-kontakt').hidden = !keins;
+    if (keins){ bad=true; $('f-tel').classList.add('bad'); $('f-mail').classList.add('bad'); if(!first) first=$(kw==='E-Mail'?'mail':'tel'); }
+    else { chk('f-tel','err-tel', telV.length>0 && telV.length<8,'tel');
+           chk('f-mail','err-mail', mailV.length>0 && !mailOk,'mail'); }
     $('err-ok').hidden = $('ok-18').checked && $('ok-agb').checked;
     if (!$('err-ok').hidden){ bad=true; if(!first) first=$('ok-18'); }
     if (bad){ first.focus(); return; }
+    // Gewählter Weg ohne Angabe: auf den ausgefüllten Weg umstellen
+    if (kw==='WhatsApp' && !telV.length) form.querySelector('input[name="kontaktweg"][value="E-Mail"]').checked=true;
+    if (kw==='E-Mail' && !mailV.length) form.querySelector('input[name="kontaktweg"][value="WhatsApp"]').checked=true;
 
     var d=new Date(), pad=function(x){return String(x).padStart(2,'0');};
     var id='NGC-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
@@ -611,7 +666,7 @@ ankauf_js = read("prices.js") + r"""
   window.addEventListener('hashchange', function(){ setMode(modeAusHash()); });
 })();
 """
-page("ankauf.html", "Ankauf-Anfrage · NoGreedCards", "Verkauf deinen Pokémon-Bulk oder deine Einzelkarten an NoGreedCards: Anfrage in 2 Minuten.", "", ankauf, ankauf_js)
+page("ankauf.html", "Pokémon Karten verkaufen: Ankauf-Anfrage · NoGreedCards", "Verkauf deinen Pokémon-Bulk oder deine Einzelkarten an NoGreedCards: Schätzung sofort, Anfrage in 2 Minuten, Ankauf per Post.", "", ankauf, ankauf_js)
 
 # ---------------- Danke ----------------
 danke = f'''<main>
@@ -705,7 +760,7 @@ versand = f'''<main>
     </div>
   </div>
 </main>'''
-page("versand.html", "Versand · NoGreedCards", "So verpackst du deine Karten für den Ankauf bei NoGreedCards.", "", versand)
+page("versand.html", "Pokémon-Karten verschicken: Versand · NoGreedCards", "So verpackst und verschickst du deine Pokémon-Karten für den Ankauf bei NoGreedCards.", "", versand)
 
 # ---------------- Ablauf + Bedingungen + FAQ ----------------
 ablauf = f'''<main>
@@ -760,7 +815,7 @@ ablauf = f'''<main>
         <div class="sec-head"><div class="eyebrow">Häufige Fragen</div><h2>Noch Fragen?</h2></div>
         <div style="max-width:780px">
           <details><summary>Muss ich meine Karten vorher sortieren?</summary><p>Nein. Dann wählst du im Formular „Unsortiert“ und bekommst 6 € je 1.000 Karten. Sortiert bekommst du mehr, <a href="index.html#sortieren" style="color:var(--gold-soft)">so geht es in 10 Minuten</a>.</p></details>
-          <details><summary>Wie schätze ich die Anzahl?</summary><p>100 Karten wiegen etwa 180 g. Ein voller Schuhkarton sind ungefähr 800 bis 1.000 Karten.</p></details>
+          <details><summary>Wie schätze ich die Anzahl?</summary><p>100 Karten wiegen etwa 180 g. Ein voller Schuhkarton sind ungefähr 800 bis 1.000 Karten. Beispiele, was ein Karton bringt, findest du unter <a href="bulk-wert.html" style="color:var(--gold-soft)">Was ist mein Bulk wert?</a></p></details>
           <details><summary>Kaufst du auch englische oder japanische Karten?</summary><p>Englische ja. Bei anderen Sprachen schreib es bitte in die Nachricht, dann mache ich ein eigenes Angebot.</p></details>
           <details><summary>Was ist mit Karten in Sammelalben?</summary><p>Bitte nimm sie vorher heraus. Alben und Hüllen kann ich nicht mit ankaufen.</p></details>
           <details><summary>Warum WhatsApp?</summary><p>Weil es schneller geht. Du kannst mir Fotos deiner Karten direkt schicken, und Rückfragen sind in einer Minute geklärt. Wer lieber nicht chattet, wählt im Formular E-Mail.</p></details>
@@ -770,7 +825,107 @@ ablauf = f'''<main>
     </section>
   </div>
 </main>'''
-page("ablauf.html", "So läuft der Ankauf · NoGreedCards", "Ablauf, Ankaufbedingungen und häufige Fragen zum Kartenankauf bei NoGreedCards.", "ablauf", ablauf)
+page("ablauf.html", "Pokémon-Karten-Ankauf: Ablauf und Bedingungen · NoGreedCards", "So verkaufst du Pokémon-Karten an NoGreedCards: Ablauf in 5 Schritten, Ankaufbedingungen und häufige Fragen.", "ablauf", ablauf)
+
+# ---------------- Was ist mein Bulk wert? ----------------
+_pj = read("prices.js")
+def _pv(k): return float(re.search(r'\b' + k + r':\s*([\d.]+)', _pj).group(1))
+PR = {k: _pv(k) for k in ("MIN", "cu", "holo", "holoBonus", "holoAb", "ex", "exBonus", "exAb", "un", "quote")}
+def eur(cent):
+    return f"{cent/100:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " €"
+def num(n): return f"{int(n):,}".replace(",", ".")
+def ct(c): return (f"{c:g}".replace(".", ",")) + " ct"
+def bulk_cent(cu, holo, ex):
+    hr = PR["holoBonus"] if holo >= PR["holoAb"] else PR["holo"]
+    er = PR["exBonus"] if ex >= PR["exAb"] else PR["ex"]
+    return round(cu * PR["cu"]) + round(holo * hr) + round(ex * er), hr, er
+def beispiel(titel, text, cu, holo, ex):
+    total, hr, er = bulk_cent(cu, holo, ex)
+    return f'''<div class="card">
+          <h3>{titel}</h3>
+          <p>{text}</p>
+          <dl class="summary nums">
+            <div><dt>{num(cu)} Common &amp; Uncommon × {ct(PR["cu"])}</dt><dd>{eur(round(cu*PR["cu"]))}</dd></div>
+            <div><dt>{num(holo)} Holo &amp; Reverse × {ct(hr)}</dt><dd>{eur(round(holo*hr))}</dd></div>
+            <div><dt>{num(ex)} EX, V, GX, ex × {ct(er)}</dt><dd>{eur(round(ex*er))}</dd></div>
+            <div><dt><b>Du bekommst</b></dt><dd><b>{eur(total)}</b></dd></div>
+          </dl>
+        </div>'''
+un1000 = round(1000 * PR["un"])
+FRAGEN = [
+    ("Ab wie vielen Karten kaufst du Bulk an?", f"Ab {num(PR['MIN'])} Karten, alle Kategorien zusammengezählt. Hüllen, Toploader und Alben zählen nicht mit."),
+    ("Muss ich sortieren?", f"Nein. Unsortiert bekommst du {eur(un1000)} je 1.000 Karten. Sortiert bekommst du mehr, und das Sortieren dauert mit der Sortierhilfe etwa 10 Minuten je Karton."),
+    ("Wie zähle ich meine Karten, ohne jede einzeln anzufassen?", "Wiegen reicht: 100 Karten wiegen etwa 180 g. Ein voller Schuhkarton sind ungefähr 800 bis 1.000 Karten."),
+    ("Welche Karten sind mehr wert als Bulk?", f"Full Arts und alle Karten ab 1 € Marktwert. Die nehme ich nicht als Bulk, sondern als Einzelkarten zu {int(PR['quote']*100)} % des aktuellen Cardmarket-Preises."),
+    ("Was ist mit Energiekarten?", "Basis-Energien kannst du kostenlos mitschicken. Ich bezahle sie nicht, nehme sie aber gern."),
+    ("Wie und wann bekomme ich mein Geld?", "Per PayPal oder Überweisung, innerhalb von 2 Werktagen, nachdem deine Karten bei mir angekommen sind und zu deinen Angaben passen."),
+    ("Wer zahlt das Porto?", "Das Porto zahlst du. Ab 5.000 Karten erstatte ich dir bis zu 6,99 € mit der Auszahlung."),
+]
+FAQ_LD = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FRAGEN]}, ensure_ascii=False)
+wert = f'''<main>
+  <div class="wrap page-hero">
+    <div class="crumbs"><a href="index.html">Start</a> / Was ist mein Bulk wert?</div>
+    <h1>Was ist mein Pokémon-<em>Bulk</em> wert?</h1>
+    <p class="lead">Bulk sind die vielen Common-, Uncommon- und einfachen Holo-Karten, die beim Sammeln übrig bleiben. Hier siehst du, was du bei mir dafür bekommst: Preise je Karte, je 1.000 Karten und drei Beispiele.</p>
+    <div class="hero-actions"><a class="btn btn-gold" href="ankauf.html#bulk">Bulk anbieten</a><a class="text-link" href="index.html#bulk-calc">Zum Bulk-Rechner →</a></div>
+  </div>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Preise</div><h2>Was ich für Bulk zahle.</h2></div>
+      <div class="card" style="max-width:780px">
+        <dl class="summary nums">
+          <div><dt>Common &amp; Uncommon</dt><dd>{ct(PR["cu"])}<small class="dd-sub">{eur(round(1000*PR["cu"]))} je 1.000</small></dd></div>
+          <div><dt>Holo &amp; Reverse</dt><dd>{ct(PR["holo"])}<small class="dd-sub">{eur(round(1000*PR["holo"]))} je 1.000</small></dd></div>
+          <div><dt>Holo &amp; Reverse ab {num(PR["holoAb"])} Stück</dt><dd>{ct(PR["holoBonus"])}<small class="dd-sub">{eur(round(1000*PR["holoBonus"]))} je 1.000</small></dd></div>
+          <div><dt>EX, V, GX, ex unter 1 € Marktwert</dt><dd>{ct(PR["ex"])}<small class="dd-sub">je Karte</small></dd></div>
+          <div><dt>EX, V, GX, ex ab {num(PR["exAb"])} Stück</dt><dd>{ct(PR["exBonus"])}<small class="dd-sub">je Karte</small></dd></div>
+          <div><dt>Unsortiert, alles gemischt</dt><dd>{ct(PR["un"])}<small class="dd-sub">{eur(un1000)} je 1.000</small></dd></div>
+          <div><dt>Full Arts und Karten ab 1 € Marktwert</dt><dd>{int(PR["quote"]*100)} %<small class="dd-sub">vom Cardmarket-Preis</small></dd></div>
+        </dl>
+        <p style="font-size:14px">Mindestmenge {num(PR["MIN"])} Karten. Basis-Energien kannst du kostenlos mitschicken.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="tear">
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Beispiele</div><h2>So viel bringt ein Karton.</h2>
+        <p class="lead">Die Mengen sind ausgedachte Beispiele. Wie viele Holos und EX-Karten in deinem Karton stecken, ist bei jedem anders. Deine eigene Schätzung bekommst du im Rechner.</p></div>
+      <div class="grid3">
+        <div class="card">
+          <h3>1.000 Karten, unsortiert</h3>
+          <p>Ein voller Schuhkarton, alles gemischt.</p>
+          <dl class="summary nums">
+            <div><dt>1.000 Karten × {ct(PR["un"])}</dt><dd>{eur(un1000)}</dd></div>
+            <div><dt><b>Du bekommst</b></dt><dd><b>{eur(un1000)}</b></dd></div>
+          </dl>
+        </div>
+        {beispiel("1.000 Karten, sortiert", "Derselbe Schuhkarton, in 10 Minuten in drei Stapel sortiert.", 850, 130, 20)}
+        {beispiel("5.000 Karten, sortiert", "Eine große Kiste aus mehreren Jahren Sammeln.", 4200, 700, 100)}
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <section id="fragen">
+      <div class="wrap">
+        <div class="sec-head"><div class="eyebrow">Häufige Fragen</div><h2>Rund um den Wert von Bulk.</h2></div>
+        <div style="max-width:780px">
+          {"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FRAGEN)}
+        </div>
+        <div class="hero-actions" style="margin-top:32px"><a class="btn btn-gold" href="ankauf.html#bulk">Bulk anbieten</a><a class="text-link" href="index.html#sortieren">Zur Sortierhilfe →</a></div>
+      </div>
+    </section>
+  </div>
+</main>'''
+page("bulk-wert.html", "Was ist mein Pokémon-Bulk wert? Preise und Beispiele · NoGreedCards",
+     f"Was bekommst du für Pokémon-Bulk? Preise je Karte und je 1.000 Karten, Beispiele für einen Schuhkarton und eine große Kiste, ab {num(PR['MIN'])} Karten.",
+     "", wert, jsonld=FAQ_LD)
+
 
 # ---------------- Impressum ----------------
 ADRESSE = """Steven Lars Schmitt<br>NoGreedCards<br>Mühlenbergring 2<br>66793 Saarwellingen<br>Deutschland"""
@@ -796,6 +951,12 @@ page("impressum.html", "Impressum · NoGreedCards", "Impressum von NoGreedCards.
 
 # ---------------- Datenschutz ----------------
 datenschutz = open(os.path.join(HERE, "datenschutz.html"), encoding="utf-8").read()
+# Abschnitt zur Besucherzählung nur, wenn GC_CODE gesetzt ist
+_on, _off = ("GC", "NOGC") if GC_CODE else ("NOGC", "GC")
+datenschutz = re.sub(rf"<!--{_off}-->.*?<!--/{_off}-->", "", datenschutz, flags=re.S)
+datenschutz = re.sub(rf"<!--/?{_on}-->", "", datenschutz)
+_n = iter(range(1, 100))
+datenschutz = re.sub(r"<h2>\d+\. ", lambda m: f"<h2>{next(_n)}. ", datenschutz)
 page("datenschutz.html", "Datenschutz · NoGreedCards", "Datenschutzerklärung von NoGreedCards.", "", datenschutz)
 
 print("ok")
