@@ -375,7 +375,7 @@ def turnier_page():
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#150d27">
-{FONTS}
+{meta_tags("turniere.html", "CollectorsGuild Turniere · NoGreedCards", "CollectorsGuild: die Pokémon-TCG-Turnierliga von NoGreedCards in der Trading Card Cave, Dillingen/Saar. Erstes Turnier am 27.12.2026.")}{FONTS}
 <style>{FONT_CSS}{T_CSS}</style>
 '''
     content = typo(T_BODY) + f"\n<script>{T_JS}</script>\n"
