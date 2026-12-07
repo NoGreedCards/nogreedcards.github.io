@@ -597,6 +597,17 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
               <select id="zustand" name="zustand"><option>Gut, wenig bespielt</option><option>Gemischt</option><option>Stark bespielt</option></select>
             </label>
           </div>
+          <div class="f"><span>Versand oder Abholung?</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="uebergabe" value="Versand per Post" checked><span>Ich schicke per Post</span></label>
+              <label class="opt"><input type="radio" name="uebergabe" value="Abholung gewünscht"><span>Bitte abholen</span></label>
+            </div>
+            <small id="ue-hint">Du verschickst die Karten nach meiner Zusage. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a></small>
+          </div>
+          <label class="f" id="f-ort" hidden><span>Wo soll ich abholen? <em class="opt-tag">(PLZ und Ort)</em></span>
+            <input id="ort" name="abholort" type="text" autocomplete="postal-code" placeholder="z. B. 66793 Saarwellingen">
+            <span class="err" id="err-ort" hidden>Bitte gib PLZ und Ort an, damit ich die Abholung planen kann.</span>
+          </label>
         </fieldset>
 
         <fieldset id="fs-einzel" role="tabpanel" aria-labelledby="tab-einzel" hidden>
@@ -682,7 +693,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
         <p class="receipt-foot bonus" id="s-tipp"></p>
       </div>
       <div class="side-note"><b>Fester Betrag</b><span>Sobald du mein Angebot annimmst, steht dein Betrag fest. Weicht deine Sendung stark ab, entscheidest du: angepasster Betrag oder Karten zurück. Details in den <a href="ablauf.html#bedingungen" style="color:var(--gold-soft)">Ankaufbedingungen</a>.</span></div>
-      <div class="side-note"><b>Was danach passiert</b><span>Ich melde mich mit einem Angebot, per WhatsApp oder <span class="nobr">E-Mail</span>. Erst wenn du zusagst, schickst du die Karten per Post.</span></div>
+      <div class="side-note"><b>Was danach passiert</b><span>Ich melde mich mit einem Angebot, per WhatsApp oder <span class="nobr">E-Mail</span>. Erst wenn du zusagst, schickst du die Karten per Post, oder wir machen einen Termin zur Abholung aus.</span></div>
     </aside>
   </div>
 </main>
@@ -757,6 +768,7 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
     mode=m; art.value = ARTEN[m];
     for (var k in tabs) tabs[k].setAttribute('aria-selected', k===m);
     $('fs-bulk').hidden=!hatBulk(); $('fs-einzel').hidden=!hatEinzel();
+    $('fs-bulk').disabled=!hatBulk(); $('fs-einzel').disabled=!hatEinzel();
     if (location.hash !== '#'+m) { try { history.replaceState(null,'','#'+m); } catch(e){} }
     calc();
   }
@@ -801,6 +813,17 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
   });
   $('wert').addEventListener('input', calc);
 
+  function uebergabe(){ var r=form.querySelector('input[name="uebergabe"]:checked'); return r?r.value:'Versand per Post'; }
+  function abholung(){ return hatBulk() && uebergabe()==='Abholung gewünscht'; }
+  function setUebergabe(){
+    var ab=uebergabe()==='Abholung gewünscht';
+    $('f-ort').hidden=!ab; if(!ab) flag('f-ort','err-ort',false);
+    $('ue-hint').innerHTML = ab ? 'Je nachdem, wo du wohnst, hole ich deinen Bulk nach Absprache bei dir ab, soweit es machbar ist. Den Termin klären wir mit dem Angebot.'
+                                : 'Du verschickst die Karten nach meiner Zusage. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a>';
+  }
+  form.querySelectorAll('input[name="uebergabe"]').forEach(function(r){ r.addEventListener('change', setUebergabe); });
+  setUebergabe();
+
   if (!FORM_ID) $('demo-note').textContent = 'Vorschau: Die Anfrage wird noch nicht verschickt, solange keine Formspree-ID eingetragen ist.';
 
   function flag(fid, eid, bad){ var f=$(fid); if(f) f.classList.toggle('bad', bad); $(eid).hidden=!bad; return bad; }
@@ -813,6 +836,7 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
   $('next').addEventListener('click', function(){
     calc();
     if (hatBulk() && flag('f-menge','err-menge', !last.ok)){ $('err-menge').textContent=minTxt()+(last.kg?' Du bist bei '+kgTxt(last.kg)+'.':''); $('de').focus(); return; }
+    if (abholung() && flag('f-ort','err-ort', $('ort').value.trim().length<3)){ $('ort').focus(); return; }
     if (hatEinzel() && flag('f-liste','err-liste', !$('liste').value.trim())){ $('liste').focus(); return; }
     part(2); $('name').focus({preventScroll:true});
   });
@@ -856,6 +880,7 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
     var data=new FormData(form);
     var summary={ id:id, art:art.value, name:$('name').value.trim(), mail:$('mail').value.trim(), tel:$('tel').value.trim(), kontaktweg:kontaktweg(),
       auszahlung:data.get('auszahlung'), schaetzung:$('s-total').textContent,
+      uebergabe: hatBulk() ? (abholung() ? 'Abholung in '+$('ort').value.trim() : 'Versand per Post') : null,
       menge: hatBulk() ? kgTxt(last.kg)+' (Deutsch '+kgTxt(kg('de'))+', Englisch '+kgTxt(kg('en'))+', Prize Pack '+kgTxt(kg('pp'))+')' : null,
       karten: hatEinzel() ? $('liste').value.trim().split('\n').filter(Boolean).length : null };
     try { sessionStorage.setItem('ngc-anfrage', JSON.stringify(summary)); } catch(e){}
