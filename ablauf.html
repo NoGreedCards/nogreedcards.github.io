@@ -300,7 +300,12 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .calc-row small{font-size:12px;color:var(--muted)}
 .calc-row .field input{font-size:16px;padding-block:7px;text-align:right}
 .calc-row > .mono{text-align:right;font-size:14px}
-#bc-sorted,#bc-unsorted{padding-block:6px}
+#bc-rows{padding-block:10px 6px}
+.calc-row{grid-template-columns:minmax(0,1fr) 104px 70px}
+.unit-kg{font-size:13px;color:var(--muted);padding-left:4px}
+.f .kg-field{display:flex;align-items:center;gap:6px}
+.f .kg-field input{text-align:right}
+.f .kg-field span{font-size:14px;color:var(--muted)}
 #bulk-calc.bad .receipt-foot#bulk-hint{color:var(--warn)}
 .bonus{color:var(--green)}
 .bonus:empty{display:none}
@@ -565,8 +570,8 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
   <section style="padding-top:24px">
     <div class="wrap">
       <ol class="timeline">
-        <li><span class="t-num">01</span><div class="t-body"><h3>Anfrage</h3><p>Du füllst das Ankauf-Formular aus: Bulk ab 500 Karten, eine Liste deiner Einzelkarten oder beides zusammen. Das dauert etwa 2 Minuten.</p><div class="t-meta"><span class="chip">Du</span><span class="chip">2 Min.</span></div></div></li>
-        <li><span class="t-num">02</span><div class="t-body"><h3>Angebot</h3><p>Ich schicke dir ein Angebot mit festem Betrag per WhatsApp oder <span class="nobr">E-Mail</span>, je nachdem, was du im Formular gewählt hast. Bulk nach Preisliste, Einzelkarten zu 70&nbsp;% des aktuellen Cardmarket-Preises. Bei Einzelkarten frage ich eventuell nach Fotos.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">meist in 2 Tagen</span></div></div></li>
+        <li><span class="t-num">01</span><div class="t-body"><h3>Anfrage</h3><p>Du füllst das Ankauf-Formular aus: Bulk nach Gewicht ab 500 Karten (etwa 0,9 kg), eine Liste deiner Einzelkarten oder beides zusammen. Das dauert etwa 2 Minuten.</p><div class="t-meta"><span class="chip">Du</span><span class="chip">2 Min.</span></div></div></li>
+        <li><span class="t-num">02</span><div class="t-body"><h3>Angebot</h3><p>Ich schicke dir ein Angebot mit festem Betrag per WhatsApp oder <span class="nobr">E-Mail</span>, je nachdem, was du im Formular gewählt hast. Bulk nach Kilopreis, Einzelkarten zu 70&nbsp;% des aktuellen Cardmarket-Preises. Bei Einzelkarten frage ich eventuell nach Fotos.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">meist in 2 Tagen</span></div></div></li>
         <li><span class="t-num">03</span><div class="t-body"><h3>Versand</h3><p>Du sagst zu und schickst die Karten per Post mit deiner Anfragenummer. <a href="versand.html" style="color:var(--gold-soft)">Versandanleitung</a></p><div class="t-meta"><span class="chip">Du</span></div></div></li>
         <li><span class="t-num">04</span><div class="t-body"><h3>Prüfung</h3><p>Ich kontrolliere Bulk nach Gewicht und Stichprobe und prüfe Einzelkarten auf Zustand und Echtheit. Passt die Sendung, bleibt es beim zugesagten Betrag. Weicht sie stark ab, entscheidest du: angepasster Betrag oder Karten zurück.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">bis 2 Werktage nach Eingang</span></div></div></li>
         <li><span class="t-num">05</span><div class="t-body"><h3>Auszahlung</h3><p>Du bekommst dein Geld per PayPal oder Überweisung. Dazu einen Ankaufbeleg als PDF.</p><div class="t-meta"><span class="chip chip-gold">Fertig</span></div></div></li>
@@ -586,13 +591,13 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
         <li><span><b>Nur Originale:</b> Ich kaufe nur echte Pokémon-Karten. Fälschungen, Proxies, andere Kartenspiele und stark beschädigte Karten zählen nicht und werden nicht bezahlt. Geht der Rest ohnehin zurück, lege ich sie bei, sonst entsorge ich sie.</span></li>
         <li><span><b>Fester Betrag:</b> Ich schicke dir ein Angebot mit festem Betrag, berechnet aus deinen Angaben. Sagst du zu, gilt dieser Betrag, solange deine Sendung zu deinen Angaben passt. Bis zur Auszahlung bleiben die Karten dein Eigentum.</span></li>
         <li><span><b>Versand auf dein Risiko:</b> Du verschickst die Karten auf eigene Gefahr und nur mit Sendungsnummer. Ab einem Wert von 25&nbsp;€ bitte versichert. Geht ein Paket ohne Sendungsnummer verloren, kann ich dafür nicht haften. Bei einem verfolgten Paket hilft dir die Sendungsnummer, den Schaden beim Versanddienst geltend zu machen.</span></li>
-        <li><span><b>Mindestmenge Bulk:</b> 500 Karten. Bulk zählt ohne Hüllen, Toploader und Sammelalben.</span></li>
-        <li><span><b>Sortierung:</b> Ich prüfe deine Sortierung. Falsch einsortierte Karten zähle ich in der passenden Kategorie. Full Arts und Karten ab 1&nbsp;€ Marktwert biete ich dir als Einzelkarten zu 70&nbsp;% an. Gemischte Kisten zählen als unsortiert.</span></li>
-        <li><span><b>Toleranz:</b> Ich kontrolliere Bulk nach Gewicht und Stichprobe. Weicht die Menge um bis zu 10&nbsp;% ab oder sind wenige Karten falsch einsortiert, zahle ich gegebenenfalls nach Absprache trotzdem den vollen entsprechenden Betrag.</span></li>
-        <li><span><b>Mehr Karten:</b> Schickst du mehr als 10&nbsp;% mehr Karten als angegeben, zahle ich die Mehrmenge nach Preisliste dazu.</span></li>
+        <li><span><b>Mindestmenge Bulk:</b> 500 Karten, das sind etwa 0,9 kg. Gewogen werden nur die Karten, ohne Hüllen, Toploader, Sammelalben und Verpackung.</span></li>
+        <li><span><b>Kilopreise:</b> Bulk zahle ich nach Gewicht, ohne Sortieren: deutscher Bulk 4,00&nbsp;€ je kg, englischer Bulk 2,50&nbsp;€ je kg, Prize-Pack-Bulk 5,00&nbsp;€ je kg. Du gibst grob an, wie viel von welcher Sorte dabei ist.</span></li>
+        <li><span><b>Toleranz:</b> Ich kontrolliere Bulk nach Gewicht und Stichprobe. Weicht das Gewicht um bis zu 10&nbsp;% ab oder ist die Aufteilung nach Sprache leicht anders als angegeben, zahle ich gegebenenfalls nach Absprache trotzdem den vollen entsprechenden Betrag.</span></li>
+        <li><span><b>Mehr Karten:</b> Schickst du mehr als 10&nbsp;% mehr Gewicht als angegeben, zahle ich die Mehrmenge nach Kilopreis dazu.</span></li>
         <li><span><b>Zustand:</b> Stark beschädigt heißt: Knicke, Risse oder Wasserschäden. Einzelkarten bewerte ich nach der Cardmarket-Zustandsskala.</span></li>
         <li><span><b>Preis:</b> Bei Einzelkarten gilt der Cardmarket-Preis am Tag der Prüfung, für den passenden Zustand und die passende Sprache.</span></li>
-        <li><span><b>Größere Abweichungen:</b> Fehlen mehr als 10&nbsp;% der Karten oder ist viel falsch einsortiert, berechne ich den Betrag nach Preisliste neu und schicke dir Fotos und das Gewicht als Beleg. Du hast 7 Tage Zeit und wählst: angepasster Betrag oder Rücksendung deiner Karten, das Rückporto zahlst du. Antwortest du nicht, erinnere ich dich nach 7 Tagen und zahle dir nach 14 Tagen den angepassten Betrag aus.</span></li>
+        <li><span><b>Größere Abweichungen:</b> Fehlen mehr als 10&nbsp;% des Gewichts oder stimmt die Aufteilung nach Sprache in großen Teilen nicht, berechne ich den Betrag nach Kilopreis neu und schicke dir Fotos und das Gewicht als Beleg. Du hast 7 Tage Zeit und wählst: angepasster Betrag oder Rücksendung deiner Karten, das Rückporto zahlst du. Antwortest du nicht, erinnere ich dich nach 7 Tagen und zahle dir nach 14 Tagen den angepassten Betrag aus.</span></li>
         <li><span><b>Auszahlung:</b> Passt die Sendung, zahle ich innerhalb von 2 Werktagen nach Eingang per PayPal oder Überweisung aus.</span></li>
         <li><span><b>Minderjährige:</b> Verkauf nur mit Einverständnis der Eltern.</span></li>
         <li><span><b>Beleg:</b> Für jeden Ankauf stelle ich einen Ankaufbeleg mit Name, Datum, Karten und Preis aus.</span></li>
@@ -605,9 +610,9 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
       <div class="wrap">
         <div class="sec-head"><div class="eyebrow">Häufige Fragen</div><h2>Noch Fragen?</h2></div>
         <div style="max-width:780px">
-          <details><summary>Muss ich meine Karten vorher sortieren?</summary><p>Nein. Dann wählst du im Formular „Unsortiert“ und bekommst 8&nbsp;€ je 1.000 Karten. Sortiert bekommst du mehr, <a href="index.html#sortieren" style="color:var(--gold-soft)">so geht es in 10 Minuten</a>.</p></details>
-          <details><summary>Wie schätze ich die Anzahl?</summary><p>100 Karten wiegen etwa 180 g. Ein voller Schuhkarton sind ungefähr 800 bis 1.000 Karten. Beispiele, was ein Karton bringt, findest du unter <a href="bulk-wert.html" style="color:var(--gold-soft)">Was ist mein Bulk wert?</a></p></details>
-          <details><summary>Kaufst du auch englische oder japanische Karten?</summary><p>Englische ja. Bei anderen Sprachen schreib es bitte in die Nachricht, dann mache ich ein eigenes Angebot.</p></details>
+          <details><summary>Muss ich meine Karten vorher sortieren?</summary><p>Nein. Ich zahle Bulk nach Gewicht: 4,00&nbsp;€ je kg deutscher Bulk, 2,50&nbsp;€ je kg englischer Bulk, 5,00&nbsp;€ je kg Prize-Pack-Bulk. Du wiegst nur und trägst das Gewicht ein. <a href="index.html#wiegen" style="color:var(--gold-soft)">So wiegst du richtig</a></p></details>
+          <details><summary>Wie bestimme ich das Gewicht?</summary><p>Mit einer Küchenwaage oder Personenwaage, ohne Hüllen, Alben und Karton. 100 Karten wiegen etwa 180 g, ein voller Schuhkarton mit 1.000 Karten also etwa 1,8 kg. Beispiele, was ein Karton bringt, findest du unter <a href="bulk-wert.html" style="color:var(--gold-soft)">Was ist mein Bulk wert?</a></p></details>
+          <details><summary>Kaufst du auch englische oder japanische Karten?</summary><p>Englischen Bulk ja, für 2,50&nbsp;€ je kg. Bei anderen Sprachen schreib es bitte in die Nachricht, dann mache ich ein eigenes Angebot.</p></details>
           <details><summary>Was ist mit Karten in Sammelalben?</summary><p>Bitte nimm sie vorher heraus. Alben und Hüllen kann ich nicht mit ankaufen.</p></details>
           <details><summary>Warum WhatsApp?</summary><p>Weil es schneller geht. Du kannst mir Fotos deiner Karten direkt schicken, und Rückfragen sind in einer Minute geklärt. Wer lieber nicht chattet, wählt im Formular <span class="nobr">E-Mail</span>.</p></details>
           <details><summary>Bin ich nach der Anfrage zum Verkauf verpflichtet?</summary><p>Nein. Die Anfrage ist unverbindlich. Verkauft ist erst, wenn du mein Angebot annimmst.</p></details>

@@ -300,7 +300,12 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .calc-row small{font-size:12px;color:var(--muted)}
 .calc-row .field input{font-size:16px;padding-block:7px;text-align:right}
 .calc-row > .mono{text-align:right;font-size:14px}
-#bc-sorted,#bc-unsorted{padding-block:6px}
+#bc-rows{padding-block:10px 6px}
+.calc-row{grid-template-columns:minmax(0,1fr) 104px 70px}
+.unit-kg{font-size:13px;color:var(--muted);padding-left:4px}
+.f .kg-field{display:flex;align-items:center;gap:6px}
+.f .kg-field input{text-align:right}
+.f .kg-field span{font-size:14px;color:var(--muted)}
 #bulk-calc.bad .receipt-foot#bulk-hint{color:var(--warn)}
 .bonus{color:var(--green)}
 .bonus:empty{display:none}
@@ -576,7 +581,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
       <ol class="timeline" style="margin-top:8px">
         <li><span class="t-num">02</span><div class="t-body"><b>Angebot per WhatsApp oder <span class="nobr">E-Mail</span></b><p>Mit Preis und den nächsten Schritten. Bei Einzelkarten frage ich eventuell nach Fotos.</p></div></li>
         <li><span class="t-num">03</span><div class="t-body"><b>Du sagst zu</b><p>Dann bekommst du die Versandadresse und schickst die Karten mit deiner Anfragenummer.</p><a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig&nbsp;→</a></div></li>
-        <li><span class="t-num">04</span><div class="t-body"><b>Prüfung und Auszahlung</b><p>Ich zähle nach, prüfe den Zustand und zahle dir den Betrag aus.</p></div></li>
+        <li><span class="t-num">04</span><div class="t-body"><b>Prüfung und Auszahlung</b><p>Ich wiege nach, prüfe den Zustand und zahle dir den Betrag aus.</p></div></li>
       </ol>
     </div>
   </div>
@@ -608,7 +613,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
   var wo = s.kontaktweg==='WhatsApp' ? 'per WhatsApp unter '+s.tel : 'per E-Mail an '+s.mail;
   if(s.name) document.getElementById('hello').textContent='Danke, '+s.name+'. Ich schaue mir deine Anfrage an und melde mich mit einem Angebot '+wo+'.';
   var rows=[['Art',s.art]];
-  if(s.menge) rows.push(['Anzahl',s.menge]);
+  if(s.menge) rows.push(['Bulk',s.menge]);
   if(s.karten) rows.push(['Einzelkarten',s.karten+' Zeilen']);
   rows.push(['Kontakt über',s.kontaktweg],['Auszahlung',s.auszahlung],['Schätzung',s.schaetzung]);
   var dl=document.getElementById('summary');

@@ -5,7 +5,7 @@ Alle Seiten im Hauptordner werden aus diesen Dateien erzeugt:
     python3 _build/build.py . /tmp/vorschau
 
 - `landing_main.html`: Inhalt der Startseite
-- `prices.js`: Ankaufpreise (bestätigt 10.11.2026)
+- `prices.js`: Ankaufpreise je kg (seit 07.12.2026)
 - `datenschutz.html`: Text der Datenschutzerklärung
 - `glass.css`: Glas-Optik wie die Turnierseite (Kopfzeile, Karten, Knöpfe, Farbflächen), wird an das CSS aller Ankaufseiten angehängt
 - `build.py`: Unterseiten (Ankauf, Danke, Versand, Ablauf, Impressum, Datenschutz) und gemeinsames Design
