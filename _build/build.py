@@ -367,7 +367,7 @@ old_steps = landing[landing.index('      <ol class="steps"'):landing.index('    
 landing = landing.replace(old_steps, '''      <ol class="steps" aria-label="So läuft ein Ankauf ab">
         <li><b>Anfrage</b><span>Formular ausfüllen, dauert 2 Minuten.</span></li>
         <li><b>Angebot</b><span>Du bekommst ein Angebot per WhatsApp oder E-Mail.</span></li>
-        <li><b>Versand</b><span>Du schickst die Karten per Post, mit Packanleitung.</span></li>
+        <li><b>Versand oder Abholung</b><span>Du schickst die Karten per Post. Bulk hole ich nach Absprache auch bei dir ab.</span></li>
         <li><b>Prüfung und Auszahlung</b><span>Ich wiege nach und zahle dir den Betrag aus.</span></li>
       </ol>
       <p style="margin-top:24px"><a href="ablauf.html" style="color:var(--gold-soft)">Alle Schritte und Ankaufbedingungen ansehen →</a></p>''')
@@ -425,6 +425,17 @@ ankauf = f'''<main>
               <select id="zustand" name="zustand"><option>Gut, wenig bespielt</option><option>Gemischt</option><option>Stark bespielt</option></select>
             </label>
           </div>
+          <div class="f"><span>Versand oder Abholung?</span>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="uebergabe" value="Versand per Post" checked><span>Ich schicke per Post</span></label>
+              <label class="opt"><input type="radio" name="uebergabe" value="Abholung gewünscht"><span>Bitte abholen</span></label>
+            </div>
+            <small id="ue-hint">Du verschickst die Karten nach meiner Zusage. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a></small>
+          </div>
+          <label class="f" id="f-ort" hidden><span>Wo soll ich abholen? <em class="opt-tag">(PLZ und Ort)</em></span>
+            <input id="ort" name="abholort" type="text" autocomplete="postal-code" placeholder="z. B. 66793 Saarwellingen">
+            <span class="err" id="err-ort" hidden>Bitte gib PLZ und Ort an, damit ich die Abholung planen kann.</span>
+          </label>
         </fieldset>
 
         <fieldset id="fs-einzel" role="tabpanel" aria-labelledby="tab-einzel" hidden>
@@ -510,7 +521,7 @@ ankauf = f'''<main>
         <p class="receipt-foot bonus" id="s-tipp"></p>
       </div>
       <div class="side-note"><b>Fester Betrag</b><span>Sobald du mein Angebot annimmst, steht dein Betrag fest. Weicht deine Sendung stark ab, entscheidest du: angepasster Betrag oder Karten zurück. Details in den <a href="ablauf.html#bedingungen" style="color:var(--gold-soft)">Ankaufbedingungen</a>.</span></div>
-      <div class="side-note"><b>Was danach passiert</b><span>Ich melde mich mit einem Angebot, per WhatsApp oder E-Mail. Erst wenn du zusagst, schickst du die Karten per Post.</span></div>
+      <div class="side-note"><b>Was danach passiert</b><span>Ich melde mich mit einem Angebot, per WhatsApp oder E-Mail. Erst wenn du zusagst, schickst du die Karten per Post, oder wir machen einen Termin zur Abholung aus.</span></div>
     </aside>
   </div>
 </main>'''
@@ -539,6 +550,7 @@ ankauf_js = read("prices.js") + r"""
     mode=m; art.value = ARTEN[m];
     for (var k in tabs) tabs[k].setAttribute('aria-selected', k===m);
     $('fs-bulk').hidden=!hatBulk(); $('fs-einzel').hidden=!hatEinzel();
+    $('fs-bulk').disabled=!hatBulk(); $('fs-einzel').disabled=!hatEinzel();
     if (location.hash !== '#'+m) { try { history.replaceState(null,'','#'+m); } catch(e){} }
     calc();
   }
@@ -583,6 +595,17 @@ ankauf_js = read("prices.js") + r"""
   });
   $('wert').addEventListener('input', calc);
 
+  function uebergabe(){ var r=form.querySelector('input[name="uebergabe"]:checked'); return r?r.value:'Versand per Post'; }
+  function abholung(){ return hatBulk() && uebergabe()==='Abholung gewünscht'; }
+  function setUebergabe(){
+    var ab=uebergabe()==='Abholung gewünscht';
+    $('f-ort').hidden=!ab; if(!ab) flag('f-ort','err-ort',false);
+    $('ue-hint').innerHTML = ab ? 'Je nachdem, wo du wohnst, hole ich deinen Bulk nach Absprache bei dir ab, soweit es machbar ist. Den Termin klären wir mit dem Angebot.'
+                                : 'Du verschickst die Karten nach meiner Zusage. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a>';
+  }
+  form.querySelectorAll('input[name="uebergabe"]').forEach(function(r){ r.addEventListener('change', setUebergabe); });
+  setUebergabe();
+
   if (!FORM_ID) $('demo-note').textContent = 'Vorschau: Die Anfrage wird noch nicht verschickt, solange keine Formspree-ID eingetragen ist.';
 
   function flag(fid, eid, bad){ var f=$(fid); if(f) f.classList.toggle('bad', bad); $(eid).hidden=!bad; return bad; }
@@ -595,6 +618,7 @@ ankauf_js = read("prices.js") + r"""
   $('next').addEventListener('click', function(){
     calc();
     if (hatBulk() && flag('f-menge','err-menge', !last.ok)){ $('err-menge').textContent=minTxt()+(last.kg?' Du bist bei '+kgTxt(last.kg)+'.':''); $('de').focus(); return; }
+    if (abholung() && flag('f-ort','err-ort', $('ort').value.trim().length<3)){ $('ort').focus(); return; }
     if (hatEinzel() && flag('f-liste','err-liste', !$('liste').value.trim())){ $('liste').focus(); return; }
     part(2); $('name').focus({preventScroll:true});
   });
@@ -638,6 +662,7 @@ ankauf_js = read("prices.js") + r"""
     var data=new FormData(form);
     var summary={ id:id, art:art.value, name:$('name').value.trim(), mail:$('mail').value.trim(), tel:$('tel').value.trim(), kontaktweg:kontaktweg(),
       auszahlung:data.get('auszahlung'), schaetzung:$('s-total').textContent,
+      uebergabe: hatBulk() ? (abholung() ? 'Abholung in '+$('ort').value.trim() : 'Versand per Post') : null,
       menge: hatBulk() ? kgTxt(last.kg)+' (Deutsch '+kgTxt(kg('de'))+', Englisch '+kgTxt(kg('en'))+', Prize Pack '+kgTxt(kg('pp'))+')' : null,
       karten: hatEinzel() ? $('liste').value.trim().split('\n').filter(Boolean).length : null };
     try { sessionStorage.setItem('ngc-anfrage', JSON.stringify(summary)); } catch(e){}
@@ -670,14 +695,14 @@ danke = f'''<main>
         <span class="id" id="anfrage-id">NGC-······</span>
         <span style="color:var(--muted);font-size:14px">Notier sie dir und leg sie später deinem Paket bei.</span>
       </div>
-      <div class="callout"><b>Bitte noch nichts verschicken.</b> Warte auf mein Angebot. Erst wenn du zusagst, bekommst du die Versandadresse.</div>
+      <div class="callout" id="callout"><b>Bitte noch nichts verschicken.</b> Warte auf mein Angebot. Erst wenn du zusagst, bekommst du die Versandadresse.</div>
       <dl class="summary" id="summary" hidden></dl>
     </div>
     <div class="card">
       <h3>So geht es weiter</h3>
       <ol class="timeline" style="margin-top:8px">
         <li><span class="t-num">02</span><div class="t-body"><b>Angebot per WhatsApp oder E-Mail</b><p>Mit Preis und den nächsten Schritten. Bei Einzelkarten frage ich eventuell nach Fotos.</p></div></li>
-        <li><span class="t-num">03</span><div class="t-body"><b>Du sagst zu</b><p>Dann bekommst du die Versandadresse und schickst die Karten mit deiner Anfragenummer.</p><a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig →</a></div></li>
+        <li id="tl-3"><span class="t-num">03</span><div class="t-body"><b>Du sagst zu</b><p>Dann bekommst du die Versandadresse und schickst die Karten mit deiner Anfragenummer.</p><a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig →</a></div></li>
         <li><span class="t-num">04</span><div class="t-body"><b>Prüfung und Auszahlung</b><p>Ich wiege nach, prüfe den Zustand und zahle dir den Betrag aus.</p></div></li>
       </ol>
     </div>
@@ -693,6 +718,11 @@ danke_js = r"""
   var rows=[['Art',s.art]];
   if(s.menge) rows.push(['Bulk',s.menge]);
   if(s.karten) rows.push(['Einzelkarten',s.karten+' Zeilen']);
+  if(s.uebergabe) rows.push(['Übergabe',s.uebergabe]);
+  if(s.uebergabe && s.uebergabe.indexOf('Abholung')===0){
+    document.getElementById('callout').innerHTML='<b>Abholung angefragt.</b> Mit dem Angebot sage ich dir, ob und wann ich deinen Bulk abholen kann.';
+    var t=document.querySelector('#tl-3 .t-body'); t.innerHTML='<b>Du sagst zu</b><p>Dann machen wir einen Termin aus und ich hole die Karten bei dir ab. Leg einen Zettel mit deiner Anfragenummer dazu.</p>';
+  }
   rows.push(['Kontakt über',s.kontaktweg],['Auszahlung',s.auszahlung],['Schätzung',s.schaetzung]);
   var dl=document.getElementById('summary');
   rows.forEach(function(r){ var d=document.createElement('div'), t=document.createElement('dt'), v=document.createElement('dd'); t.textContent=r[0]; v.textContent=r[1]||'–'; d.append(t,v); dl.append(d); });
@@ -745,6 +775,11 @@ versand = f'''<main>
         <p>Geht ein Paket verloren, gilt die Sendungsverfolgung. Deshalb nie ohne Sendungsnummer verschicken.</p>
       </div>
     </div>
+    <div class="card" id="abholung">
+      <span class="chip" style="justify-self:start">Abholung</span>
+      <h3>Lieber abholen lassen?</h3>
+      <p>Je nachdem, wo du wohnst, hole ich deinen Bulk nach Absprache auch bei dir ab, soweit es machbar ist. Wähl dafür im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Ob und wann ich vorbeikomme, sage ich dir mit dem Angebot.</p>
+    </div>
   </div>
 </main>'''
 page("versand.html", "Pokémon-Karten verschicken: Versand · NoGreedCards", "So verpackst und verschickst du deine Pokémon-Karten für den Ankauf bei NoGreedCards.", "", versand)
@@ -763,7 +798,7 @@ ablauf = f'''<main>
       <ol class="timeline">
         <li><span class="t-num">01</span><div class="t-body"><h3>Anfrage</h3><p>Du füllst das Ankauf-Formular aus: Bulk nach Gewicht ab 500 Karten (etwa 0,9 kg), eine Liste deiner Einzelkarten oder beides zusammen. Das dauert etwa 2 Minuten.</p><div class="t-meta"><span class="chip">Du</span><span class="chip">2 Min.</span></div></div></li>
         <li><span class="t-num">02</span><div class="t-body"><h3>Angebot</h3><p>Ich schicke dir ein Angebot mit festem Betrag per WhatsApp oder E-Mail, je nachdem, was du im Formular gewählt hast. Bulk nach Kilopreis, Einzelkarten zu 70 % des aktuellen Cardmarket-Preises. Bei Einzelkarten frage ich eventuell nach Fotos.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">meist in 2 Tagen</span></div></div></li>
-        <li><span class="t-num">03</span><div class="t-body"><h3>Versand</h3><p>Du sagst zu und schickst die Karten per Post mit deiner Anfragenummer. <a href="versand.html" style="color:var(--gold-soft)">Versandanleitung</a></p><div class="t-meta"><span class="chip">Du</span></div></div></li>
+        <li><span class="t-num">03</span><div class="t-body"><h3>Versand oder Abholung</h3><p>Du sagst zu und schickst die Karten per Post mit deiner Anfragenummer. <a href="versand.html" style="color:var(--gold-soft)">Versandanleitung</a> Bulk hole ich je nach Wohnort nach Absprache auch bei dir ab, das wählst du im Formular.</p><div class="t-meta"><span class="chip">Du</span></div></div></li>
         <li><span class="t-num">04</span><div class="t-body"><h3>Prüfung</h3><p>Ich kontrolliere Bulk nach Gewicht und Stichprobe und prüfe Einzelkarten auf Zustand und Echtheit. Passt die Sendung, bleibt es beim zugesagten Betrag. Weicht sie stark ab, entscheidest du: angepasster Betrag oder Karten zurück.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">bis 2 Werktage nach Eingang</span></div></div></li>
         <li><span class="t-num">05</span><div class="t-body"><h3>Auszahlung</h3><p>Du bekommst dein Geld per PayPal oder Überweisung. Dazu einen Ankaufbeleg als PDF.</p><div class="t-meta"><span class="chip chip-gold">Fertig</span></div></div></li>
       </ol>
@@ -804,6 +839,7 @@ ablauf = f'''<main>
           <details><summary>Muss ich meine Karten vorher sortieren?</summary><p>Nein. Ich zahle Bulk nach Gewicht: 4,00 € je kg deutscher Bulk, 2,50 € je kg englischer Bulk, 5,00 € je kg Prize-Pack-Bulk. Du wiegst nur und trägst das Gewicht ein. <a href="index.html#wiegen" style="color:var(--gold-soft)">So wiegst du richtig</a></p></details>
           <details><summary>Wie bestimme ich das Gewicht?</summary><p>Mit einer Küchenwaage oder Personenwaage, ohne Hüllen, Alben und Karton. 100 Karten wiegen etwa 180 g, ein voller Schuhkarton mit 1.000 Karten also etwa 1,8 kg. Beispiele, was ein Karton bringt, findest du unter <a href="bulk-wert.html" style="color:var(--gold-soft)">Was ist mein Bulk wert?</a></p></details>
           <details><summary>Kaufst du auch englische oder japanische Karten?</summary><p>Englischen Bulk ja, für 2,50 € je kg. Bei anderen Sprachen schreib es bitte in die Nachricht, dann mache ich ein eigenes Angebot.</p></details>
+          <details><summary>Holst du die Karten auch ab?</summary><p>Ja, je nachdem, wo du wohnst, und nach Absprache. Wähl im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Mit dem Angebot sage ich dir, ob und wann ich vorbeikommen kann.</p></details>
           <details><summary>Was ist mit Karten in Sammelalben?</summary><p>Bitte nimm sie vorher heraus. Alben und Hüllen kann ich nicht mit ankaufen.</p></details>
           <details><summary>Warum WhatsApp?</summary><p>Weil es schneller geht. Du kannst mir Fotos deiner Karten direkt schicken, und Rückfragen sind in einer Minute geklärt. Wer lieber nicht chattet, wählt im Formular E-Mail.</p></details>
           <details><summary>Bin ich nach der Anfrage zum Verkauf verpflichtet?</summary><p>Nein. Die Anfrage ist unverbindlich. Verkauft ist erst, wenn du mein Angebot annimmst.</p></details>
