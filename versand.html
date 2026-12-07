@@ -300,7 +300,12 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .calc-row small{font-size:12px;color:var(--muted)}
 .calc-row .field input{font-size:16px;padding-block:7px;text-align:right}
 .calc-row > .mono{text-align:right;font-size:14px}
-#bc-sorted,#bc-unsorted{padding-block:6px}
+#bc-rows{padding-block:10px 6px}
+.calc-row{grid-template-columns:minmax(0,1fr) 104px 70px}
+.unit-kg{font-size:13px;color:var(--muted);padding-left:4px}
+.f .kg-field{display:flex;align-items:center;gap:6px}
+.f .kg-field input{text-align:right}
+.f .kg-field span{font-size:14px;color:var(--muted)}
 #bulk-calc.bad .receipt-foot#bulk-hint{color:var(--warn)}
 .bonus{color:var(--green)}
 .bonus:empty{display:none}
@@ -567,7 +572,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
         <span class="chip" style="justify-self:start">Per Post</span>
         <h3>Bulk verpacken</h3>
         <ul>
-          <li>Karten stapelweise in einen stabilen Karton, nicht lose in einen Umschlag.</li>
+          <li>Karten stapelweise in einen stabilen Karton, nicht lose in einen Umschlag. Sortieren musst du nicht.</li>
           <li>Hohlräume mit Zeitungspapier füllen, damit nichts rutscht.</li>
           <li>Karton mit einer Plastiktüte innen gegen Nässe schützen.</li>
           <li>Zettel mit deiner <b style="color:var(--fg)">Anfragenummer</b> obenauf legen.</li>
@@ -593,7 +598,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
       </div>
       <div class="card">
         <h3>Wer zahlt das Porto?</h3>
-        <p>Das Porto zahlst du. Ab 5.000 Karten erstatte ich dir bis zu 6,99&nbsp;€ mit der Auszahlung.</p>
+        <p>Das Porto zahlst du. Ab 5.000 Karten, das sind etwa 9 kg, erstatte ich dir bis zu 6,99&nbsp;€ mit der Auszahlung.</p>
         <p>Geht ein Paket verloren, gilt die Sendungsverfolgung. Deshalb nie ohne Sendungsnummer verschicken.</p>
       </div>
     </div>
