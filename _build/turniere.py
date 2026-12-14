@@ -9,9 +9,10 @@ T_CSS = r"""
   --t-fg:#ffffff; --t-muted:rgba(255,255,255,.74); --t-dim:rgba(255,255,255,.56);
   --glass:rgba(255,255,255,.075); --glass-2:rgba(255,255,255,.12); --glass-line:rgba(255,255,255,.2);
   --r-xl:32px; --r-lg:24px;
-  --font-display:"Archivo", "Arial Narrow", system-ui, sans-serif;
-  --font-body:"Figtree", -apple-system, "Segoe UI", sans-serif;
-  --font-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-display:"Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body:"Nunito", -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"Nunito", -apple-system, "Segoe UI", sans-serif;   /* Zahlen, Preise, kleine Beschriftungen */
+  --mono-w:700;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -68,7 +69,7 @@ p{margin:0;text-wrap:pretty}
 /* Kopfbereich */
 .t-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-block:clamp(56px,9vw,104px) 40px}
 @media (max-width:820px){ .t-hero{grid-template-columns:1fr;gap:24px;padding-top:40px} .t-hero .logo-orb{order:-1;max-width:168px;justify-self:start} }
-.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-lilac);
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-weight:var(--mono-w);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-lilac);
   padding:6px 12px;border-radius:999px;background:rgba(139,92,246,.18);border:1px solid rgba(196,176,255,.35);width:max-content;max-width:100%}
 .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t-green);box-shadow:0 0 10px var(--t-green)}
 .t-hero h1{font-size:clamp(34px,6.2vw,72px);font-weight:900;font-stretch:120%;margin-top:18px;line-height:1.02}
@@ -85,7 +86,7 @@ section{padding-block:clamp(36px,6vw,64px)}
 .sec-head{display:grid;gap:10px;margin-bottom:24px}
 .sec-head h2{font-size:clamp(28px,4vw,40px);font-weight:800}
 .sec-head p{color:var(--t-muted);max-width:60ch}
-.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t-green-lt)}
+.eyebrow{font-family:var(--font-mono);font-weight:var(--mono-w);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t-green-lt)}
 
 /* Nächstes Turnier */
 .event{padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center}
@@ -99,7 +100,7 @@ section{padding-block:clamp(36px,6vw,64px)}
 .event .when{color:var(--t-muted);margin-top:6px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,40%),1fr));gap:10px;margin:22px 0 0;padding:0;list-style:none}
 .facts li{padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:grid;gap:4px;align-content:start;justify-items:start;min-width:0}
-.facts small{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--t-dim)}
+.facts small{font-family:var(--font-mono);font-weight:var(--mono-w);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--t-dim)}
 .facts b{font-weight:600;font-size:15px}
 .soon{display:inline-block;width:max-content;font-size:13px;line-height:1.5;font-weight:600;color:var(--t-lilac);border:1px dashed rgba(196,176,255,.55);border-radius:999px;padding:1px 10px}
 .countdown{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:14px;color:var(--t-muted);padding:6px 14px 6px 10px;border-radius:999px;background:rgba(86,192,159,.14);border:1px solid rgba(171,233,202,.3)}
@@ -114,7 +115,7 @@ section{padding-block:clamp(36px,6vw,64px)}
 }
 .season li{padding:20px;border-radius:var(--r-lg);display:grid;gap:8px;align-content:start;min-width:0;transition:transform .2s ease-out, border-color .2s}
 .season li:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.32)}
-.season .m{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-dim)}
+.season .m{font-family:var(--font-mono);font-weight:var(--mono-w);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-dim)}
 .season h3{font-size:19px;font-weight:800}
 .season p{font-size:14px;color:var(--t-muted)}
 .season .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-weight:600;font-size:13px}
@@ -140,7 +141,7 @@ h2 .pd-sym{height:.82em;margin-left:.2em}
 .ptable{width:100%;border-collapse:collapse;font-size:15px}
 .ptable td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .ptable tr:last-child td{border-bottom:0}
-.ptable td:last-child{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:600;color:var(--t-green-lt);white-space:nowrap}
+.ptable td:last-child{text-align:right;font-family:var(--font-mono);font-weight:var(--mono-w);font-variant-numeric:tabular-nums;font-weight:600;color:var(--t-green-lt);white-space:nowrap}
 .ptable tr:first-child td:last-child{color:#fff}
 .ptable td:first-child{padding-right:14px;color:var(--t-muted)}
 .ptable td:last-child{white-space:normal;font-family:var(--font-body);font-weight:700}
@@ -176,11 +177,11 @@ h2 .pd-sym{height:.82em;margin-left:.2em}
 /* Handy-Ansicht als Bild für "so sieht das auf PlayAgainst aus" */
 .phone{justify-self:center;width:100%;max-width:300px;border-radius:36px;padding:12px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid var(--glass-line);box-shadow:0 30px 60px -30px rgba(8,4,20,.9)}
 .phone-in{border-radius:26px;background:#0f0a1d;padding:16px 14px 18px;display:grid;gap:12px;border:1px solid rgba(255,255,255,.1)}
-.ph-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--t-dim)}
+.ph-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-weight:var(--mono-w);font-size:11px;letter-spacing:.08em;color:var(--t-dim)}
 .ph-card{border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:14px;display:grid;gap:8px}
 .ph-card h4{margin:0;font-family:var(--font-display);font-stretch:112%;font-size:17px;font-weight:800}
 .ph-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--t-muted)}
-.ph-row b{color:#fff;font-weight:600;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.ph-row b{color:#fff;font-weight:600;font-family:var(--font-mono);font-weight:var(--mono-w);font-variant-numeric:tabular-nums}
 .ph-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
 .ph-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--t-green),var(--t-green-lt))}
 .ph-btn{display:grid;place-items:center;padding:11px;border-radius:999px;font-weight:700;font-size:14px;color:#0b3a30;background:linear-gradient(165deg,#c6f3dc 0%,#77d4b1 42%,#43b293 78%,#2f9c80 100%)}
