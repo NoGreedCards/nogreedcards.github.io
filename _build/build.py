@@ -39,7 +39,7 @@ legend{font-family:var(--font-display);font-stretch:112%;font-weight:800;font-si
 .f > span{font-size:14px;font-weight:500}
 .f small{font-size:12px;color:var(--muted)}
 .f input,.f select,.f textarea{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%;min-width:0}
-.f textarea{min-height:130px;resize:vertical;font-family:var(--font-mono);font-size:14px}
+.f textarea{min-height:130px;resize:vertical;font-family:var(--font-mono);font-weight:var(--mono-w);font-size:14px}
 .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold)}
 .f.bad input{border-color:var(--warn)}
 .err{font-size:13px;color:var(--warn)}
@@ -70,7 +70,7 @@ legend{font-family:var(--font-display);font-stretch:112%;font-weight:800;font-si
 .timeline > li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding-bottom:36px;position:relative}
 .timeline > li::before{content:"";position:absolute;left:27px;top:44px;bottom:0;border-left:1px dashed var(--line)}
 .timeline > li:last-child::before{display:none}
-.t-num{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:var(--font-mono);color:var(--gold);background:var(--bg)}
+.t-num{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:var(--font-mono);font-weight:var(--mono-w);color:var(--gold);background:var(--bg)}
 .t-body{display:grid;gap:8px;padding-top:6px}
 .t-body h3{font-size:22px}
 .t-body p{color:var(--muted);max-width:62ch}
@@ -84,20 +84,20 @@ legend{font-family:var(--font-display);font-stretch:112%;font-weight:800;font-si
 @media (max-width:860px){ .grid2,.grid3{grid-template-columns:1fr} }
 .terms{counter-reset:t;display:grid;gap:14px;margin:0;padding:0;list-style:none;max-width:72ch}
 .terms li{counter-increment:t;display:grid;grid-template-columns:40px 1fr;gap:12px;color:var(--muted)}
-.terms li::before{content:"§" counter(t);font-family:var(--font-mono);color:var(--gold)}
+.terms li::before{content:"§" counter(t);font-family:var(--font-mono);font-weight:var(--mono-w);color:var(--gold)}
 .terms b{color:var(--fg);font-weight:600}
 details{border-bottom:1px dashed var(--line);padding-block:16px}
 summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--font-mono);color:var(--gold)}
+summary::after{content:"+";font-family:var(--font-mono);font-weight:var(--mono-w);color:var(--gold)}
 details[open] summary::after{content:"–"}
 details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .ticket{border:1px dashed var(--gold);border-radius:var(--r);padding:24px;display:grid;gap:6px;background:var(--panel)}
-.ticket .id{font-family:var(--font-mono);font-size:clamp(24px,4vw,34px);color:var(--gold);letter-spacing:.04em}
+.ticket .id{font-family:var(--font-mono);font-weight:var(--mono-w);font-size:clamp(24px,4vw,34px);color:var(--gold);letter-spacing:.04em}
 .summary{display:grid;gap:0;margin:0}
 .summary div{display:flex;justify-content:space-between;gap:16px;padding-block:10px;border-bottom:1px dashed var(--line-soft);font-size:15px}
 .summary dt{color:var(--muted)}
-.summary dd{margin:0;text-align:right;font-family:var(--font-mono);font-size:14px;overflow-wrap:anywhere}
+.summary dd{margin:0;text-align:right;font-family:var(--font-mono);font-weight:var(--mono-w);font-size:14px;overflow-wrap:anywhere}
 .summary.nums dd{white-space:nowrap}
 .dd-sub{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
 .callout{border:1px solid color-mix(in srgb, var(--warn) 50%, transparent);background:color-mix(in srgb, var(--warn) 9%, transparent);border-radius:var(--r);padding:16px 18px;font-size:15px}
@@ -142,7 +142,7 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .sort-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 @media (max-width:980px){ .sort-grid{grid-template-columns:1fr 1fr} }
 @media (max-width:560px){ .sort-grid{grid-template-columns:1fr} }
-.sym{font-family:var(--font-mono);font-size:22px;color:var(--gold)}
+.sym{font-family:var(--font-mono);font-weight:var(--mono-w);font-size:22px;color:var(--gold)}
 .sort-grid h3{font-size:19px}
 .sort-foot{margin-top:24px;color:var(--muted)}
 .source-note{margin-top:32px;border-top:1px dashed var(--line);border-bottom:0}
@@ -242,12 +242,12 @@ CSS = BASE_CSS.replace("--green:#39ff8c;", "--green:#39ff8c;\n  --warn:#e8896b; 
 
 # Schriften liegen lokal in /fonts (keine Verbindung zu Google, Lizenz: SIL OFL 1.1)
 FONT_CSS = """
-@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-standard-normal.woff2) format("woff2")}
-@font-face{font-family:"Figtree";font-style:normal;font-display:swap;font-weight:300 900;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
+/* Lilita One hat nur einen Schnitt: Gewichtsbereich angeben, damit der Browser kein künstliches Fett erzeugt */
+@font-face{font-family:"Lilita One";font-style:normal;font-display:swap;font-weight:100 1000;src:url(fonts/lilita-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-style:normal;font-display:swap;font-weight:200 1000;src:url(fonts/nunito-latin-wght-normal.woff2) format("woff2")}
 """
-FONTS = '<link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>'
+FONTS = ('<link rel="preload" href="fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
+         '<link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
 
 SEAL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
