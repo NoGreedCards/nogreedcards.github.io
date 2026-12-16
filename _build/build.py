@@ -364,8 +364,8 @@ old_steps = landing[landing.index('      <ol class="steps"'):landing.index('    
 landing = landing.replace(old_steps, '''      <ol class="steps" aria-label="So läuft ein Ankauf ab">
         <li><b>Anfrage</b><span>Du füllst das Formular in 2 Minuten aus.</span></li>
         <li><b>Angebot</b><span>Du bekommst ein festes Angebot per WhatsApp oder E-Mail. Unverbindlich.</span></li>
-        <li><b>Versand oder Abholung</b><span>Du schickst die Karten per Post, oder ich hole deinen Bulk nach Absprache bei dir ab.</span></li>
-        <li><b>Auszahlung</b><span>Dein Geld kommt innerhalb von 2 Werktagen nach Eingang, per PayPal oder Überweisung.</span></li>
+        <li><b>Versand oder Abholung</b><span>Du schickst die Karten per Post, Porto bis 10 € bekommst du zurück. Wohnst du im Umkreis, hole ich deinen Bulk auch gern bei dir ab.</span></li>
+        <li><b>Auszahlung</b><span>Per PayPal oder Überweisung innerhalb von 2 Werktagen nach Eingang. Bei Abholung auf Wunsch sofort in bar.</span></li>
       </ol>
       <p style="margin-top:24px"><a href="ablauf.html" style="color:var(--gold-soft)">Alle Schritte und Ankaufbedingungen ansehen →</a></p>''')
 assert landing.count("kontakt.html") == 0
@@ -462,7 +462,9 @@ ankauf = f'''<main>
             <div class="opts">
               <label class="opt"><input type="radio" name="auszahlung" value="PayPal" checked><span>PayPal</span></label>
               <label class="opt"><input type="radio" name="auszahlung" value="Überweisung"><span>Überweisung</span></label>
+              <label class="opt" id="opt-bar" hidden><input type="radio" name="auszahlung" value="Bar bei Abholung"><span>Bar bei Abholung</span></label>
             </div>
+            <small id="az-hint">Das Porto bis 10 € zahle ich dir mit der Auszahlung zurück. Heb dafür den Beleg auf.</small>
           </div>
         </fieldset>
 
@@ -518,7 +520,7 @@ ankauf = f'''<main>
         <p class="receipt-foot bonus" id="s-tipp"></p>
       </div>
       <div class="side-note"><b>Fester Betrag</b><span>Sobald du mein Angebot annimmst, steht dein Betrag fest. Weicht deine Sendung stark ab, entscheidest du: angepasster Betrag oder Karten zurück. Details in den <a href="ablauf.html#bedingungen" style="color:var(--gold-soft)">Ankaufbedingungen</a>.</span></div>
-      <div class="side-note"><b>Was danach passiert</b><span>Du bekommst ein Angebot per WhatsApp oder E-Mail. Erst wenn du zusagst, schickst du die Karten per Post, oder wir machen einen Termin zur Abholung aus.</span></div>
+      <div class="side-note"><b>Was danach passiert</b><span>Du bekommst ein Angebot per WhatsApp oder E-Mail. Erst wenn du zusagst, schickst du die Karten per Post, Porto bis 10 € bekommst du zurück. Oder wir machen einen Termin zur Abholung aus, auf Wunsch mit Barzahlung.</span></div>
     </aside>
   </div>
 </main>'''
@@ -549,7 +551,7 @@ ankauf_js = read("prices.js") + r"""
     $('fs-bulk').hidden=!hatBulk(); $('fs-einzel').hidden=!hatEinzel();
     $('fs-bulk').disabled=!hatBulk(); $('fs-einzel').disabled=!hatEinzel();
     if (location.hash !== '#'+m) { try { history.replaceState(null,'','#'+m); } catch(e){} }
-    calc();
+    calc(); if (typeof setBar==='function') setBar();
   }
   for (var k in tabs) (function(k){ tabs[k].addEventListener('click', function(){ setMode(k); }); })(k);
 
@@ -597,8 +599,17 @@ ankauf_js = read("prices.js") + r"""
   function setUebergabe(){
     var ab=uebergabe()==='Abholung gewünscht';
     $('f-ort').hidden=!ab; if(!ab) flag('f-ort','err-ort',false);
-    $('ue-hint').innerHTML = ab ? 'Je nachdem, wo du wohnst, hole ich deinen Bulk nach Absprache bei dir ab, soweit es machbar ist. Den Termin klären wir mit dem Angebot.'
-                                : 'Du verschickst die Karten nach meiner Zusage. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a>';
+    $('ue-hint').innerHTML = ab ? 'Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache gern bei dir ab. Auf Wunsch bekommst du dein Geld dann direkt bar. Den Termin klären wir mit dem Angebot.'
+                                : 'Du verschickst die Karten nach meiner Zusage. Porto bis 10 € bekommst du mit der Auszahlung zurück. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a>';
+    setBar();
+  }
+  // Bargeld gibt es nur bei Abholung
+  function setBar(){
+    var ab=abholung(), bar=form.querySelector('input[name="auszahlung"][value="Bar bei Abholung"]');
+    $('opt-bar').hidden=!ab;
+    if(!ab && bar.checked) form.querySelector('input[name="auszahlung"][value="PayPal"]').checked=true;
+    $('az-hint').textContent = ab ? 'Bei Abholung bekommst du dein Geld auf Wunsch direkt bar in die Hand.'
+                                  : 'Das Porto bis 10 € zahle ich dir mit der Auszahlung zurück. Heb dafür den Beleg auf.';
   }
   form.querySelectorAll('input[name="uebergabe"]').forEach(function(r){ r.addEventListener('change', setUebergabe); });
   setUebergabe();
@@ -717,8 +728,8 @@ danke_js = r"""
   if(s.karten) rows.push(['Einzelkarten',s.karten+' Zeilen']);
   if(s.uebergabe) rows.push(['Übergabe',s.uebergabe]);
   if(s.uebergabe && s.uebergabe.indexOf('Abholung')===0){
-    document.getElementById('callout').innerHTML='<b>Abholung angefragt.</b> Mit dem Angebot sage ich dir, ob und wann ich deinen Bulk abholen kann.';
-    var t=document.querySelector('#tl-3 .t-body'); t.innerHTML='<b>Du sagst zu</b><p>Dann machen wir einen Termin aus und ich hole die Karten bei dir ab. Leg einen Zettel mit deiner Anfragenummer dazu.</p>';
+    document.getElementById('callout').innerHTML='<b>Abholung angefragt.</b> Mit dem Angebot sage ich dir, wann ich deinen Bulk abholen kann.';
+    var t=document.querySelector('#tl-3 .t-body'); t.innerHTML='<b>Du sagst zu</b><p>Dann machen wir einen Termin aus und ich hole die Karten bei dir ab. Hast du Bargeld gewählt, bekommst du dein Geld direkt bei der Übergabe.</p>';
   }
   rows.push(['Kontakt über',s.kontaktweg],['Auszahlung',s.auszahlung],['Schätzung',s.schaetzung]);
   var dl=document.getElementById('summary');
@@ -768,14 +779,14 @@ versand = f'''<main>
       </div>
       <div class="card">
         <h3>Wer zahlt das Porto?</h3>
-        <p>Das Porto zahlst du. Ab 5.000 Karten, das sind etwa 9 kg, erstatte ich dir bis zu 6,99 € mit der Auszahlung.</p>
+        <p>Das Porto übernehme ich bis 10 €. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück. Schick mir dafür ein Foto vom Beleg mit der Sendungsnummer.</p>
         <p>Geht ein Paket verloren, gilt die Sendungsverfolgung. Deshalb nie ohne Sendungsnummer verschicken.</p>
       </div>
     </div>
     <div class="card" id="abholung">
       <span class="chip" style="justify-self:start">Abholung</span>
       <h3>Lieber abholen lassen?</h3>
-      <p>Je nachdem, wo du wohnst, hole ich deinen Bulk nach Absprache auch bei dir ab, soweit es machbar ist. Wähl dafür im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Ob und wann ich vorbeikomme, sage ich dir mit dem Angebot.</p>
+      <p>Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache gern bei dir ab. Dann sparst du dir das Verpacken, und auf Wunsch bekommst du dein Geld direkt bar bei der Übergabe. Wähl dafür im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Den Termin klären wir mit dem Angebot.</p>
     </div>
   </div>
 </main>'''
@@ -795,9 +806,9 @@ ablauf = f'''<main>
       <ol class="timeline">
         <li><span class="t-num">01</span><div class="t-body"><h3>Anfrage</h3><p>Du füllst das Ankauf-Formular aus: Bulk nach Gewicht ab 500 Karten (etwa 0,9 kg), eine Liste deiner Einzelkarten oder beides zusammen. Das dauert etwa 2 Minuten.</p><div class="t-meta"><span class="chip">Du</span><span class="chip">2 Min.</span></div></div></li>
         <li><span class="t-num">02</span><div class="t-body"><h3>Angebot</h3><p>Ich schicke dir ein Angebot mit festem Betrag per WhatsApp oder E-Mail, je nachdem, was du im Formular gewählt hast. Bulk nach Kilopreis, Einzelkarten zu 80 % des aktuellen Cardmarket-Preises. Bei Einzelkarten frage ich eventuell nach Fotos.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">meist in 2 Tagen</span></div></div></li>
-        <li><span class="t-num">03</span><div class="t-body"><h3>Versand oder Abholung</h3><p>Du sagst zu und schickst die Karten per Post mit deiner Anfragenummer. <a href="versand.html" style="color:var(--gold-soft)">Versandanleitung</a> Bulk hole ich je nach Wohnort nach Absprache auch bei dir ab, das wählst du im Formular.</p><div class="t-meta"><span class="chip">Du</span></div></div></li>
+        <li><span class="t-num">03</span><div class="t-body"><h3>Versand oder Abholung</h3><p>Du sagst zu und schickst die Karten per Post mit deiner Anfragenummer. <a href="versand.html" style="color:var(--gold-soft)">Versandanleitung</a> Porto bis 10 € zahle ich dir zurück. Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache auch bei dir ab, das wählst du im Formular.</p><div class="t-meta"><span class="chip">Du</span></div></div></li>
         <li><span class="t-num">04</span><div class="t-body"><h3>Prüfung</h3><p>Ich kontrolliere Bulk nach Gewicht und Stichprobe und prüfe Einzelkarten auf Zustand und Echtheit. Passt die Sendung, bleibt es beim zugesagten Betrag. Weicht sie stark ab, entscheidest du: angepasster Betrag oder Karten zurück.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">bis 2 Werktage nach Eingang</span></div></div></li>
-        <li><span class="t-num">05</span><div class="t-body"><h3>Auszahlung</h3><p>Du bekommst dein Geld per PayPal oder Überweisung. Dazu einen Ankaufbeleg als PDF.</p><div class="t-meta"><span class="chip chip-gold">Fertig</span></div></div></li>
+        <li><span class="t-num">05</span><div class="t-body"><h3>Auszahlung</h3><p>Du bekommst dein Geld per PayPal oder Überweisung, zusammen mit deinem Porto bis 10 €. Hole ich ab, auf Wunsch direkt bar bei der Übergabe. Dazu bekommst du einen Ankaufbeleg.</p><div class="t-meta"><span class="chip chip-gold">Fertig</span></div></div></li>
       </ol>
     </div>
   </section>
@@ -821,7 +832,8 @@ ablauf = f'''<main>
         <li><span><b>Zustand:</b> Stark beschädigt heißt: Knicke, Risse oder Wasserschäden. Einzelkarten bewerte ich nach der Cardmarket-Zustandsskala.</span></li>
         <li><span><b>Preis:</b> Bei Einzelkarten gilt der Cardmarket-Preis am Tag der Prüfung, für den passenden Zustand und die passende Sprache.</span></li>
         <li><span><b>Größere Abweichungen:</b> Fehlen mehr als 10 % des Gewichts oder stimmt die Aufteilung nach Sprache in großen Teilen nicht, berechne ich den Betrag nach Kilopreis neu und schicke dir Fotos und das Gewicht als Beleg. Du hast 7 Tage Zeit und wählst: angepasster Betrag oder Rücksendung deiner Karten, das Rückporto zahlst du. Antwortest du nicht, erinnere ich dich nach 7 Tagen und zahle dir nach 14 Tagen den angepassten Betrag aus.</span></li>
-        <li><span><b>Auszahlung:</b> Passt die Sendung, zahle ich innerhalb von 2 Werktagen nach Eingang per PayPal oder Überweisung aus.</span></li>
+        <li><span><b>Auszahlung:</b> Passt die Sendung, zahle ich innerhalb von 2 Werktagen nach Eingang per PayPal oder Überweisung aus. Bei Abholung zahle ich auf Wunsch bar bei der Übergabe, nachdem ich die Karten vor Ort gewogen und geprüft habe.</span></li>
+        <li><span><b>Porto:</b> Das Porto für deine Sendung erstatte ich bis 10 € mit der Auszahlung. Dafür brauche ich ein Foto vom Beleg mit Sendungsnummer.</span></li>
         <li><span><b>Minderjährige:</b> Verkauf nur mit Einverständnis der Eltern.</span></li>
         <li><span><b>Beleg:</b> Für jeden Ankauf stelle ich einen Ankaufbeleg mit Name, Datum, Karten und Preis aus.</span></li>
       </ol>
@@ -836,7 +848,8 @@ ablauf = f'''<main>
           <details><summary>Muss ich meine Karten vorher sortieren?</summary><p>Nein. Ich zahle Bulk nach Gewicht: 4,00 € je kg deutscher Bulk, 2,50 € je kg englischer Bulk, 5,00 € je kg Prize-Pack-Bulk. Du wiegst nur und trägst das Gewicht ein. <a href="index.html#wiegen" style="color:var(--gold-soft)">So wiegst du richtig</a></p></details>
           <details><summary>Wie bestimme ich das Gewicht?</summary><p>Mit einer Küchenwaage oder Personenwaage, ohne Hüllen, Alben und Karton. 100 Karten wiegen etwa 180 g, ein voller Schuhkarton mit 1.000 Karten also etwa 1,8 kg. Beispiele, was ein Karton bringt, findest du unter <a href="bulk-wert.html" style="color:var(--gold-soft)">Was ist mein Bulk wert?</a></p></details>
           <details><summary>Kaufst du auch englische oder japanische Karten?</summary><p>Englischen Bulk ja, für 2,50 € je kg. Bei anderen Sprachen schreib es bitte in die Nachricht, dann mache ich ein eigenes Angebot.</p></details>
-          <details><summary>Holst du die Karten auch ab?</summary><p>Ja, je nachdem, wo du wohnst, und nach Absprache. Wähl im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Mit dem Angebot sage ich dir, ob und wann ich vorbeikommen kann.</p></details>
+          <details><summary>Holst du die Karten auch ab?</summary><p>Ja, im Umkreis und nach Absprache. Wähl im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Auf Wunsch bekommst du dein Geld dann direkt bar bei der Übergabe.</p></details>
+          <details><summary>Wer zahlt das Porto?</summary><p>Ich, bis 10 €. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück.</p></details>
           <details><summary>Was ist mit Karten in Sammelalben?</summary><p>Bitte nimm sie vorher heraus. Alben und Hüllen kann ich nicht mit ankaufen.</p></details>
           <details><summary>Warum WhatsApp?</summary><p>Weil es schneller geht. Du kannst mir Fotos deiner Karten direkt schicken, und Rückfragen sind in einer Minute geklärt. Wer lieber nicht chattet, wählt im Formular E-Mail.</p></details>
           <details><summary>Bin ich nach der Anfrage zum Verkauf verpflichtet?</summary><p>Nein. Die Anfrage ist unverbindlich. Verkauft ist erst, wenn du mein Angebot annimmst.</p></details>
@@ -876,8 +889,8 @@ FRAGEN = [
     ("Muss ich sortieren?", f"Nein. Ich zahle Bulk nach Gewicht: {eur(PR['de'])} je kg deutscher Bulk, {eur(PR['en'])} je kg englischer Bulk und {eur(PR['pp'])} je kg Prize-Pack-Bulk. Du wiegst nur und schätzt grob, wie viel von welcher Sorte dabei ist."),
     ("Wie wiege ich meine Karten?", "Mit einer Küchenwaage stapelweise, bei großen Kisten mit der Personenwaage: einmal mit Kiste, einmal ohne. 100 Karten wiegen etwa 180 g, ein voller Schuhkarton mit 1.000 Karten also etwa 1,8 kg."),
     ("Was ist mit wertvollen Karten?", f"Einzelne wertvolle Karten kannst du zusätzlich als Einzelkarten anbieten. Dafür zahle ich {int(PR['quote']*100)} % des aktuellen Cardmarket-Preises."),
-    ("Wie und wann bekomme ich mein Geld?", "Per PayPal oder Überweisung, innerhalb von 2 Werktagen, nachdem deine Karten bei mir angekommen sind und zu deinen Angaben passen."),
-    ("Wer zahlt das Porto?", "Das Porto zahlst du. Ab 5.000 Karten, das sind etwa 9 kg, erstatte ich dir bis zu 6,99 € mit der Auszahlung."),
+    ("Wie und wann bekomme ich mein Geld?", "Per PayPal oder Überweisung, innerhalb von 2 Werktagen, nachdem deine Karten bei mir angekommen sind und zu deinen Angaben passen. Hole ich deine Karten ab, bekommst du dein Geld auf Wunsch direkt bar."),
+    ("Wer zahlt das Porto?", "Ich, bis 10 €. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück."),
 ]
 FAQ_LD = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FRAGEN]}, ensure_ascii=False)

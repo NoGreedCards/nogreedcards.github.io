@@ -615,8 +615,8 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
   if(s.karten) rows.push(['Einzelkarten',s.karten+' Zeilen']);
   if(s.uebergabe) rows.push(['Übergabe',s.uebergabe]);
   if(s.uebergabe && s.uebergabe.indexOf('Abholung')===0){
-    document.getElementById('callout').innerHTML='<b>Abholung angefragt.</b> Mit dem Angebot sage ich dir, ob und wann ich deinen Bulk abholen kann.';
-    var t=document.querySelector('#tl-3 .t-body'); t.innerHTML='<b>Du sagst zu</b><p>Dann machen wir einen Termin aus und ich hole die Karten bei dir ab. Leg einen Zettel mit deiner Anfragenummer dazu.</p>';
+    document.getElementById('callout').innerHTML='<b>Abholung angefragt.</b> Mit dem Angebot sage ich dir, wann ich deinen Bulk abholen kann.';
+    var t=document.querySelector('#tl-3 .t-body'); t.innerHTML='<b>Du sagst zu</b><p>Dann machen wir einen Termin aus und ich hole die Karten bei dir ab. Hast du Bargeld gewählt, bekommst du dein Geld direkt bei der Übergabe.</p>';
   }
   rows.push(['Kontakt über',s.kontaktweg],['Auszahlung',s.auszahlung],['Schätzung',s.schaetzung]);
   var dl=document.getElementById('summary');
