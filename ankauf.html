@@ -631,13 +631,13 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
         <div class="part-head"><span class="eyebrow">Teil 2 von 2</span><b>Kontakt und Auszahlung</b><span class="part-bar"><i style="width:100%"></i></span></div>
         <fieldset>
           <legend>Auszahlung</legend>
-          <div class="f"><span>Wie willst du dein Geld?</span>
+          <div class="f"><span id="az-frage">Wie willst du dein Geld?</span>
             <div class="opts">
+              <label class="opt" id="opt-bar" hidden><input type="radio" name="auszahlung" value="Bar bei Abholung"><span>Bargeld vor Ort</span></label>
               <label class="opt"><input type="radio" name="auszahlung" value="PayPal" checked><span>PayPal</span></label>
               <label class="opt"><input type="radio" name="auszahlung" value="Überweisung"><span>Überweisung</span></label>
-              <label class="opt" id="opt-bar" hidden><input type="radio" name="auszahlung" value="Bar bei Abholung"><span>Bar bei Abholung</span></label>
             </div>
-            <small id="az-hint">Das Porto bis 10&nbsp;€ zahle ich dir mit der Auszahlung zurück. Heb dafür den Beleg auf.</small>
+            <small id="az-hint">Ab 5.000 Karten, das sind etwa 9 kg, zahle ich dir das Porto komplett mit der Auszahlung zurück.</small>
           </div>
         </fieldset>
 
@@ -693,7 +693,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
         <p class="receipt-foot bonus" id="s-tipp"></p>
       </div>
       <div class="side-note"><b>Fester Betrag</b><span>Sobald du mein Angebot annimmst, steht dein Betrag fest. Weicht deine Sendung stark ab, entscheidest du: angepasster Betrag oder Karten zurück. Details in den <a href="ablauf.html#bedingungen" style="color:var(--gold-soft)">Ankaufbedingungen</a>.</span></div>
-      <div class="side-note"><b>Was danach passiert</b><span>Du bekommst ein Angebot per WhatsApp oder <span class="nobr">E-Mail</span>. Erst wenn du zusagst, schickst du die Karten per Post, Porto bis 10&nbsp;€ bekommst du zurück. Oder wir machen einen Termin zur Abholung aus, auf Wunsch mit Barzahlung.</span></div>
+      <div class="side-note"><b>Was danach passiert</b><span>Du bekommst ein Angebot per WhatsApp oder <span class="nobr">E-Mail</span>. Erst wenn du zusagst, schickst du die Karten per Post, ab 5.000 Karten auf meine Kosten. Oder wir machen einen Termin zur Abholung aus, und du bekommst dein Geld bar vor Ort oder per PayPal oder Überweisung.</span></div>
     </aside>
   </div>
 </main>
@@ -818,8 +818,8 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
   function setUebergabe(){
     var ab=uebergabe()==='Abholung gewünscht';
     $('f-ort').hidden=!ab; if(!ab) flag('f-ort','err-ort',false);
-    $('ue-hint').innerHTML = ab ? 'Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache gern bei dir ab. Auf Wunsch bekommst du dein Geld dann direkt bar. Den Termin klären wir mit dem Angebot.'
-                                : 'Du verschickst die Karten nach meiner Zusage. Porto bis 10 € bekommst du mit der Auszahlung zurück. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a>';
+    $('ue-hint').innerHTML = ab ? 'Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache gern bei dir ab. Im nächsten Schritt wählst du: Bargeld vor Ort oder trotzdem PayPal oder Überweisung. Den Termin klären wir mit dem Angebot.'
+                                : 'Du verschickst die Karten nach meiner Zusage. Ab 5.000 Karten übernehme ich das Porto komplett. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a>';
     setBar();
   }
   // Bargeld gibt es nur bei Abholung
@@ -827,8 +827,9 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
     var ab=abholung(), bar=form.querySelector('input[name="auszahlung"][value="Bar bei Abholung"]');
     $('opt-bar').hidden=!ab;
     if(!ab && bar.checked) form.querySelector('input[name="auszahlung"][value="PayPal"]').checked=true;
-    $('az-hint').textContent = ab ? 'Bei Abholung bekommst du dein Geld auf Wunsch direkt bar in die Hand.'
-                                  : 'Das Porto bis 10 € zahle ich dir mit der Auszahlung zurück. Heb dafür den Beleg auf.';
+    $('az-frage').textContent = ab ? 'Wie willst du dein Geld bei der Abholung?' : 'Wie willst du dein Geld?';
+    $('az-hint').textContent = ab ? 'Bargeld bekommst du direkt bei der Übergabe, nachdem ich die Karten vor Ort gewogen habe. Mit PayPal oder Überweisung zahle ich innerhalb von 2 Werktagen.'
+                                  : 'Ab 5.000 Karten, das sind etwa 9 kg, zahle ich dir das Porto komplett mit der Auszahlung zurück.';
   }
   form.querySelectorAll('input[name="uebergabe"]').forEach(function(r){ r.addEventListener('change', setUebergabe); });
   setUebergabe();
