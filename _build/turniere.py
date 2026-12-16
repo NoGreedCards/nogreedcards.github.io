@@ -9,10 +9,10 @@ T_CSS = r"""
   --t-fg:#ffffff; --t-muted:rgba(255,255,255,.74); --t-dim:rgba(255,255,255,.56);
   --glass:rgba(255,255,255,.075); --glass-2:rgba(255,255,255,.12); --glass-line:rgba(255,255,255,.2);
   --r-xl:32px; --r-lg:24px;
-  --font-display:"Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
-  --font-body:"Nunito", -apple-system, "Segoe UI", sans-serif;
-  --font-mono:"Nunito", -apple-system, "Segoe UI", sans-serif;   /* Zahlen, Preise, kleine Beschriftungen */
-  --mono-w:700;
+  --font-display:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;   /* Zahlen, Preise, kleine Beschriftungen */
+  --mono-w:500;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -72,7 +72,7 @@ p{margin:0;text-wrap:pretty}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-weight:var(--mono-w);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-lilac);
   padding:6px 12px;border-radius:999px;background:rgba(139,92,246,.18);border:1px solid rgba(196,176,255,.35);width:max-content;max-width:100%}
 .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t-green);box-shadow:0 0 10px var(--t-green)}
-.t-hero h1{font-size:clamp(34px,6.2vw,72px);font-weight:900;font-stretch:120%;margin-top:18px;line-height:1.02}
+.t-hero h1{font-size:clamp(34px,6.2vw,72px);font-weight:800;font-stretch:120%;margin-top:18px;line-height:1.02}
 .t-hero h1 small{display:block;font-size:.62em;font-stretch:112%;color:#fff;margin-top:4px}
 .t-hero h1 span{background:linear-gradient(120deg,var(--t-green-lt),var(--t-green) 45%,var(--t-lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
 .t-hero .lead{font-size:18px;color:var(--t-muted);max-width:52ch;margin-top:18px}
@@ -94,7 +94,7 @@ section{padding-block:clamp(36px,6vw,64px)}
 .date-orb{width:156px;height:156px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#0b3a30;
   background:radial-gradient(circle at 32% 26%,#e3fbef 0%,#97e0c3 32%,#56c09f 62%,#2f9c80 100%);
   border:3px solid #fff;box-shadow:inset 0 -8px 16px rgba(29,129,108,.45),inset 0 6px 10px rgba(255,255,255,.6),0 18px 36px -14px rgba(67,178,147,.85)}
-.date-orb b{font-family:var(--font-display);font-stretch:118%;font-weight:900;font-size:56px;line-height:.95}
+.date-orb b{font-family:var(--font-display);font-stretch:118%;font-weight:800;font-size:56px;line-height:.95}
 .date-orb span{font-family:var(--font-mono);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .event h3{font-size:clamp(24px,3.2vw,32px);font-weight:800}
 .event .when{color:var(--t-muted);margin-top:6px}
@@ -156,7 +156,7 @@ h2 .pd-sym{height:.82em;margin-left:.2em}
 .pa-text h2{font-size:clamp(28px,4vw,40px);font-weight:800}
 .pa-text p{color:var(--t-muted);max-width:56ch}
 .pa-badge{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--glass-line);font-weight:700;font-size:14px}
-.pa-badge i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--font-display);font-weight:900;font-size:12px;color:#fff;background:linear-gradient(160deg,#c4b0ff,#7c4fe0);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.pa-badge i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--font-display);font-weight:800;font-size:12px;color:#fff;background:linear-gradient(160deg,#c4b0ff,#7c4fe0);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
 .pa-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;counter-reset:st}
 .pa-steps::before{content:"";position:absolute;left:21px;right:calc(25% - 24px);top:20px;height:2px;background:linear-gradient(90deg,var(--t-green),var(--t-violet));opacity:.6;z-index:0}
 .pa-steps li{position:relative;z-index:1;display:grid;gap:8px;justify-items:start;align-content:start;min-width:0}

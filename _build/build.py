@@ -11,7 +11,7 @@ EXTRA_CSS = r"""
 [hidden]{display:none!important}
 /* ---- Unterseiten ---- */
 .page-hero{padding-block:56px 32px;display:grid;gap:14px}
-.page-hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:900;font-stretch:118%}
+.page-hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:800;font-stretch:118%}
 .page-hero h1 em{font-style:normal;color:var(--gold)}
 .crumbs{font-size:13px;color:var(--muted)}
 .crumbs a{color:var(--muted)}
@@ -133,7 +133,7 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .who{display:flex;gap:14px;align-items:center}
 .who div,.promise{display:grid;gap:4px;font-size:14px;color:var(--muted)}
 .who b,.promise b{color:var(--fg);font-weight:600;font-size:15px}
-.avatar{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:2px solid var(--gold);font-family:var(--font-display);font-weight:900;font-size:22px;color:var(--gold)}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:2px solid var(--gold);font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--gold)}
 .mini-score{display:grid;gap:4px;align-content:center;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);padding:14px 16px;text-decoration:none;font-size:13px;color:var(--muted);transition:border-color .15s}
 .mini-score:hover{border-color:var(--gold)}
 .mini-score b{font-family:var(--font-display);font-stretch:112%;font-size:18px;color:var(--fg)}
@@ -242,12 +242,9 @@ CSS = BASE_CSS.replace("--green:#39ff8c;", "--green:#39ff8c;\n  --warn:#e8896b; 
 
 # Schriften liegen lokal in /fonts (keine Verbindung zu Google, Lizenz: SIL OFL 1.1)
 FONT_CSS = """
-/* Lilita One hat nur einen Schnitt: Gewichtsbereich angeben, damit der Browser kein künstliches Fett erzeugt */
-@font-face{font-family:"Lilita One";font-style:normal;font-display:swap;font-weight:100 1000;src:url(fonts/lilita-one-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Nunito";font-style:normal;font-display:swap;font-weight:200 1000;src:url(fonts/nunito-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Rubik";font-style:normal;font-display:swap;font-weight:300 900;src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2")}
 """
-FONTS = ('<link rel="preload" href="fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
-         '<link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')
+FONTS = '<link rel="preload" href="fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
 
 SEAL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -365,10 +362,10 @@ landing = landing.replace('<a class="btn btn-line" href="kontakt.html">Bulk anbi
 landing = landing.replace('<a class="btn btn-gold" href="kontakt.html">Karten anfragen</a>', '<a class="btn btn-gold" href="ankauf.html#einzel">Karten anfragen</a>')
 old_steps = landing[landing.index('      <ol class="steps"'):landing.index('      </ol>') + len('      </ol>')]
 landing = landing.replace(old_steps, '''      <ol class="steps" aria-label="So läuft ein Ankauf ab">
-        <li><b>Anfrage</b><span>Formular ausfüllen, dauert 2 Minuten.</span></li>
-        <li><b>Angebot</b><span>Du bekommst ein Angebot per WhatsApp oder E-Mail.</span></li>
-        <li><b>Versand oder Abholung</b><span>Du schickst die Karten per Post. Bulk hole ich nach Absprache auch bei dir ab.</span></li>
-        <li><b>Prüfung und Auszahlung</b><span>Ich wiege nach und zahle dir den Betrag aus.</span></li>
+        <li><b>Anfrage</b><span>Du füllst das Formular in 2 Minuten aus.</span></li>
+        <li><b>Angebot</b><span>Du bekommst ein festes Angebot per WhatsApp oder E-Mail. Unverbindlich.</span></li>
+        <li><b>Versand oder Abholung</b><span>Du schickst die Karten per Post, oder ich hole deinen Bulk nach Absprache bei dir ab.</span></li>
+        <li><b>Auszahlung</b><span>Dein Geld kommt innerhalb von 2 Werktagen nach Eingang, per PayPal oder Überweisung.</span></li>
       </ol>
       <p style="margin-top:24px"><a href="ablauf.html" style="color:var(--gold-soft)">Alle Schritte und Ankaufbedingungen ansehen →</a></p>''')
 assert landing.count("kontakt.html") == 0
@@ -377,13 +374,13 @@ ORG_LD = json.dumps({
     "@context": "https://schema.org", "@type": "Organization",
     "name": "NoGreedCards", "url": SITE, "logo": SITE + "ngc-logo.png",
     "email": "nogreedtcg@gmail.com",
-    "description": "Ankauf von Pokémon-Karten: Bulk nach Gewicht ohne Sortieren (deutsch 4 € je kg, englisch 2,50 € je kg, Prize Pack 5 € je kg), Einzelkarten zu 70 % des Cardmarket-Preises. Aus dem Saarland, Ankauf per Post.",
+    "description": "Ankauf von Pokémon-Karten: Bulk nach Gewicht ohne Sortieren (deutsch 4 € je kg, englisch 2,50 € je kg, Prize Pack 5 € je kg), Einzelkarten zu 80 % des Cardmarket-Preises. Aus dem Saarland, Ankauf per Post.",
     "areaServed": [{"@type": "State", "name": "Saarland"}, {"@type": "Country", "name": "Deutschland"}],
     "knowsAbout": ["Pokémon-Sammelkarten", "Bulk-Ankauf"],
     "sameAs": ["https://www.youtube.com/@NoGreedCollector"]
 }, ensure_ascii=False)
 page("index.html", "Pokémon Karten verkaufen im Saarland: Bulk-Ankauf · NoGreedCards",
-     "Pokémon-Karten verkaufen ohne Sortieren: NoGreedCards aus dem Saarland kauft deinen Bulk nach Gewicht, 4 € je kg deutsch, und Einzelkarten zu 70 % des Cardmarket-Preises. Ankauf per Post.",
+     "Pokémon-Karten verkaufen ohne Sortieren: NoGreedCards aus dem Saarland kauft deinen Bulk nach Gewicht, 4 € je kg deutsch, und Einzelkarten zu 80 % des Cardmarket-Preises. Ankauf per Post.",
      "", landing, read("prices.js") + read("landing.js"), ORG_LD)
 
 # ---------------- Anfrage ----------------
@@ -391,7 +388,7 @@ ankauf = f'''<main>
   <div class="wrap page-hero">
     <div class="crumbs"><a href="index.html">Start</a> / Ankauf-Anfrage</div>
     <h1>Was willst du <em>verkaufen</em>?</h1>
-    <p class="lead">Zwei kurze Teile, etwa 2 Minuten. Du bekommst ein Angebot per WhatsApp oder E-Mail. Bitte schick noch keine Karten, bevor du das Angebot hast.</p>
+    <p class="lead">In 2 Minuten zu deinem festen Angebot, per WhatsApp oder E-Mail. Unverbindlich: Du entscheidest danach, ob du verkaufst. Bitte schick noch keine Karten, bevor du das Angebot hast.</p>
     <div style="margin-top:12px">{stepper(1)}</div>
   </div>
 
@@ -402,7 +399,7 @@ ankauf = f'''<main>
         <div class="part-head"><span class="eyebrow">Teil 1 von 2</span><b>Deine Karten</b><span class="part-bar"><i style="width:50%"></i></span></div>
         <div class="tabs" role="tablist" aria-label="Art des Ankaufs">
           <button type="button" class="tab" role="tab" id="tab-bulk" aria-controls="fs-bulk" aria-selected="true"><b>Bulk</b><span>nach Gewicht, ohne Sortieren</span></button>
-          <button type="button" class="tab" role="tab" id="tab-einzel" aria-controls="fs-einzel" aria-selected="false"><b>Einzelkarten</b><span>70 % vom Cardmarket-Preis</span></button>
+          <button type="button" class="tab" role="tab" id="tab-einzel" aria-controls="fs-einzel" aria-selected="false"><b>Einzelkarten</b><span>80 % vom Cardmarket-Preis</span></button>
           <button type="button" class="tab" role="tab" id="tab-beide" aria-controls="fs-bulk fs-einzel" aria-selected="false"><b>Bulk + Einzelkarten</b><span>beides in einer Anfrage</span></button>
         </div>
         <input type="hidden" name="art" id="art" value="Bulk">
@@ -521,7 +518,7 @@ ankauf = f'''<main>
         <p class="receipt-foot bonus" id="s-tipp"></p>
       </div>
       <div class="side-note"><b>Fester Betrag</b><span>Sobald du mein Angebot annimmst, steht dein Betrag fest. Weicht deine Sendung stark ab, entscheidest du: angepasster Betrag oder Karten zurück. Details in den <a href="ablauf.html#bedingungen" style="color:var(--gold-soft)">Ankaufbedingungen</a>.</span></div>
-      <div class="side-note"><b>Was danach passiert</b><span>Ich melde mich mit einem Angebot, per WhatsApp oder E-Mail. Erst wenn du zusagst, schickst du die Karten per Post, oder wir machen einen Termin zur Abholung aus.</span></div>
+      <div class="side-note"><b>Was danach passiert</b><span>Du bekommst ein Angebot per WhatsApp oder E-Mail. Erst wenn du zusagst, schickst du die Karten per Post, oder wir machen einen Termin zur Abholung aus.</span></div>
     </aside>
   </div>
 </main>'''
@@ -567,7 +564,7 @@ ankauf_js = read("prices.js") + r"""
     if (mode==='beide'){
       var b=last, w=ngcNum($('wert').value), e=Math.round(w*100*P.quote);
       rows+=row('Bulk · '+kgTxt(b.kg), b.ok?ngcFmt(b.cent):'–');
-      rows+=row('Einzelkarten · 70 % von '+(w?ngcFmt(Math.round(w*100)):'–'), w?ngcFmt(e):'–');
+      rows+=row('Einzelkarten · 80 % von '+(w?ngcFmt(Math.round(w*100)):'–'), w?ngcFmt(e):'–');
       var sum=(b.ok?b.cent:0)+(w?e:0);
       $('s-total').textContent = sum ? ngcFmt(sum) : '–';
       $('s-foot').textContent = b.kg>0 && !b.ok ? minTxt()
@@ -583,7 +580,7 @@ ankauf_js = read("prices.js") + r"""
     } else {
       var v=ngcNum($('wert').value);
       rows+=row('Cardmarket-Wert', v?ngcFmt(Math.round(v*100)):'–');
-      rows+=row('Ankaufsquote', '70 %');
+      rows+=row('Ankaufsquote', '80 %');
       $('s-total').textContent = v ? ngcFmt(Math.round(v*100*P.quote)) : '–';
       $('s-foot').textContent='Ich prüfe jede Karte und ihren aktuellen Cardmarket-Preis selbst.';
     }
@@ -685,7 +682,7 @@ danke = f'''<main>
   <div class="wrap page-hero">
     <div class="crumbs"><a href="index.html">Start</a> / Anfrage gesendet</div>
     <h1>Danke, deine Anfrage ist <em>da</em>.</h1>
-    <p class="lead" id="hello">Ich schaue sie mir an und melde mich mit einem Angebot auf dem Weg, den du gewählt hast.</p>
+    <p class="lead" id="hello">Du bekommst dein Angebot auf dem Weg, den du gewählt hast. Bis dahin musst du nichts weiter tun.</p>
     <div style="margin-top:12px">{stepper(2)}</div>
   </div>
   <div class="wrap grid2" style="padding-bottom:80px;align-items:start">
@@ -797,7 +794,7 @@ ablauf = f'''<main>
     <div class="wrap">
       <ol class="timeline">
         <li><span class="t-num">01</span><div class="t-body"><h3>Anfrage</h3><p>Du füllst das Ankauf-Formular aus: Bulk nach Gewicht ab 500 Karten (etwa 0,9 kg), eine Liste deiner Einzelkarten oder beides zusammen. Das dauert etwa 2 Minuten.</p><div class="t-meta"><span class="chip">Du</span><span class="chip">2 Min.</span></div></div></li>
-        <li><span class="t-num">02</span><div class="t-body"><h3>Angebot</h3><p>Ich schicke dir ein Angebot mit festem Betrag per WhatsApp oder E-Mail, je nachdem, was du im Formular gewählt hast. Bulk nach Kilopreis, Einzelkarten zu 70 % des aktuellen Cardmarket-Preises. Bei Einzelkarten frage ich eventuell nach Fotos.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">meist in 2 Tagen</span></div></div></li>
+        <li><span class="t-num">02</span><div class="t-body"><h3>Angebot</h3><p>Ich schicke dir ein Angebot mit festem Betrag per WhatsApp oder E-Mail, je nachdem, was du im Formular gewählt hast. Bulk nach Kilopreis, Einzelkarten zu 80 % des aktuellen Cardmarket-Preises. Bei Einzelkarten frage ich eventuell nach Fotos.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">meist in 2 Tagen</span></div></div></li>
         <li><span class="t-num">03</span><div class="t-body"><h3>Versand oder Abholung</h3><p>Du sagst zu und schickst die Karten per Post mit deiner Anfragenummer. <a href="versand.html" style="color:var(--gold-soft)">Versandanleitung</a> Bulk hole ich je nach Wohnort nach Absprache auch bei dir ab, das wählst du im Formular.</p><div class="t-meta"><span class="chip">Du</span></div></div></li>
         <li><span class="t-num">04</span><div class="t-body"><h3>Prüfung</h3><p>Ich kontrolliere Bulk nach Gewicht und Stichprobe und prüfe Einzelkarten auf Zustand und Echtheit. Passt die Sendung, bleibt es beim zugesagten Betrag. Weicht sie stark ab, entscheidest du: angepasster Betrag oder Karten zurück.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">bis 2 Werktage nach Eingang</span></div></div></li>
         <li><span class="t-num">05</span><div class="t-body"><h3>Auszahlung</h3><p>Du bekommst dein Geld per PayPal oder Überweisung. Dazu einen Ankaufbeleg als PDF.</p><div class="t-meta"><span class="chip chip-gold">Fertig</span></div></div></li>
@@ -888,7 +885,7 @@ wert = f"""<main>
   <div class="wrap page-hero">
     <div class="crumbs"><a href="index.html">Start</a> / Was ist mein Bulk wert?</div>
     <h1>Was ist mein Pokémon-<em>Bulk</em> wert?</h1>
-    <p class="lead">Bulk sind die vielen Karten, die beim Sammeln übrig bleiben. Ich kaufe sie nach Gewicht, ohne dass du sortieren musst. Hier siehst du die Kilopreise und drei Beispiele.</p>
+    <p class="lead">Bulk sind die vielen Karten, die beim Sammeln übrig bleiben. Statt dass sie im Schrank liegen, bekommst du dafür Geld nach Gewicht, ohne zu sortieren. Hier siehst du die Kilopreise und drei Beispiele.</p>
     <div class="hero-actions"><a class="btn btn-gold" href="ankauf.html#bulk">Bulk anbieten</a><a class="text-link" href="index.html#bulk-calc">Zum Bulk-Rechner →</a></div>
   </div>
 
