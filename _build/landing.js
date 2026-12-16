@@ -2,7 +2,7 @@
   var int=new Intl.NumberFormat('de-DE');
   function $(id){return document.getElementById(id);}
 
-  // Einzelkarten: 70 % vom Cardmarket-Preis
+  // Einzelkarten: 80 % vom Cardmarket-Preis
   var cm=$('cm-price'), cmOut=$('calc-val');
   function single(){var v=ngcNum(cm.value);cmOut.textContent=v?ngcFmt(Math.round(v*100*NGC_PREISE.quote)):'–';}
   cm.addEventListener('input',single);single();

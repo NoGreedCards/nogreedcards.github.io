@@ -12,10 +12,10 @@
   --gold:#d9b563;      /* Akzent 1: Preise, Siegel */
   --gold-soft:#f0dba8;
   --green:#39ff8c;     /* Akzent 2: nur Haken + Fokus */
-  --font-display:"Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
-  --font-body:"Nunito", -apple-system, "Segoe UI", sans-serif;
-  --font-mono:"Nunito", -apple-system, "Segoe UI", sans-serif;   /* Zahlen, Preise, kleine Beschriftungen */
-  --mono-w:700;
+  --font-display:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;   /* Zahlen, Preise, kleine Beschriftungen */
+  --mono-w:500;
   --r:10px;
   color-scheme:dark;
 }
@@ -57,7 +57,7 @@ nav a:hover{color:var(--gold-soft)}
 
 /* Hero */
 .hero{padding-block:72px 56px;display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(44px,7.4vw,88px);font-weight:900;font-stretch:118%}
+.hero h1{font-size:clamp(44px,7.4vw,88px);font-weight:800;font-stretch:118%}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero .lead{margin-top:20px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -65,7 +65,7 @@ nav a:hover{color:var(--gold-soft)}
 .trust li{display:flex;align-items:center;gap:8px}
 .trust svg{width:14px;height:14px;flex-shrink:0}
 
-/* Beleg-Karte im Hero: zeigt das 70 %-Prinzip als Rechnung */
+/* Beleg-Karte im Hero: zeigt das 80 %-Prinzip als Rechnung */
 .receipt{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .receipt::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;border-bottom:2px dashed var(--bg)}
 .receipt-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px dashed var(--line)}
@@ -95,7 +95,7 @@ section{padding-block:80px}
 .path p{color:var(--muted)}
 .chip{font-family:var(--font-mono);font-weight:var(--mono-w);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .chip-gold{border-color:color-mix(in srgb, var(--gold) 50%, transparent);color:var(--gold)}
-.big{font-family:var(--font-display);font-stretch:118%;font-weight:900;font-size:64px;line-height:1;color:var(--gold)}
+.big{font-family:var(--font-display);font-stretch:118%;font-weight:800;font-size:64px;line-height:1;color:var(--gold)}
 .big small{font-size:18px;font-weight:600;color:var(--muted);font-stretch:100%;margin-left:6px}
 
 /* Preisliste */
@@ -131,7 +131,7 @@ section{padding-block:80px}
 .reviews{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .score{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:center;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);padding:28px;text-decoration:none;transition:border-color .15s;min-width:0}
 .score:hover{border-color:var(--gold)}
-.score-num{grid-row:span 2;font-family:var(--font-display);font-stretch:118%;font-weight:900;font-size:56px;line-height:1;color:var(--gold)}
+.score-num{grid-row:span 2;font-family:var(--font-display);font-stretch:118%;font-weight:800;font-size:56px;line-height:1;color:var(--gold)}
 .score-num.ph{color:var(--muted)}
 .score-name{font-weight:600;font-size:17px}
 .score-meta{color:var(--muted);font-size:14px}

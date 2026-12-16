@@ -6,7 +6,7 @@ var NGC_PREISE = {
   de: 400,           // deutscher Bulk, 4,00 € je kg
   en: 250,           // englischer Bulk, 2,50 € je kg
   pp: 500,           // Prize-Pack-Bulk, 5,00 € je kg
-  quote: 0.7         // Einzelkarten: 70 % vom Cardmarket-Preis
+  quote: 0.8         // Einzelkarten: 80 % vom Cardmarket-Preis
 };
 // Zahl mit Tausenderpunkt (Stückzahlen, Euro)
 function ngcNum(s){ var v=parseFloat(String(s).replace(/\./g,'').replace(',','.')); return isFinite(v)&&v>0?v:0; }

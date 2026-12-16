@@ -10,4 +10,4 @@ Alle Seiten im Hauptordner werden aus diesen Dateien erzeugt:
 - `glass.css`: Glas-Optik wie die Turnierseite (Kopfzeile, Karten, Knöpfe, Farbflächen), wird an das CSS aller Ankaufseiten angehängt
 - `build.py`: Unterseiten (Ankauf, Danke, Versand, Ablauf, Impressum, Datenschutz) und gemeinsames Design
 
-Schriften liegen in `fonts/` (Lilita One für Überschriften, Nunito für Text und Zahlen, SIL Open Font License). Ordner mit `_` am Anfang veröffentlicht GitHub Pages nicht.
+Schriften liegen in `fonts/` (Rubik für Überschriften, Text und Zahlen, SIL Open Font License). Ordner mit `_` am Anfang veröffentlicht GitHub Pages nicht.
