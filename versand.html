@@ -328,7 +328,13 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 @media (max-width:1080px){ .rate-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:620px){ .rate-grid{grid-template-columns:1fr 1fr;gap:12px} }
 .rate-tile{gap:8px;align-content:start}
-.rate-tile h3{font-size:16px;line-height:1.25}
+.rate-tile h3{font-size:16px;line-height:1.25;min-height:2.5em}
+@media (max-width:1080px){ .rt-gold{grid-column:span 2} }
+@media (max-width:620px){ .rt-gold{grid-column:1 / -1} }
+@media (min-width:981px){ .sort-grid h3{min-height:2.5em} }
+.path-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+.path-list li{display:flex;gap:8px;align-items:flex-start}
+.path-list svg{flex:none;width:16px;height:16px;margin-top:3px}
 .rt-price{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:4px}
 .rt-unit{font-size:13px;color:var(--muted);line-height:1.4}
 .rt-gold{border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
@@ -337,7 +343,11 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .calc-q{margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--fg)}
 .calc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .calc-tab{font:inherit;text-align:left;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg);display:grid;gap:2px;transition:border-color .15s, background .15s}
-.calc-tab b{font-size:15px}
+.calc-tab b{font-size:15px;display:flex;align-items:center;gap:6px}
+.ic{width:16px;height:16px;flex:none;vertical-align:-3px}
+.opt .ic{margin-right:6px}
+.qty .field input{flex:1 1 0;width:0;min-width:0}
+.st-unit{flex:none}
 .calc-tab span{font-size:12px;color:var(--muted)}
 .calc-tab:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line))}
 .calc-tab[aria-selected="true"]{border-color:var(--gold);background:color-mix(in srgb, var(--gold) 13%, transparent)}
@@ -471,6 +481,7 @@ footer a:hover{color:var(--gold-soft)}
 nav a.nav-link{padding-block:10px}
 @media (max-width:560px){ .part-head{grid-template-columns:1fr} }
 footer nav a,footer a{display:inline-block;padding-block:6px}
+.foot nav{row-gap:2px;column-gap:18px}
 /* Turnier-Button: Grün aus dem NGC-Logo, runde Glas-Optik */
 .btn-turnier{color:#0b3a30;background:linear-gradient(160deg,#bff0d6 0%,#6fd0ac 45%,#3fae8f 100%);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px -8px rgba(63,174,143,.8)}
 .btn-turnier:hover{filter:brightness(1.06)}
@@ -601,6 +612,8 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
   box-shadow:inset 0 -4px 8px rgba(120,86,20,.45),0 8px 18px -8px rgba(217,181,99,.8)}
 .timeline > li::before{border-left:2px solid rgba(255,255,255,.12)}
 .chip-gold,.t-meta .chip{backdrop-filter:blur(8px)}
+@media (max-width:420px){ .hero > div:first-child > .eyebrow:first-child{font-size:11px;letter-spacing:.08em;padding-inline:10px} }
+@media (max-width:860px){ .hero{grid-template-columns:minmax(0,1fr)} }
 </style>
 </head>
 <body>
@@ -625,7 +638,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
   <div class="wrap page-hero">
     <div class="crumbs"><a href="index.html">Start</a> / <a href="ablauf.html">Ankauf</a> / Versand</div>
     <h1>So kommen deine Karten <em>sicher</em> an.</h1>
-    <p class="lead">Diese Seite brauchst du erst, wenn du mein Angebot angenommen hast. Die Versandadresse bekommst du mit dem Angebot per WhatsApp oder <span class="nobr">E-Mail</span>.</p>
+    <p class="lead">Diese Seite brauchst du erst, wenn du mein Angebot angenommen hast. Um das Porto kümmere ich mich: Nach deiner Zusage bekommst du das fertige Versandetikett in einer eigenen <span class="nobr">E-Mail</span>.</p>
     <div style="margin-top:12px"><ol class="stepper" aria-label="Fortschritt des Ankaufs"><li class="done"><b>01</b><span>Anfrage</span></li><li class="done"><b>02</b><span>Angebot</span></li><li class="now" aria-current="step"><b>03</b><span>Versand</span></li><li class=""><b>04</b><span>Prüfung</span></li><li class=""><b>05</b><span>Auszahlung</span></li></ol></div>
   </div>
   <div class="wrap" style="display:grid;gap:56px;padding-bottom:80px">
@@ -638,7 +651,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
           <li>Hohlräume mit Zeitungspapier füllen, damit nichts rutscht.</li>
           <li>Karton mit einer Plastiktüte innen gegen Nässe schützen.</li>
           <li>Zettel mit deiner <b style="color:var(--fg)">Anfragenummer</b> obenauf legen.</li>
-          <li>Paket mit Sendungsnummer verschicken und Foto vom Inhalt machen.</li>
+          <li>Foto vom Inhalt machen, Versandetikett aufkleben und das Paket zur Post bringen.</li>
         </ul>
       </div>
       <div class="card">
@@ -647,7 +660,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
         <ul>
           <li>Jede Karte in eine Hülle (Sleeve), wertvolle zusätzlich in einen Toploader.</li>
           <li>Zwischen zwei Pappen legen und mit Klebeband fixieren, nicht direkt auf die Karte.</li>
-          <li>Ab einem Wert von 25&nbsp;€ bitte versichert verschicken.</li>
+          <li>Frankieren musst du nichts, das Versandetikett bekommst du von mir.</li>
           <li>Zettel mit Anfragenummer und deiner Kartenliste beilegen.</li>
         </ul>
       </div>
@@ -655,19 +668,19 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
     <div class="grid2">
       <div class="card">
         <h3>Nach dem Versand</h3>
-        <p>Schick mir die Sendungsnummer, einfach als Antwort im selben Chat oder per <span class="nobr">E-Mail</span>. Sobald das Paket da ist, bekommst du eine kurze Eingangsbestätigung.</p>
+        <p>Die Sendungsnummer habe ich über dein Versandetikett schon. Gib mir einfach kurz Bescheid, wenn das Paket bei der Post ist. Sobald das Paket da ist, bekommst du eine kurze Eingangsbestätigung.</p>
         <p>Danach prüfe ich die Sendung. Passt sie zu deiner Anfrage, zahle ich dir den zugesagten Betrag innerhalb von 2 Werktagen aus.</p>
       </div>
       <div class="card">
         <h3>Wer zahlt das Porto?</h3>
-        <p>Ab 5.000 Karten übernehme ich das Porto komplett, egal was es kostet. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück. Schick mir dafür ein Foto vom Beleg mit der Sendungsnummer. Bei kleineren Mengen zahlst du das Porto selbst.</p>
-        <p>Geht ein Paket verloren, gilt die Sendungsverfolgung. Deshalb nie ohne Sendungsnummer verschicken.</p>
+        <p>Um das Porto kümmere ich mich. Nach deiner Zusage schicke ich dir das fertige Versandetikett in einer eigenen <span class="nobr">E-Mail</span>. Du druckst es aus, klebst es aufs Paket und bringst es zur Post. Versandkosten bis 10&nbsp;€ übernehme ich.</p>
+        <p>Geht ein Paket verloren, gilt die Sendungsverfolgung über dein Versandetikett.</p>
       </div>
     </div>
     <div class="card" id="abholung">
       <span class="chip" style="justify-self:start">Abholung</span>
       <h3>Lieber abholen lassen?</h3>
-      <p>Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache gern bei dir ab. Dann sparst du dir das Verpacken und das Porto. Dein Geld bekommst du, wie du willst: bar vor Ort oder per PayPal oder Überweisung. Wähl dafür im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Den Termin klären wir mit dem Angebot.</p>
+      <p>Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache gern bei dir ab. Dann sparst du dir das Verpacken und den Weg zur Post. Dein Geld bekommst du, wie du willst: bar vor Ort oder per PayPal oder Überweisung. Wähl dafür im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Den Termin klären wir mit dem Angebot.</p>
     </div>
   </div>
 </main>

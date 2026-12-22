@@ -328,7 +328,13 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 @media (max-width:1080px){ .rate-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:620px){ .rate-grid{grid-template-columns:1fr 1fr;gap:12px} }
 .rate-tile{gap:8px;align-content:start}
-.rate-tile h3{font-size:16px;line-height:1.25}
+.rate-tile h3{font-size:16px;line-height:1.25;min-height:2.5em}
+@media (max-width:1080px){ .rt-gold{grid-column:span 2} }
+@media (max-width:620px){ .rt-gold{grid-column:1 / -1} }
+@media (min-width:981px){ .sort-grid h3{min-height:2.5em} }
+.path-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+.path-list li{display:flex;gap:8px;align-items:flex-start}
+.path-list svg{flex:none;width:16px;height:16px;margin-top:3px}
 .rt-price{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:4px}
 .rt-unit{font-size:13px;color:var(--muted);line-height:1.4}
 .rt-gold{border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
@@ -337,7 +343,11 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .calc-q{margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--fg)}
 .calc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .calc-tab{font:inherit;text-align:left;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg);display:grid;gap:2px;transition:border-color .15s, background .15s}
-.calc-tab b{font-size:15px}
+.calc-tab b{font-size:15px;display:flex;align-items:center;gap:6px}
+.ic{width:16px;height:16px;flex:none;vertical-align:-3px}
+.opt .ic{margin-right:6px}
+.qty .field input{flex:1 1 0;width:0;min-width:0}
+.st-unit{flex:none}
 .calc-tab span{font-size:12px;color:var(--muted)}
 .calc-tab:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line))}
 .calc-tab[aria-selected="true"]{border-color:var(--gold);background:color-mix(in srgb, var(--gold) 13%, transparent)}
@@ -471,6 +481,7 @@ footer a:hover{color:var(--gold-soft)}
 nav a.nav-link{padding-block:10px}
 @media (max-width:560px){ .part-head{grid-template-columns:1fr} }
 footer nav a,footer a{display:inline-block;padding-block:6px}
+.foot nav{row-gap:2px;column-gap:18px}
 /* Turnier-Button: Grün aus dem NGC-Logo, runde Glas-Optik */
 .btn-turnier{color:#0b3a30;background:linear-gradient(160deg,#bff0d6 0%,#6fd0ac 45%,#3fae8f 100%);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px -8px rgba(63,174,143,.8)}
 .btn-turnier:hover{filter:brightness(1.06)}
@@ -601,6 +612,8 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
   box-shadow:inset 0 -4px 8px rgba(120,86,20,.45),0 8px 18px -8px rgba(217,181,99,.8)}
 .timeline > li::before{border-left:2px solid rgba(255,255,255,.12)}
 .chip-gold,.t-meta .chip{backdrop-filter:blur(8px)}
+@media (max-width:420px){ .hero > div:first-child > .eyebrow:first-child{font-size:11px;letter-spacing:.08em;padding-inline:10px} }
+@media (max-width:860px){ .hero{grid-template-columns:minmax(0,1fr)} }
 </style>
 </head>
 <body>
