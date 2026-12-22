@@ -372,13 +372,19 @@ footer nav a,footer a{display:inline-block;padding-block:6px}
 }
 """
 
-CSS = BASE_CSS.replace("--green:#39ff8c;", "--green:#39ff8c;\n  --warn:#e8896b;     /* Hinweise und Fehler */") + EXTRA_CSS + read("glass.css")
+CSS = BASE_CSS.replace("--green:#39ff8c;", "--green:#39ff8c;\n  --warn:#e8896b;     /* Hinweise und Fehler */") + EXTRA_CSS + read("glass.css") + read("neu.css")
 
 # Schriften liegen lokal in /fonts (keine Verbindung zu Google, Lizenz: SIL OFL 1.1)
 FONT_CSS = """
 @font-face{font-family:"Rubik";font-style:normal;font-display:swap;font-weight:300 900;src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2")}
 """
-FONTS = '<link rel="preload" href="fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
+FONT_CSS_TURNIERE, FONTS_TURNIERE = FONT_CSS, '<link rel="preload" href="fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'  # Turnierseite bleibt bei Rubik
+FONT_CSS = """
+@font-face{font-family:"Exo 2";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/exo-2-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Jersey 15";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/jersey-15-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Share Tech Mono";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/share-tech-mono-latin-400-normal.woff2) format("woff2")}
+""" + FONT_CSS.lstrip("\n")
+FONTS = '<link rel="preload" href="fonts/exo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
 
 SEAL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -397,13 +403,15 @@ def header(cur):
       {a("ablauf.html","So läuft der Ankauf","ablauf")}
       {a("index.html#bewertungen","Bewertungen","")}
       {a("index.html#shops","Shops","")}
+      {a("cards-for-kids.html","Cards for Kids","c4k")}
       <a class="btn btn-turnier btn-sm" href="turniere.html">Turniere</a>
       <a class="btn btn-gold btn-sm" href="ankauf.html">Angebot holen</a>
     </nav>
   </div>
 </header>'''
 
-FOOTER = '''<footer>
+FOOTER = '''<footer class="szene">
+  <div class="boden" aria-hidden="true"></div>
   <div class="wrap foot">
     <div class="foot-brand">
       <span class="foot-motto">Keep the Hobby Cheap.</span>
@@ -420,6 +428,7 @@ FOOTER = '''<footer>
       <div><b>Mehr</b>
         <a href="ratgeber.html">Ratgeber</a>
         <a href="turniere.html">Turniere</a>
+        <a href="cards-for-kids.html">Cards for Kids</a>
         <a href="https://www.youtube.com/@NoGreedCollector" target="_blank" rel="noopener">YouTube</a></div>
       <div><b>Kontakt</b>
         <a href="mailto:nogreedtcg@gmail.com">E-Mail</a>
@@ -503,13 +512,38 @@ def foto(datei, alt, text=""):
 
 ORBS = '<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'
 
+# Bild im Kopf der Unterseiten (aus der 3D-Bühne der Pixel-Arena)
+KOPFBILD = {"pokemon-karten-verkaufen-saarland.html": ("geld", 910, 808),
+            "versand.html": ("paket", 898, 818), "ablauf.html": ("paket", 898, 818), "ratgeber.html": ("einzel", 922, 650)}
+
+# Bühne mit vier Stapeln: Geometrie aus quelle-bilder/szenen.html (teil), Höhe je Stapel über --h (0 bis 1)
+def buehne(klasse="b3d", mengen=(1000, 1000, 10, 2)):
+    import math
+    T = [("cu", "common", 7.83, 17.67, 14.49, 14, "rgba(255,122,90,.6)", 584, 212), ("holo", "holo", 30.17, 16.92, 16.85, 8, "rgba(90,180,255,.6)", 581, 203),
+         ("ex", "ex", 53.08, 16.58, 16.85, -8, "rgba(255,194,74,.6)", 581, 199), ("fa", "fullart", 74.5, 17.75, 14.49, -14, "rgba(150,120,255,.7)", 583, 213)]
+    aus = f'<div class="{klasse}" aria-hidden="true"><img src="bilder/buehne.webp" alt="" width="1200" height="890">'
+    for i, ((k, karte, x, w, b, dreh, licht, h0, w0), n) in enumerate(zip(T, mengen)):
+        h = min(1, math.log(1+n)/math.log(20001))
+        aus += (f'<div class="turm" data-t="{k}" style="--x:{x}%;--w:{w}%;--b:{b}%;--dreh:{dreh}deg;--l:{licht};--t:-{i*1.3:.1f}s;--h:{h:.3f}">'
+                f'<img class="fk" src="bilder/karte-{karte}.webp" alt="" width="420" height="587"><div class="tm"><img src="bilder/turm-{k}.webp" alt="" width="{w0}" height="{h0}"></div></div>')
+    return aus + '</div>'
+
 def page(name, title, desc, cur, body, script="", jsonld="", noindex=False):
+    body = body.replace("__BUEHNE__", buehne())
+    if name == "bulk-wert.html":
+        body = body.replace('<div class="wrap page-hero">', '<div class="wrap page-hero mit-bild">' + buehne("ph-bild b3d", (8000, 1500, 120, 30)))
+    if name in KOPFBILD:
+        b, w, h = KOPFBILD[name]
+        assert body.count('<div class="wrap page-hero">') == 1, name
+        body = body.replace('<div class="wrap page-hero">', f'<div class="wrap page-hero mit-bild"><img class="ph-bild" src="bilder/{b}.webp" alt="" width="{w}" height="{h}">')
+    if name != "index.html":
+        body = '<div class="kopf-szene" aria-hidden="true"><div class="boden"></div></div>\n' + body.replace('<div class="band">', '<div class="band szene land"><div class="kulisse" aria-hidden="true"></div>')
     head = f'''<title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#181121">
+<meta name="theme-color" content="#0b0410">
 {meta_tags(name, title, desc, jsonld, noindex)}{FONTS}
 <style>{FONT_CSS}{CSS}</style>
 '''
@@ -530,10 +564,12 @@ ARTIKEL = [
     ("ratgeber-bulk-oder-wertvoll.html", "Bulk oder wertvoll? So erkennst du es", "Welche Zeichen auf der Karte zählen und wo du den Preis nachschaust.", "2026-12-22"),
     ("ratgeber-ankauf-ebay-kleinanzeigen.html", "Ankauf, eBay oder Kleinanzeigen?", "Vier Wege im Vergleich: was sie kosten, was sie an Arbeit machen und wann sich welcher lohnt.", "2026-12-22"),
 ]
+RATGEBER_BILD = {d: f'<img src="fotos/{b}" alt="" width="{jpg_masse(os.path.join(HERE, "..", "fotos", b))[0]}" height="{jpg_masse(os.path.join(HERE, "..", "fotos", b))[1]}" loading="lazy">'
+    for d, b in (("ratgeber-sammlung-gefunden.html", "ratgeber-sammlung.jpg"), ("ratgeber-bulk-oder-wertvoll.html", "ratgeber-wertvoll.jpg"), ("ratgeber-ankauf-ebay-kleinanzeigen.html", "ratgeber-wege.jpg"))}
 PFEIL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def ratgeber_karten(ohne="", h="h3"):
     return '<div class="guides">' + "".join(
-        f'<a class="card guide" href="{d}"><{h}>{t}</{h}><p>{k}</p><span class="shop-go">Lesen {PFEIL}</span></a>'
+        f'<a class="card guide" href="{d}">{RATGEBER_BILD[d]}<{h}>{t}</{h}><p>{k}</p><span class="shop-go">Lesen {PFEIL}</span></a>'
         for d, t, k, _ in ARTIKEL if d != ohne) + '</div>'
 
 # ---------------- Startseite ----------------

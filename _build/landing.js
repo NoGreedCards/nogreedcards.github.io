@@ -30,6 +30,11 @@
     info.textContent = r.anzahl ? (mode==='kg'?'ca. ':'')+int.format(r.anzahl)+' Karten insgesamt.' : '';
     if (!r.ok){ out.textContent='–'; box.classList.add('bad'); hint.textContent='Ich kaufe Bulk ab '+int.format(NGC_PREISE.MIN)+' Karten an, alle Kategorien zusammen.'; }
     else { box.classList.remove('bad'); hint.textContent=hintText; out.textContent=ngcFmt(r.cent); }
+    // Stapel auf der Bühne: gleiche Skala für alle, damit mehr Karten immer ein höherer Stapel sind
+    document.querySelectorAll('.turm').forEach(function(t){
+      var n=m[t.getAttribute('data-t')]||0;
+      t.style.setProperty('--h', Math.min(1, Math.log(1+n)/Math.log(20001)).toFixed(3)); t.classList.toggle('leer', !n);
+    });
     // Weiter zum Formular mit dieser Menge
     var q=['modus='+mode]; NGC_SORTEN.forEach(function(k){ q.push(k+'='+encodeURIComponent($('bc-'+k).value)); });
     $('bc-go').href='ankauf.html?'+q.join('&')+'#bulk';
@@ -70,4 +75,22 @@
     });
   });
   setMode('stk', true);
+
+  // Textboxen tippen ihren Text einmal, sobald sie zu sehen sind (Text steht immer vollständig im HTML)
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var tippen=new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(!e.isIntersecting) return; tippen.unobserve(e.target);
+      var el=e.target, t=el.textContent, n=0, h=el.offsetHeight; el.style.minHeight=h+'px'; el.setAttribute('aria-label',t);
+      var a=document.createElement('span'), b=document.createElement('span'); b.style.opacity=0; el.textContent=''; var z=document.createElement('span'); z.append(a,b); el.append(z);
+      var iv=setInterval(function(){ n++; a.textContent=t.slice(0,n); b.textContent=t.slice(n); if(n>=t.length){ clearInterval(iv); el.textContent=t; } },32);
+    }); },{threshold:.6});
+    document.querySelectorAll('[data-tippen]').forEach(function(el){ tippen.observe(el); });
+  }
+
+  // Handy-Knopfleiste: nur zeigen, wenn der Rechner nicht im Bild ist
+  var leiste=$('leiste');
+  if (leiste){
+    var pruef=function(){ leiste.classList.toggle('da', box.getBoundingClientRect().bottom<0); };
+    addEventListener('scroll', pruef, {passive:true}); addEventListener('resize', pruef); pruef();
+  }
 })();
