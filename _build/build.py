@@ -250,6 +250,7 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .ebay-box .quotes{grid-template-columns:1fr;gap:16px}
 .ebay-box .score-link{text-decoration:none}
 .ebay-box .score-link:hover span:first-child{text-decoration:underline}
+.score-stack{display:grid;gap:20px;align-content:start;min-width:0}
 .score-cm{padding:20px;gap:4px 16px}
 .score-cm .score-num{font-size:34px}
 .score-cm .score-name{font-size:15px}
