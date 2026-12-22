@@ -9,5 +9,15 @@ Alle Seiten im Hauptordner werden aus diesen Dateien erzeugt:
 - `datenschutz.html`: Text der Datenschutzerklärung
 - `glass.css`: Glas-Optik wie die Turnierseite (Kopfzeile, Karten, Knöpfe, Farbflächen), wird an das CSS aller Ankaufseiten angehängt
 - `build.py`: Unterseiten (Ankauf, Danke, Versand, Ablauf, Impressum, Datenschutz) und gemeinsames Design
+- `seiten.py`: Seiten für die Google-Suche (Saarland, Einzelkarten, Ratgeber). `ABHOLORTE` oben nennt die Beispielorte.
+
+Zweiter Ordner im Aufruf immer ein anderer als `.`, sonst fehlt der Startseite der Dokumentkopf.
+
+Einstellungen in `build.py`:
+
+- `GSC_CODE`: Bestätigung der Google Search Console
+- `GOOGLE_PROFIL_URL`: Link zum Google-Unternehmensprofil. Erst damit erscheinen die Google-Rezensionen auf der Startseite.
+- Echte Fotos: `fotos/abholung.jpg` und `fotos/einzelkarten.jpg` ablegen und neu bauen, dann erscheinen sie auf der Saarland- und der Einzelkarten-Seite.
+- `sitemap.xml` und `robots.txt` entstehen automatisch. Seiten mit `noindex=True` stehen nicht darin.
 
 Schriften liegen in `fonts/` (Rubik für Überschriften, Text und Zahlen, SIL Open Font License). Ordner mit `_` am Anfang veröffentlicht GitHub Pages nicht.

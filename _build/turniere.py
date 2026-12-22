@@ -73,7 +73,7 @@ p{margin:0;text-wrap:pretty}
   padding:6px 12px;border-radius:999px;background:rgba(139,92,246,.18);border:1px solid rgba(196,176,255,.35);width:max-content;max-width:100%}
 .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t-green);box-shadow:0 0 10px var(--t-green)}
 .t-hero h1{font-size:clamp(34px,6.2vw,72px);font-weight:800;font-stretch:120%;margin-top:18px;line-height:1.02}
-.t-hero h1 small{display:block;font-size:.62em;font-stretch:112%;color:#fff;margin-top:4px}
+.t-hero h1 small{display:block;font-size:.5em;line-height:1.15;font-stretch:112%;color:#fff;margin-top:4px}
 .t-hero h1 span{background:linear-gradient(120deg,var(--t-green-lt),var(--t-green) 45%,var(--t-lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
 .t-hero .lead{font-size:18px;color:var(--t-muted);max-width:52ch;margin-top:18px}
 .t-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -223,7 +223,7 @@ T_BODY = '''<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i></d
   <div class="wrap t-hero">
     <div>
       <span class="kicker">Pokémon-TCG · Saarland</span>
-      <h1><span>CollectorsGuild</span><small>Turniere</small></h1>
+      <h1><span>CollectorsGuild</span><small>Pokémon-Turniere im Saarland</small></h1>
       <p class="lead">Die Pokémon-TCG-Liga von NoGreedCards in der Trading Card Cave in Dillingen. Standard, Swiss, Best of 3: drei Turniere, eine Trade Night und ein Finale. Punkte und Rangliste laufen über PlayAgainst.</p>
       <div class="t-cta">
         <a class="pill pill-green" href="#anmeldung">Ticket &amp; Anmeldung</a>
@@ -370,13 +370,13 @@ T_JS = r"""(function(){
 })();"""
 
 def turnier_page():
-    head = f'''<title>CollectorsGuild Turniere · NoGreedCards</title>
-<meta name="description" content="CollectorsGuild: die Pokémon-TCG-Turnierliga von NoGreedCards in der Trading Card Cave, Dillingen/Saar. Erstes Turnier am 27.12.2026.">
+    head = f'''<title>Pokémon-Turniere im Saarland: CollectorsGuild-Liga in Dillingen</title>
+<meta name="description" content="Pokémon-TCG-Turniere im Saarland: die CollectorsGuild-Liga in der Trading Card Cave in Dillingen. Erstes Turnier am 27.12.2026, Ticket 9 €.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#150d27">
-{meta_tags("turniere.html", "CollectorsGuild Turniere · NoGreedCards", "CollectorsGuild: die Pokémon-TCG-Turnierliga von NoGreedCards in der Trading Card Cave, Dillingen/Saar. Erstes Turnier am 27.12.2026.")}{FONTS}
+{meta_tags("turniere.html", "Pokémon-Turniere im Saarland: CollectorsGuild-Liga in Dillingen", "Pokémon-TCG-Turniere im Saarland: die CollectorsGuild-Liga in der Trading Card Cave in Dillingen. Erstes Turnier am 27.12.2026, Ticket 9 €.", bild="vorschau-turniere.jpg")}{FONTS}
 <style>{FONT_CSS}{T_CSS}</style>
 '''
     content = typo(T_BODY) + f"\n<script>{T_JS}</script>\n"
