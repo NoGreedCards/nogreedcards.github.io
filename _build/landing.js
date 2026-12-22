@@ -70,4 +70,23 @@
     });
   });
   setMode('stk', true);
+
+  // Textboxen tippen ihren Text einmal, sobald sie zu sehen sind (Text steht immer vollständig im HTML)
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var tippen=new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(!e.isIntersecting) return; tippen.unobserve(e.target);
+      var el=e.target, t=el.textContent, n=0, h=el.offsetHeight; el.style.minHeight=h+'px'; el.setAttribute('aria-label',t);
+      var a=document.createElement('span'), b=document.createElement('span'); b.style.opacity=0; el.textContent=''; var z=document.createElement('span'); z.append(a,b); el.append(z);
+      var iv=setInterval(function(){ n++; a.textContent=t.slice(0,n); b.textContent=t.slice(n); if(n>=t.length){ clearInterval(iv); el.textContent=t; } },32);
+    }); },{threshold:.6});
+    document.querySelectorAll('[data-tippen]').forEach(function(el){ tippen.observe(el); });
+  }
+
+  // Handy-Knopfleiste: nur zeigen, wenn der Rechner nicht im Bild ist
+  var leiste=$('leiste');
+  if (leiste && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      var e=es[0]; leiste.classList.toggle('da', !e.isIntersecting && e.boundingClientRect.top<0);
+    }).observe(box);
+  }
 })();

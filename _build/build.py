@@ -372,13 +372,19 @@ footer nav a,footer a{display:inline-block;padding-block:6px}
 }
 """
 
-CSS = BASE_CSS.replace("--green:#39ff8c;", "--green:#39ff8c;\n  --warn:#e8896b;     /* Hinweise und Fehler */") + EXTRA_CSS + read("glass.css")
+CSS = BASE_CSS.replace("--green:#39ff8c;", "--green:#39ff8c;\n  --warn:#e8896b;     /* Hinweise und Fehler */") + EXTRA_CSS + read("glass.css") + read("neu.css")
 
 # Schriften liegen lokal in /fonts (keine Verbindung zu Google, Lizenz: SIL OFL 1.1)
 FONT_CSS = """
 @font-face{font-family:"Rubik";font-style:normal;font-display:swap;font-weight:300 900;src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2")}
 """
-FONTS = '<link rel="preload" href="fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
+FONT_CSS_TURNIERE, FONTS_TURNIERE = FONT_CSS, '<link rel="preload" href="fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'  # Turnierseite bleibt bei Rubik
+FONT_CSS = """
+@font-face{font-family:"Exo 2";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/exo-2-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Jersey 15";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/jersey-15-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Share Tech Mono";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/share-tech-mono-latin-400-normal.woff2) format("woff2")}
+""" + FONT_CSS.lstrip("\n")
+FONTS = '<link rel="preload" href="fonts/exo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
 
 SEAL = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -403,7 +409,8 @@ def header(cur):
   </div>
 </header>'''
 
-FOOTER = '''<footer>
+FOOTER = '''<footer class="szene">
+  <div class="boden" aria-hidden="true"></div>
   <div class="wrap foot">
     <div class="foot-brand">
       <span class="foot-motto">Keep the Hobby Cheap.</span>
@@ -503,13 +510,23 @@ def foto(datei, alt, text=""):
 
 ORBS = '<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'
 
+# Bild im Kopf der Unterseiten (aus der 3D-Bühne der Pixel-Arena)
+KOPFBILD = {"bulk-wert.html": ("stapel", 1206, 1011), "pokemon-karten-verkaufen-saarland.html": ("geld", 910, 808),
+            "versand.html": ("paket", 898, 818), "ablauf.html": ("paket", 898, 818), "ratgeber.html": ("einzel", 922, 650)}
+
 def page(name, title, desc, cur, body, script="", jsonld="", noindex=False):
+    if name in KOPFBILD:
+        b, w, h = KOPFBILD[name]
+        assert body.count('<div class="wrap page-hero">') == 1, name
+        body = body.replace('<div class="wrap page-hero">', f'<div class="wrap page-hero mit-bild"><img class="ph-bild" src="bilder/{b}.webp" alt="" width="{w}" height="{h}">')
+    if name != "index.html":
+        body = '<div class="kopf-szene" aria-hidden="true"><div class="boden"></div></div>\n' + body.replace('<div class="band">', '<div class="band szene">')
     head = f'''<title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#181121">
+<meta name="theme-color" content="#0b0410">
 {meta_tags(name, title, desc, jsonld, noindex)}{FONTS}
 <style>{FONT_CSS}{CSS}</style>
 '''
@@ -530,10 +547,12 @@ ARTIKEL = [
     ("ratgeber-bulk-oder-wertvoll.html", "Bulk oder wertvoll? So erkennst du es", "Welche Zeichen auf der Karte zählen und wo du den Preis nachschaust.", "2026-12-22"),
     ("ratgeber-ankauf-ebay-kleinanzeigen.html", "Ankauf, eBay oder Kleinanzeigen?", "Vier Wege im Vergleich: was sie kosten, was sie an Arbeit machen und wann sich welcher lohnt.", "2026-12-22"),
 ]
+RATGEBER_BILD = {d: f'<img src="fotos/{b}" alt="" width="{jpg_masse(os.path.join(HERE, "..", "fotos", b))[0]}" height="{jpg_masse(os.path.join(HERE, "..", "fotos", b))[1]}" loading="lazy">'
+    for d, b in (("ratgeber-sammlung-gefunden.html", "ratgeber-sammlung.jpg"), ("ratgeber-bulk-oder-wertvoll.html", "ratgeber-wertvoll.jpg"), ("ratgeber-ankauf-ebay-kleinanzeigen.html", "ratgeber-wege.jpg"))}
 PFEIL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def ratgeber_karten(ohne="", h="h3"):
     return '<div class="guides">' + "".join(
-        f'<a class="card guide" href="{d}"><{h}>{t}</{h}><p>{k}</p><span class="shop-go">Lesen {PFEIL}</span></a>'
+        f'<a class="card guide" href="{d}">{RATGEBER_BILD[d]}<{h}>{t}</{h}><p>{k}</p><span class="shop-go">Lesen {PFEIL}</span></a>'
         for d, t, k, _ in ARTIKEL if d != ohne) + '</div>'
 
 # ---------------- Startseite ----------------

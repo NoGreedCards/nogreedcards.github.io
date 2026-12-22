@@ -139,6 +139,7 @@ einzel = f'''<main>
         <a class="btn btn-gold" href="ankauf.html#einzel">Einzelkarten anfragen</a>
         {wa_knopf("Fotos per WhatsApp", "Hallo Steven, ich möchte Pokémon-Einzelkarten verkaufen. Ich schicke dir gleich Fotos.")}
       </div>
+      <img class="ph-bild unten" src="bilder/einzel.webp" alt="" width="922" height="650">
     </div>
     <aside class="receipt" aria-label="Einzelkarten-Rechner">
       <div class="receipt-head"><span class="eyebrow">Einzelkarten-Rechner</span></div>

@@ -376,8 +376,8 @@ def turnier_page():
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#150d27">
-{meta_tags("turniere.html", "Pokémon-Turniere im Saarland: CollectorsGuild-Liga in Dillingen", "Pokémon-TCG-Turniere im Saarland: die CollectorsGuild-Liga in der Trading Card Cave in Dillingen. Erstes Turnier am 27.12.2026, Ticket 9 €.", bild="vorschau-turniere.jpg")}{FONTS}
-<style>{FONT_CSS}{T_CSS}</style>
+{meta_tags("turniere.html", "Pokémon-Turniere im Saarland: CollectorsGuild-Liga in Dillingen", "Pokémon-TCG-Turniere im Saarland: die CollectorsGuild-Liga in der Trading Card Cave in Dillingen. Erstes Turnier am 27.12.2026, Ticket 9 €.", bild="vorschau-turniere.jpg")}{FONTS_TURNIERE}
+<style>{FONT_CSS_TURNIERE}{T_CSS}</style>
 '''
     content = typo(T_BODY) + f"\n<script>{T_JS}</script>\n"
     full = ('<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
