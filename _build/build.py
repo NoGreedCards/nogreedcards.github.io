@@ -119,10 +119,9 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .calc-row > .mono{text-align:right;font-size:14px}
 #bc-rows{padding-block:10px 6px}
 .calc-row{grid-template-columns:minmax(0,1fr) 104px 70px}
-.unit-kg{font-size:13px;color:var(--muted);padding-left:4px}
-.f .kg-field{display:flex;align-items:center;gap:6px}
-.f .kg-field input{text-align:right}
-.f .kg-field span{font-size:14px;color:var(--muted)}
+.f .n-field{display:flex;align-items:center;gap:6px}
+.f .n-field input{text-align:right}
+.f .n-field span{font-size:14px;color:var(--muted)}
 #bulk-calc.bad .receipt-foot#bulk-hint{color:var(--warn)}
 .bonus{color:var(--green)}
 .bonus:empty{display:none}
@@ -144,6 +143,15 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 @media (max-width:560px){ .sort-grid{grid-template-columns:1fr} }
 .sym{font-family:var(--font-mono);font-weight:var(--mono-w);font-size:22px;color:var(--gold)}
 .sort-grid h3{font-size:19px}
+.rate-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media (max-width:1080px){ .rate-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:620px){ .rate-grid{grid-template-columns:1fr 1fr;gap:12px} }
+.rate-tile{gap:8px;align-content:start}
+.rate-tile h3{font-size:16px;line-height:1.25}
+.rt-price{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:4px}
+.rt-unit{font-size:13px;color:var(--muted);line-height:1.4}
+.rt-gold{border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
+@media (max-width:620px){ .rate-tile{padding:16px} .rate-tile h3{font-size:15px} }
 .sort-foot{margin-top:24px;color:var(--muted)}
 .source-note{margin-top:32px;border-top:1px dashed var(--line);border-bottom:0}
 .source-note a{color:var(--gold-soft)}
@@ -154,6 +162,8 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .part-bar i{display:block;height:100%;background:var(--gold)}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:640px){ .row3{grid-template-columns:1fr} }
+.row4{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:420px){ .row4{grid-template-columns:1fr} }
 #f-menge:has(.err[hidden]){display:none}
 
 /* Rechtstexte */
@@ -259,6 +269,7 @@ def header(cur):
       <span class="brand-name">NOGREEDCARDS</span>
     </a>
     <nav aria-label="Hauptnavigation">
+      {a("index.html#preise","Preise","")}
       {a("ablauf.html","So läuft der Ankauf","ablauf")}
       {a("index.html#bewertungen","Bewertungen","")}
       {a("index.html#shops","Shops","")}
@@ -374,13 +385,13 @@ ORG_LD = json.dumps({
     "@context": "https://schema.org", "@type": "Organization",
     "name": "NoGreedCards", "url": SITE, "logo": SITE + "ngc-logo.png",
     "email": "nogreedtcg@gmail.com",
-    "description": "Ankauf von Pokémon-Karten: Bulk nach Gewicht ohne Sortieren (deutsch 4 € je kg, englisch 2,50 € je kg, Prize Pack 5 € je kg), Einzelkarten zu 80 % des Cardmarket-Preises. Aus dem Saarland, Ankauf per Post.",
+    "description": "Ankauf von Pokémon-Karten zu festen Preisen je Karte: Common und Uncommon 15 € je 1.000, Holo und Reverse Holo 40 € je 1.000, EX und V 0,40 € je Karte, Full Art 0,50 € je Karte, Einzelkarten zu 80 % des Cardmarket-Preises. Aus dem Saarland, Ankauf per Post oder Abholung im Umkreis.",
     "areaServed": [{"@type": "State", "name": "Saarland"}, {"@type": "Country", "name": "Deutschland"}],
     "knowsAbout": ["Pokémon-Sammelkarten", "Bulk-Ankauf"],
     "sameAs": ["https://www.youtube.com/@NoGreedCollector"]
 }, ensure_ascii=False)
 page("index.html", "Pokémon Karten verkaufen im Saarland: Bulk-Ankauf · NoGreedCards",
-     "Pokémon-Karten verkaufen ohne Sortieren: NoGreedCards aus dem Saarland kauft deinen Bulk nach Gewicht, 4 € je kg deutsch, und Einzelkarten zu 80 % des Cardmarket-Preises. Ankauf per Post.",
+     "Pokémon-Karten verkaufen: NoGreedCards aus dem Saarland zahlt 15 € je 1.000 Common und Uncommon, 40 € je 1.000 Holos, 0,40 € je EX/V und 0,50 € je Full Art. Einzelkarten zu 80 % des Cardmarket-Preises.",
      "", landing, read("prices.js") + read("landing.js"), ORG_LD)
 
 # ---------------- Anfrage ----------------
@@ -398,25 +409,26 @@ ankauf = f'''<main>
       <div class="part" id="part1">
         <div class="part-head"><span class="eyebrow">Teil 1 von 2</span><b>Deine Karten</b><span class="part-bar"><i style="width:50%"></i></span></div>
         <div class="tabs" role="tablist" aria-label="Art des Ankaufs">
-          <button type="button" class="tab" role="tab" id="tab-bulk" aria-controls="fs-bulk" aria-selected="true"><b>Bulk</b><span>nach Gewicht, ohne Sortieren</span></button>
+          <button type="button" class="tab" role="tab" id="tab-bulk" aria-controls="fs-bulk" aria-selected="true"><b>Bulk</b><span>feste Preise je Karte</span></button>
           <button type="button" class="tab" role="tab" id="tab-einzel" aria-controls="fs-einzel" aria-selected="false"><b>Einzelkarten</b><span>80 % vom Cardmarket-Preis</span></button>
           <button type="button" class="tab" role="tab" id="tab-beide" aria-controls="fs-bulk fs-einzel" aria-selected="false"><b>Bulk + Einzelkarten</b><span>beides in einer Anfrage</span></button>
         </div>
         <input type="hidden" name="art" id="art" value="Bulk">
         <input type="hidden" name="anfragenummer" id="h-id">
-        <input type="hidden" name="gewicht_kg" id="h-kg">
+        <input type="hidden" name="anzahl_karten" id="h-anzahl">
         <input type="hidden" name="schaetzung" id="h-schaetzung">
         <input type="hidden" name="_redirect" id="h-redirect">
 
         <fieldset id="fs-bulk" role="tabpanel" aria-labelledby="tab-bulk">
           <legend>Deine Bulk-Karten</legend>
-          <p class="f"><small>Sortieren musst du nicht. Wieg deine Karten ohne Hüllen und Alben und schätz grob, wie viel von welcher Sorte dabei ist. 100 Karten wiegen etwa 180 g. <a href="index.html#wiegen" style="color:var(--gold-soft)">So wiegst du richtig</a></small></p>
-          <div class="row3" id="grp-kg">
-            <label class="f"><span>Deutscher Bulk</span><span class="kg-field"><input id="de" name="kg_deutsch" type="text" inputmode="decimal" placeholder="z. B. 2,5" autocomplete="off"><span>kg</span></span><small>4,00 € je kg</small></label>
-            <label class="f"><span>Englischer Bulk</span><span class="kg-field"><input id="en" name="kg_englisch" type="text" inputmode="decimal" placeholder="z. B. 1" autocomplete="off"><span>kg</span></span><small>2,50 € je kg</small></label>
-            <label class="f"><span>Prize-Pack-Bulk</span><span class="kg-field"><input id="pp" name="kg_prize_pack" type="text" inputmode="decimal" placeholder="z. B. 0,5" autocomplete="off"><span>kg</span></span><small>5,00 € je kg</small></label>
+          <p class="f"><small>Leg deine Karten grob auf vier Stapel und schätz, wie viele es je Stapel sind. 100 Karten wiegen etwa 180 g, eine Küchenwaage hilft beim Zählen. <a href="index.html#sortieren" style="color:var(--gold-soft)">So sortierst du</a></small></p>
+          <div class="row4" id="grp-anzahl">
+            <label class="f"><span>Common &amp; Uncommon</span><span class="n-field"><input id="n-cu" name="anzahl_common_uncommon" type="text" inputmode="numeric" placeholder="z. B. 1.000" autocomplete="off"><span>Karten</span></span><small>15 € je 1.000</small></label>
+            <label class="f"><span>Holo &amp; Reverse Holo</span><span class="n-field"><input id="n-holo" name="anzahl_holo_reverse" type="text" inputmode="numeric" placeholder="z. B. 200" autocomplete="off"><span>Karten</span></span><small>40 € je 1.000</small></label>
+            <label class="f"><span>EX, V, GX, VMAX, ex</span><span class="n-field"><input id="n-ex" name="anzahl_ex_v" type="text" inputmode="numeric" placeholder="z. B. 10" autocomplete="off"><span>Karten</span></span><small>0,40 € je Karte</small></label>
+            <label class="f"><span>Full Art</span><span class="n-field"><input id="n-fa" name="anzahl_full_art" type="text" inputmode="numeric" placeholder="z. B. 2" autocomplete="off"><span>Karten</span></span><small>0,50 € je Karte</small></label>
           </div>
-          <div class="f" id="f-menge"><span class="err" id="err-menge" hidden>Ich kaufe Bulk ab 500 Karten an, das sind etwa 0,9 kg.</span></div>
+          <div class="f" id="f-menge"><span class="err" id="err-menge" hidden>Ich kaufe Bulk ab 500 Karten an, alle Kategorien zusammen.</span></div>
           <div class="row2">
             <label class="f"><span>Zustand</span>
               <select id="zustand" name="zustand"><option>Gut, wenig bespielt</option><option>Gemischt</option><option>Stark bespielt</option></select>
@@ -464,7 +476,7 @@ ankauf = f'''<main>
               <label class="opt"><input type="radio" name="auszahlung" value="PayPal" checked><span>PayPal</span></label>
               <label class="opt"><input type="radio" name="auszahlung" value="Überweisung"><span>Überweisung</span></label>
             </div>
-            <small id="az-hint">Ab 5.000 Karten, das sind etwa 9 kg, zahle ich dir das Porto komplett mit der Auszahlung zurück.</small>
+            <small id="az-hint">Ab 5.000 Karten zahle ich dir das Porto komplett mit der Auszahlung zurück.</small>
           </div>
         </fieldset>
 
@@ -555,30 +567,30 @@ ankauf_js = read("prices.js") + r"""
   }
   for (var k in tabs) (function(k){ tabs[k].addEventListener('click', function(){ setMode(k); }); })(k);
 
-  function kg(id){ return ngcKg($(id).value); }
+  var NAMEN={cu:'Common & Uncommon', holo:'Holo & Reverse', ex:'EX, V, GX, ex', fa:'Full Art'};
+  function n(k){ return Math.floor(ngcNum($('n-'+k).value)); }
+  function menge(){ var m={}; NGC_SORTEN.forEach(function(k){ m[k]=n(k); }); return m; }
   function row(l,v){ return '<div class="receipt-row"><span>'+l+'</span><span class="mono">'+v+'</span></div>'; }
-  function kgTxt(x){ return ngcKgFmt.format(x)+' kg'; }
-  function minTxt(){ return 'Bulk kaufe ich ab '+int.format(P.MIN)+' Karten an, das sind etwa '+kgTxt(NGC_MIN_KG)+'.'; }
+  function stk(x){ return int.format(x)+' Karten'; }
+  function minTxt(){ return 'Bulk kaufe ich ab '+int.format(P.MIN)+' Karten an, alle Kategorien zusammen.'; }
 
   function calc(){
     var rows='';
-    if (hatBulk()) last=ngcBulk({de:kg('de'), en:kg('en'), pp:kg('pp')});
+    if (hatBulk()) last=ngcBulk(menge());
     if (mode==='beide'){
       var b=last, w=ngcNum($('wert').value), e=Math.round(w*100*P.quote);
-      rows+=row('Bulk · '+kgTxt(b.kg), b.ok?ngcFmt(b.cent):'–');
+      rows+=row('Bulk · '+stk(b.anzahl), b.ok?ngcFmt(b.cent):'–');
       rows+=row('Einzelkarten · 80 % von '+(w?ngcFmt(Math.round(w*100)):'–'), w?ngcFmt(e):'–');
       var sum=(b.ok?b.cent:0)+(w?e:0);
       $('s-total').textContent = sum ? ngcFmt(sum) : '–';
-      $('s-foot').textContent = b.kg>0 && !b.ok ? minTxt()
+      $('s-foot').textContent = b.anzahl>0 && !b.ok ? minTxt()
         : 'Schätzung. Einzelkarten prüfe ich selbst nach, deinen festen Betrag bekommst du im Angebot.';
     } else if (mode==='bulk'){
       var r=last;
-      rows+=row('Deutsch · '+kgTxt(kg('de')), ngcFmt(r.de));
-      rows+=row('Englisch · '+kgTxt(kg('en')), ngcFmt(r.en));
-      rows+=row('Prize Pack · '+kgTxt(kg('pp')), ngcFmt(r.pp));
-      rows+=row('Gewicht gesamt', kgTxt(r.kg));
+      NGC_SORTEN.forEach(function(k){ rows+=row(NAMEN[k]+' · '+int.format(n(k)), ngcFmt(r[k])); });
+      rows+=row('Karten gesamt', int.format(r.anzahl));
       $('s-total').textContent = r.ok ? ngcFmt(r.cent) : '–';
-      $('s-foot').textContent = r.kg>0 && !r.ok ? minTxt() : 'Schätzung. Deinen festen Betrag bekommst du im Angebot.';
+      $('s-foot').textContent = r.anzahl>0 && !r.ok ? minTxt() : 'Schätzung. Deinen festen Betrag bekommst du im Angebot.';
     } else {
       var v=ngcNum($('wert').value);
       rows+=row('Cardmarket-Wert', v?ngcFmt(Math.round(v*100)):'–');
@@ -588,9 +600,10 @@ ankauf_js = read("prices.js") + r"""
     }
     $('s-rows').innerHTML=rows; $('s-tipp').textContent='';
   }
-  ['de','en','pp'].forEach(function(id){
-    $(id).addEventListener('input', calc);
-    $(id).addEventListener('blur', function(){ var x=kg(id); this.value = x ? ngcKgFmt.format(x) : ''; calc(); });
+  NGC_SORTEN.forEach(function(k){
+    var el=$('n-'+k);
+    el.addEventListener('input', calc);
+    el.addEventListener('blur', function(){ var x=n(k); this.value = x ? int.format(x) : ''; calc(); });
   });
   $('wert').addEventListener('input', calc);
 
@@ -609,8 +622,8 @@ ankauf_js = read("prices.js") + r"""
     $('opt-bar').hidden=!ab;
     if(!ab && bar.checked) form.querySelector('input[name="auszahlung"][value="PayPal"]').checked=true;
     $('az-frage').textContent = ab ? 'Wie willst du dein Geld bei der Abholung?' : 'Wie willst du dein Geld?';
-    $('az-hint').textContent = ab ? 'Bargeld bekommst du direkt bei der Übergabe, nachdem ich die Karten vor Ort gewogen habe. Mit PayPal oder Überweisung zahle ich innerhalb von 2 Werktagen.'
-                                  : 'Ab 5.000 Karten, das sind etwa 9 kg, zahle ich dir das Porto komplett mit der Auszahlung zurück.';
+    $('az-hint').textContent = ab ? 'Bargeld bekommst du direkt bei der Übergabe, nachdem ich die Karten vor Ort geprüft habe. Mit PayPal oder Überweisung zahle ich innerhalb von 2 Werktagen.'
+                                  : 'Ab 5.000 Karten zahle ich dir das Porto komplett mit der Auszahlung zurück.';
   }
   form.querySelectorAll('input[name="uebergabe"]').forEach(function(r){ r.addEventListener('change', setUebergabe); });
   setUebergabe();
@@ -626,7 +639,7 @@ ankauf_js = read("prices.js") + r"""
   }
   $('next').addEventListener('click', function(){
     calc();
-    if (hatBulk() && flag('f-menge','err-menge', !last.ok)){ $('err-menge').textContent=minTxt()+(last.kg?' Du bist bei '+kgTxt(last.kg)+'.':''); $('de').focus(); return; }
+    if (hatBulk() && flag('f-menge','err-menge', !last.ok)){ $('err-menge').textContent=minTxt()+(last.anzahl?' Du bist bei '+stk(last.anzahl)+'.':''); $('n-cu').focus(); return; }
     if (abholung() && flag('f-ort','err-ort', $('ort').value.trim().length<3)){ $('ort').focus(); return; }
     if (hatEinzel() && flag('f-liste','err-liste', !$('liste').value.trim())){ $('liste').focus(); return; }
     part(2); $('name').focus({preventScroll:true});
@@ -667,12 +680,12 @@ ankauf_js = read("prices.js") + r"""
     var d=new Date(), pad=function(x){return String(x).padStart(2,'0');};
     var id='NGC-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
     $('h-id').value=id;
-    if (hatBulk()){ $('h-kg').value=ngcKgFmt.format(last.kg); $('h-schaetzung').value=$('s-total').textContent; }
+    if (hatBulk()){ $('h-anzahl').value=last.anzahl; $('h-schaetzung').value=$('s-total').textContent; }
     var data=new FormData(form);
     var summary={ id:id, art:art.value, name:$('name').value.trim(), mail:$('mail').value.trim(), tel:$('tel').value.trim(), kontaktweg:kontaktweg(),
       auszahlung:data.get('auszahlung'), schaetzung:$('s-total').textContent,
       uebergabe: hatBulk() ? (abholung() ? 'Abholung in '+$('ort').value.trim() : 'Versand per Post') : null,
-      menge: hatBulk() ? kgTxt(last.kg)+' (Deutsch '+kgTxt(kg('de'))+', Englisch '+kgTxt(kg('en'))+', Prize Pack '+kgTxt(kg('pp'))+')' : null,
+      menge: hatBulk() ? stk(last.anzahl)+' ('+NGC_SORTEN.map(function(k){ return NAMEN[k]+' '+int.format(n(k)); }).join(', ')+')' : null,
       karten: hatEinzel() ? $('liste').value.trim().split('\n').filter(Boolean).length : null };
     try { sessionStorage.setItem('ngc-anfrage', JSON.stringify(summary)); } catch(e){}
 
@@ -712,7 +725,7 @@ danke = f'''<main>
       <ol class="timeline" style="margin-top:8px">
         <li><span class="t-num">02</span><div class="t-body"><b>Angebot per WhatsApp oder E-Mail</b><p>Mit Preis und den nächsten Schritten. Bei Einzelkarten frage ich eventuell nach Fotos.</p></div></li>
         <li id="tl-3"><span class="t-num">03</span><div class="t-body"><b>Du sagst zu</b><p>Dann bekommst du die Versandadresse und schickst die Karten mit deiner Anfragenummer.</p><a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig →</a></div></li>
-        <li><span class="t-num">04</span><div class="t-body"><b>Prüfung und Auszahlung</b><p>Ich wiege nach, prüfe den Zustand und zahle dir den Betrag aus.</p></div></li>
+        <li><span class="t-num">04</span><div class="t-body"><b>Prüfung und Auszahlung</b><p>Ich zähle nach, prüfe den Zustand und zahle dir den Betrag aus.</p></div></li>
       </ol>
     </div>
   </div>
@@ -754,7 +767,7 @@ versand = f'''<main>
         <span class="chip" style="justify-self:start">Per Post</span>
         <h3>Bulk verpacken</h3>
         <ul>
-          <li>Karten stapelweise in einen stabilen Karton, nicht lose in einen Umschlag. Sortieren musst du nicht.</li>
+          <li>Karten stapelweise in einen stabilen Karton, nicht lose in einen Umschlag. Lass die vier Stapel getrennt, zum Beispiel mit einem Gummiband oder einem Zettel dazwischen.</li>
           <li>Hohlräume mit Zeitungspapier füllen, damit nichts rutscht.</li>
           <li>Karton mit einer Plastiktüte innen gegen Nässe schützen.</li>
           <li>Zettel mit deiner <b style="color:var(--fg)">Anfragenummer</b> obenauf legen.</li>
@@ -780,7 +793,7 @@ versand = f'''<main>
       </div>
       <div class="card">
         <h3>Wer zahlt das Porto?</h3>
-        <p>Ab 5.000 Karten, das sind etwa 9 kg, übernehme ich das Porto komplett, egal was es kostet. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück. Schick mir dafür ein Foto vom Beleg mit der Sendungsnummer. Bei kleineren Mengen zahlst du das Porto selbst.</p>
+        <p>Ab 5.000 Karten übernehme ich das Porto komplett, egal was es kostet. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück. Schick mir dafür ein Foto vom Beleg mit der Sendungsnummer. Bei kleineren Mengen zahlst du das Porto selbst.</p>
         <p>Geht ein Paket verloren, gilt die Sendungsverfolgung. Deshalb nie ohne Sendungsnummer verschicken.</p>
       </div>
     </div>
@@ -805,10 +818,10 @@ ablauf = f'''<main>
   <section style="padding-top:24px">
     <div class="wrap">
       <ol class="timeline">
-        <li><span class="t-num">01</span><div class="t-body"><h3>Anfrage</h3><p>Du füllst das Ankauf-Formular aus: Bulk nach Gewicht ab 500 Karten (etwa 0,9 kg), eine Liste deiner Einzelkarten oder beides zusammen. Das dauert etwa 2 Minuten.</p><div class="t-meta"><span class="chip">Du</span><span class="chip">2 Min.</span></div></div></li>
-        <li><span class="t-num">02</span><div class="t-body"><h3>Angebot</h3><p>Ich schicke dir ein Angebot mit festem Betrag per WhatsApp oder E-Mail, je nachdem, was du im Formular gewählt hast. Bulk nach Kilopreis, Einzelkarten zu 80 % des aktuellen Cardmarket-Preises. Bei Einzelkarten frage ich eventuell nach Fotos.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">meist in 2 Tagen</span></div></div></li>
+        <li><span class="t-num">01</span><div class="t-body"><h3>Anfrage</h3><p>Du füllst das Ankauf-Formular aus: Bulk ab 500 Karten, grob nach vier Kategorien gezählt, eine Liste deiner Einzelkarten oder beides zusammen. Das dauert etwa 2 Minuten.</p><div class="t-meta"><span class="chip">Du</span><span class="chip">2 Min.</span></div></div></li>
+        <li><span class="t-num">02</span><div class="t-body"><h3>Angebot</h3><p>Ich schicke dir ein Angebot mit festem Betrag per WhatsApp oder E-Mail, je nachdem, was du im Formular gewählt hast. Bulk nach festen Preisen je Karte, Einzelkarten zu 80 % des aktuellen Cardmarket-Preises. Bei Einzelkarten frage ich eventuell nach Fotos.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">meist in 2 Tagen</span></div></div></li>
         <li><span class="t-num">03</span><div class="t-body"><h3>Versand oder Abholung</h3><p>Du sagst zu und schickst die Karten per Post mit deiner Anfragenummer. <a href="versand.html" style="color:var(--gold-soft)">Versandanleitung</a> Ab 5.000 Karten übernehme ich das Porto komplett. Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache auch bei dir ab, das wählst du im Formular.</p><div class="t-meta"><span class="chip">Du</span></div></div></li>
-        <li><span class="t-num">04</span><div class="t-body"><h3>Prüfung</h3><p>Ich kontrolliere Bulk nach Gewicht und Stichprobe und prüfe Einzelkarten auf Zustand und Echtheit. Passt die Sendung, bleibt es beim zugesagten Betrag. Weicht sie stark ab, entscheidest du: angepasster Betrag oder Karten zurück.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">bis 2 Werktage nach Eingang</span></div></div></li>
+        <li><span class="t-num">04</span><div class="t-body"><h3>Prüfung</h3><p>Ich zähle Bulk nach, prüfe die Kategorien per Stichprobe und prüfe Einzelkarten auf Zustand und Echtheit. Passt die Sendung, bleibt es beim zugesagten Betrag. Weicht sie stark ab, entscheidest du: angepasster Betrag oder Karten zurück.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">bis 2 Werktage nach Eingang</span></div></div></li>
         <li><span class="t-num">05</span><div class="t-body"><h3>Auszahlung</h3><p>Du bekommst dein Geld per PayPal oder Überweisung, ab 5.000 Karten zusammen mit deinem Porto. Hole ich ab, wählst du: bar vor Ort oder trotzdem PayPal oder Überweisung. Dazu bekommst du einen Ankaufbeleg.</p><div class="t-meta"><span class="chip chip-gold">Fertig</span></div></div></li>
       </ol>
     </div>
@@ -826,15 +839,15 @@ ablauf = f'''<main>
         <li><span><b>Nur Originale:</b> Ich kaufe nur echte Pokémon-Karten. Fälschungen, Proxies, andere Kartenspiele und stark beschädigte Karten zählen nicht und werden nicht bezahlt. Geht der Rest ohnehin zurück, lege ich sie bei, sonst entsorge ich sie.</span></li>
         <li><span><b>Fester Betrag:</b> Ich schicke dir ein Angebot mit festem Betrag, berechnet aus deinen Angaben. Sagst du zu, gilt dieser Betrag, solange deine Sendung zu deinen Angaben passt. Bis zur Auszahlung bleiben die Karten dein Eigentum.</span></li>
         <li><span><b>Versand auf dein Risiko:</b> Du verschickst die Karten auf eigene Gefahr und nur mit Sendungsnummer. Ab einem Wert von 25 € bitte versichert. Geht ein Paket ohne Sendungsnummer verloren, kann ich dafür nicht haften. Bei einem verfolgten Paket hilft dir die Sendungsnummer, den Schaden beim Versanddienst geltend zu machen.</span></li>
-        <li><span><b>Mindestmenge Bulk:</b> 500 Karten, das sind etwa 0,9 kg. Gewogen werden nur die Karten, ohne Hüllen, Toploader, Sammelalben und Verpackung.</span></li>
-        <li><span><b>Kilopreise:</b> Bulk zahle ich nach Gewicht, ohne Sortieren: deutscher Bulk 4,00 € je kg, englischer Bulk 2,50 € je kg, Prize-Pack-Bulk 5,00 € je kg. Du gibst grob an, wie viel von welcher Sorte dabei ist.</span></li>
-        <li><span><b>Toleranz:</b> Ich kontrolliere Bulk nach Gewicht und Stichprobe. Weicht das Gewicht um bis zu 10 % ab oder ist die Aufteilung nach Sprache leicht anders als angegeben, zahle ich gegebenenfalls nach Absprache trotzdem den vollen entsprechenden Betrag.</span></li>
-        <li><span><b>Mehr Karten:</b> Schickst du mehr als 10 % mehr Gewicht als angegeben, zahle ich die Mehrmenge nach Kilopreis dazu.</span></li>
+        <li><span><b>Mindestmenge Bulk:</b> 500 Karten, alle Kategorien zusammen. Hüllen, Toploader und Sammelalben kaufe ich nicht mit an.</span></li>
+        <li><span><b>Preise je Karte:</b> Common und Uncommon 15 € je 1.000 Karten (1,5 ct je Karte), Holo und Reverse Holo 40 € je 1.000 Karten (4 ct je Karte), EX, V, GX, VMAX, VSTAR und ex 0,40 € je Karte, Full Art 0,50 € je Karte. Deutsche und englische Karten zahle ich gleich. Du gibst an, wie viele Karten du je Kategorie hast.</span></li>
+        <li><span><b>Toleranz:</b> Ich zähle Bulk nach und prüfe die Kategorien per Stichprobe. Weicht die Anzahl um bis zu 10 % ab oder ist die Aufteilung nach Kategorie leicht anders als angegeben, zahle ich gegebenenfalls nach Absprache trotzdem den vollen entsprechenden Betrag.</span></li>
+        <li><span><b>Mehr Karten:</b> Schickst du mehr als 10 % mehr Karten als angegeben, zahle ich die Mehrmenge nach der Preisliste dazu.</span></li>
         <li><span><b>Zustand:</b> Stark beschädigt heißt: Knicke, Risse oder Wasserschäden. Einzelkarten bewerte ich nach der Cardmarket-Zustandsskala.</span></li>
         <li><span><b>Preis:</b> Bei Einzelkarten gilt der Cardmarket-Preis am Tag der Prüfung, für den passenden Zustand und die passende Sprache.</span></li>
-        <li><span><b>Größere Abweichungen:</b> Fehlen mehr als 10 % des Gewichts oder stimmt die Aufteilung nach Sprache in großen Teilen nicht, berechne ich den Betrag nach Kilopreis neu und schicke dir Fotos und das Gewicht als Beleg. Du hast 7 Tage Zeit und wählst: angepasster Betrag oder Rücksendung deiner Karten, das Rückporto zahlst du. Antwortest du nicht, erinnere ich dich nach 7 Tagen und zahle dir nach 14 Tagen den angepassten Betrag aus.</span></li>
-        <li><span><b>Auszahlung:</b> Passt die Sendung, zahle ich innerhalb von 2 Werktagen nach Eingang per PayPal oder Überweisung aus. Bei Abholung zahle ich auf Wunsch bar bei der Übergabe, nachdem ich die Karten vor Ort gewogen und geprüft habe.</span></li>
-        <li><span><b>Porto:</b> Ab 5.000 Karten (etwa 9 kg) erstatte ich das Porto für deine Sendung komplett mit der Auszahlung. Dafür brauche ich ein Foto vom Beleg mit Sendungsnummer. Bei kleineren Mengen zahlst du das Porto selbst.</span></li>
+        <li><span><b>Größere Abweichungen:</b> Fehlen mehr als 10 % der Karten oder stimmt die Aufteilung nach Kategorie in großen Teilen nicht, zum Beispiel viele Commons im Holo-Stapel, berechne ich den Betrag nach der Preisliste neu und schicke dir Fotos und meine Zählung als Beleg. Du hast 7 Tage Zeit und wählst: angepasster Betrag oder Rücksendung deiner Karten, das Rückporto zahlst du. Antwortest du nicht, erinnere ich dich nach 7 Tagen und zahle dir nach 14 Tagen den angepassten Betrag aus.</span></li>
+        <li><span><b>Auszahlung:</b> Passt die Sendung, zahle ich innerhalb von 2 Werktagen nach Eingang per PayPal oder Überweisung aus. Bei Abholung zahle ich auf Wunsch bar bei der Übergabe, nachdem ich die Karten vor Ort gezählt und geprüft habe.</span></li>
+        <li><span><b>Porto:</b> Ab 5.000 Karten erstatte ich das Porto für deine Sendung komplett mit der Auszahlung. Dafür brauche ich ein Foto vom Beleg mit Sendungsnummer. Bei kleineren Mengen zahlst du das Porto selbst.</span></li>
         <li><span><b>Minderjährige:</b> Verkauf nur mit Einverständnis der Eltern.</span></li>
         <li><span><b>Beleg:</b> Für jeden Ankauf stelle ich einen Ankaufbeleg mit Name, Datum, Karten und Preis aus.</span></li>
       </ol>
@@ -846,11 +859,11 @@ ablauf = f'''<main>
       <div class="wrap">
         <div class="sec-head"><div class="eyebrow">Häufige Fragen</div><h2>Noch Fragen?</h2></div>
         <div style="max-width:780px">
-          <details><summary>Muss ich meine Karten vorher sortieren?</summary><p>Nein. Ich zahle Bulk nach Gewicht: 4,00 € je kg deutscher Bulk, 2,50 € je kg englischer Bulk, 5,00 € je kg Prize-Pack-Bulk. Du wiegst nur und trägst das Gewicht ein. <a href="index.html#wiegen" style="color:var(--gold-soft)">So wiegst du richtig</a></p></details>
-          <details><summary>Wie bestimme ich das Gewicht?</summary><p>Mit einer Küchenwaage oder Personenwaage, ohne Hüllen, Alben und Karton. 100 Karten wiegen etwa 180 g, ein voller Schuhkarton mit 1.000 Karten also etwa 1,8 kg. Beispiele, was ein Karton bringt, findest du unter <a href="bulk-wert.html" style="color:var(--gold-soft)">Was ist mein Bulk wert?</a></p></details>
-          <details><summary>Kaufst du auch englische oder japanische Karten?</summary><p>Englischen Bulk ja, für 2,50 € je kg. Bei anderen Sprachen schreib es bitte in die Nachricht, dann mache ich ein eigenes Angebot.</p></details>
+          <details><summary>Muss ich meine Karten vorher sortieren?</summary><p>Ja, grob in vier Stapel: Common und Uncommon, Holo und Reverse Holo, EX/V-Karten und Full Arts. Dafür brauchst du kein Fachwissen. <a href="index.html#sortieren" style="color:var(--gold-soft)">So sortierst du in 10 Minuten</a></p></details>
+          <details><summary>Muss ich jede Karte einzeln zählen?</summary><p>Nein, eine grobe Schätzung reicht. 100 Karten wiegen etwa 180 g, mit einer Küchenwaage kommst du also schnell auf die Anzahl: 1,8 kg sind etwa 1.000 Karten. Ich zähle nach, wenn die Karten bei mir sind. Beispiele, was ein Karton bringt, findest du unter <a href="bulk-wert.html" style="color:var(--gold-soft)">Was ist mein Bulk wert?</a></p></details>
+          <details><summary>Kaufst du auch englische oder japanische Karten?</summary><p>Englische Karten ja, zu denselben Preisen wie deutsche. Bei anderen Sprachen schreib es bitte in die Nachricht, dann mache ich ein eigenes Angebot.</p></details>
           <details><summary>Holst du die Karten auch ab?</summary><p>Ja, im Umkreis und nach Absprache. Wähl im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Dein Geld bekommst du dann bar vor Ort oder trotzdem per PayPal oder Überweisung, das wählst du im Formular.</p></details>
-          <details><summary>Wer zahlt das Porto?</summary><p>Ab 5.000 Karten, das sind etwa 9 kg, ich, und zwar komplett. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück. Bei kleineren Mengen zahlst du es selbst.</p></details>
+          <details><summary>Wer zahlt das Porto?</summary><p>Ab 5.000 Karten ich, und zwar komplett. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück. Bei kleineren Mengen zahlst du es selbst.</p></details>
           <details><summary>Was ist mit Karten in Sammelalben?</summary><p>Bitte nimm sie vorher heraus. Alben und Hüllen kann ich nicht mit ankaufen.</p></details>
           <details><summary>Warum WhatsApp?</summary><p>Weil es schneller geht. Du kannst mir Fotos deiner Karten direkt schicken, und Rückfragen sind in einer Minute geklärt. Wer lieber nicht chattet, wählt im Formular E-Mail.</p></details>
           <details><summary>Bin ich nach der Anfrage zum Verkauf verpflichtet?</summary><p>Nein. Die Anfrage ist unverbindlich. Verkauft ist erst, wenn du mein Angebot annimmst.</p></details>
@@ -864,20 +877,18 @@ page("ablauf.html", "Pokémon-Karten-Ankauf: Ablauf und Bedingungen · NoGreedCa
 # ---------------- Was ist mein Bulk wert? ----------------
 _pj = read("prices.js")
 def _pv(k): return float(re.search(r'\b' + k + r':\s*([\d.]+)', _pj).group(1))
-PR = {k: _pv(k) for k in ("MIN", "gKarte", "de", "en", "pp", "quote")}
-MIN_KG = round(PR["MIN"] * PR["gKarte"] / 100) / 10
+PR = {k: _pv(k) for k in ("MIN", "cu", "holo", "ex", "fa", "quote")}
 def eur(cent):
     return f"{cent/100:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " €"
 def num(n): return f"{int(n):,}".replace(",", ".")
-def kgs(x): return (f"{x:g}".replace(".", ",")) + " kg"
-SORTEN = [("de", "Deutscher Bulk"), ("en", "Englischer Bulk"), ("pp", "Prize-Pack-Bulk")]
+SORTEN = [("cu", "Common & Uncommon"), ("holo", "Holo & Reverse Holo"), ("ex", "EX, V, GX, ex"), ("fa", "Full Art")]
 def beispiel(titel, text, **mengen):
     zeilen, total = "", 0
     for k, name in SORTEN:
         x = mengen.get(k, 0)
         if not x: continue
         c = round(x * PR[k]); total += c
-        zeilen += f'<div><dt>{kgs(x)} {name} × {eur(PR[k])}</dt><dd>{eur(c)}</dd></div>\n            '
+        zeilen += f'<div><dt>{num(x)} × {name}</dt><dd>{eur(c)}</dd></div>\n            '
     return f"""<div class="card">
           <h3>{titel}</h3>
           <p>{text}</p>
@@ -886,12 +897,12 @@ def beispiel(titel, text, **mengen):
           </dl>
         </div>"""
 FRAGEN = [
-    ("Ab welcher Menge kaufst du Bulk an?", f"Ab {num(PR['MIN'])} Karten, das sind etwa {kgs(MIN_KG)}, alle Sorten zusammen. Hüllen, Toploader, Alben und Verpackung zählen nicht mit."),
-    ("Muss ich sortieren?", f"Nein. Ich zahle Bulk nach Gewicht: {eur(PR['de'])} je kg deutscher Bulk, {eur(PR['en'])} je kg englischer Bulk und {eur(PR['pp'])} je kg Prize-Pack-Bulk. Du wiegst nur und schätzt grob, wie viel von welcher Sorte dabei ist."),
-    ("Wie wiege ich meine Karten?", "Mit einer Küchenwaage stapelweise, bei großen Kisten mit der Personenwaage: einmal mit Kiste, einmal ohne. 100 Karten wiegen etwa 180 g, ein voller Schuhkarton mit 1.000 Karten also etwa 1,8 kg."),
+    ("Ab welcher Menge kaufst du Bulk an?", f"Ab {num(PR['MIN'])} Karten, alle Kategorien zusammen. Hüllen, Toploader und Alben kaufe ich nicht mit an."),
+    ("Muss ich sortieren?", f"Ja, grob in vier Stapel. Ich zahle {eur(PR['cu']*1000)} je 1.000 Common und Uncommon, {eur(PR['holo']*1000)} je 1.000 Holo und Reverse Holo, {eur(PR['ex'])} je EX-, V-, GX- oder ex-Karte und {eur(PR['fa'])} je Full Art. Deutsche und englische Karten zahle ich gleich."),
+    ("Wie zähle ich meine Karten?", "Eine grobe Schätzung reicht. 100 Karten wiegen etwa 180 g, mit einer Küchenwaage kommst du also schnell auf die Anzahl: 1,8 kg sind etwa 1.000 Karten. Ich zähle nach, wenn die Karten bei mir sind."),
     ("Was ist mit wertvollen Karten?", f"Einzelne wertvolle Karten kannst du zusätzlich als Einzelkarten anbieten. Dafür zahle ich {int(PR['quote']*100)} % des aktuellen Cardmarket-Preises."),
     ("Wie und wann bekomme ich mein Geld?", "Per PayPal oder Überweisung, innerhalb von 2 Werktagen, nachdem deine Karten bei mir angekommen sind und zu deinen Angaben passen. Hole ich deine Karten ab, bekommst du dein Geld auf Wunsch direkt bar."),
-    ("Wer zahlt das Porto?", "Ab 5.000 Karten, das sind etwa 9 kg, übernehme ich das Porto komplett. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück. Bei kleineren Mengen zahlst du es selbst."),
+    ("Wer zahlt das Porto?", "Ab 5.000 Karten übernehme ich das Porto komplett. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück. Bei kleineren Mengen zahlst du es selbst."),
 ]
 FAQ_LD = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FRAGEN]}, ensure_ascii=False)
@@ -899,7 +910,7 @@ wert = f"""<main>
   <div class="wrap page-hero">
     <div class="crumbs"><a href="index.html">Start</a> / Was ist mein Bulk wert?</div>
     <h1>Was ist mein Pokémon-<em>Bulk</em> wert?</h1>
-    <p class="lead">Bulk sind die vielen Karten, die beim Sammeln übrig bleiben. Statt dass sie im Schrank liegen, bekommst du dafür Geld nach Gewicht, ohne zu sortieren. Hier siehst du die Kilopreise und drei Beispiele.</p>
+    <p class="lead">Bulk sind die vielen Karten, die beim Sammeln übrig bleiben. Statt dass sie im Schrank liegen, bekommst du dafür Geld, zu festen Preisen je Karte. Hier siehst du die Preise und drei Beispiele.</p>
     <div class="hero-actions"><a class="btn btn-gold" href="ankauf.html#bulk">Bulk anbieten</a><a class="text-link" href="index.html#bulk-calc">Zum Bulk-Rechner →</a></div>
   </div>
 
@@ -908,12 +919,13 @@ wert = f"""<main>
       <div class="sec-head"><div class="eyebrow">Preise</div><h2>Was ich für Bulk zahle.</h2></div>
       <div class="card" style="max-width:780px">
         <dl class="summary nums">
-          <div><dt>Deutscher Bulk</dt><dd>{eur(PR["de"])}<small class="dd-sub">je kg</small></dd></div>
-          <div><dt>Englischer Bulk</dt><dd>{eur(PR["en"])}<small class="dd-sub">je kg</small></dd></div>
-          <div><dt>Prize-Pack-Bulk</dt><dd>{eur(PR["pp"])}<small class="dd-sub">je kg</small></dd></div>
+          <div><dt>Common &amp; Uncommon</dt><dd>{eur(PR["cu"]*1000)}<small class="dd-sub">je 1.000 Karten</small></dd></div>
+          <div><dt>Holo &amp; Reverse Holo</dt><dd>{eur(PR["holo"]*1000)}<small class="dd-sub">je 1.000 Karten</small></dd></div>
+          <div><dt>EX, V, GX, VMAX, ex</dt><dd>{eur(PR["ex"])}<small class="dd-sub">je Karte</small></dd></div>
+          <div><dt>Full Art</dt><dd>{eur(PR["fa"])}<small class="dd-sub">je Karte</small></dd></div>
           <div><dt>Einzelkarten</dt><dd>{int(PR["quote"]*100)} %<small class="dd-sub">vom Cardmarket-Preis</small></dd></div>
         </dl>
-        <p style="font-size:14px">Ohne Sortieren, alles gemischt. Mindestmenge {num(PR["MIN"])} Karten, das sind etwa {kgs(MIN_KG)}. Gewogen werden nur die Karten.</p>
+        <p style="font-size:14px">Deutsche und englische Karten zum selben Preis. Mindestmenge {num(PR["MIN"])} Karten, alle Kategorien zusammen.</p>
       </div>
     </div>
   </section>
@@ -923,11 +935,11 @@ wert = f"""<main>
   <section>
     <div class="wrap">
       <div class="sec-head"><div class="eyebrow">Beispiele</div><h2>So viel bringt ein Karton.</h2>
-        <p class="lead">Die Mengen sind ausgedachte Beispiele. 100 Karten wiegen etwa 180 g. Deine eigene Schätzung bekommst du im Rechner.</p></div>
+        <p class="lead">Die Mengen sind ausgedachte Beispiele. Deine eigene Schätzung bekommst du im Rechner.</p></div>
       <div class="grid3">
-        {beispiel("Ein Schuhkarton, deutsch", "Etwa 1.000 Karten, alles gemischt.", de=1.8)}
-        {beispiel("Ein Schuhkarton, gemischt", "Etwa 1.000 Karten, teils deutsch, teils englisch.", de=1.2, en=0.6)}
-        {beispiel("Eine große Kiste", "Etwa 5.000 Karten aus mehreren Jahren Sammeln.", de=6, en=2, pp=1)}
+        {beispiel("Ein Schuhkarton", "Etwa 1.000 Karten, vor allem Commons und Uncommons.", cu=850, holo=130, ex=15, fa=5)}
+        {beispiel("Zwei Schuhkartons", "Etwa 2.000 Karten aus ein paar Jahren Sammeln.", cu=1700, holo=250, ex=40, fa=10)}
+        {beispiel("Eine große Kiste", "Etwa 5.000 Karten. Das Porto übernehme ich komplett.", cu=4200, holo=650, ex=110, fa=40)}
       </div>
     </div>
   </section>
@@ -939,13 +951,13 @@ wert = f"""<main>
         <div style="max-width:780px">
           {"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FRAGEN)}
         </div>
-        <div class="hero-actions" style="margin-top:32px"><a class="btn btn-gold" href="ankauf.html#bulk">Bulk anbieten</a><a class="text-link" href="index.html#wiegen">Zur Wiegehilfe →</a></div>
+        <div class="hero-actions" style="margin-top:32px"><a class="btn btn-gold" href="ankauf.html#bulk">Bulk anbieten</a><a class="text-link" href="index.html#sortieren">Zur Sortierhilfe →</a></div>
       </div>
     </section>
   </div>
 </main>"""
-page("bulk-wert.html", "Was ist mein Pokémon-Bulk wert? Kilopreise und Beispiele · NoGreedCards",
-     f"Was bekommst du für Pokémon-Bulk? Ohne Sortieren nach Gewicht: {eur(PR['de'])} je kg deutsch, {eur(PR['en'])} je kg englisch, {eur(PR['pp'])} je kg Prize Pack. Mit Beispielen für Schuhkarton und Kiste.",
+page("bulk-wert.html", "Was ist mein Pokémon-Bulk wert? Preise je Karte und Beispiele · NoGreedCards",
+     f"Was bekommst du für Pokémon-Bulk? {eur(PR['cu']*1000)} je 1.000 Common und Uncommon, {eur(PR['holo']*1000)} je 1.000 Holos, {eur(PR['ex'])} je EX/V und {eur(PR['fa'])} je Full Art. Mit Beispielen für Schuhkarton und Kiste.",
      "", wert, jsonld=FAQ_LD)
 
 
