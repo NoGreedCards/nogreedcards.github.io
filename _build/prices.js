@@ -13,7 +13,7 @@ var NGC_SORTEN = ['cu','holo','ex','fa'];
 var NGC_WIEGBAR = ['cu','holo'];   // diese Kategorien kann man auch in kg angeben
 // WhatsApp-Business-Nummer im internationalen Format ohne + und Leerzeichen, z. B. "4915123456789".
 // Leer = Link öffnet WhatsApp ohne festen Empfänger (nur für die Vorschau).
-var NGC_WA = "";
+var NGC_WA = "4915679839831";
 // Zahl mit Tausenderpunkt (Stückzahlen, Euro)
 function ngcNum(s){ var v=parseFloat(String(s).replace(/\./g,'').replace(',','.')); return isFinite(v)&&v>0?v:0; }
 // m: {cu, holo, ex, fa} in Karten -> Teilbeträge in Cent, Anzahl, Summe
