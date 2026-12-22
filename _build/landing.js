@@ -7,21 +7,20 @@
   function single(){var v=ngcNum(cm.value);cmOut.textContent=v?ngcFmt(Math.round(v*100*NGC_PREISE.quote)):'–';}
   cm.addEventListener('input',single);single();
 
-  // Bulk-Rechner nach Gewicht: deutsch, englisch, Prize Pack
+  // Bulk-Rechner nach Stückzahl: Common/Uncommon, Holo/Reverse, EX/V, Full Art
   var box=$('bulk-calc'), out=$('bulk-val'), hint=$('bulk-hint'), info=$('bulk-info'), hintText=hint.textContent;
-  var ids=['de','en','pp'];
   function bulk(){
-    var m={}; ids.forEach(function(k){ m[k]=ngcKg($('bc-'+k).value); });
+    var m={}; NGC_SORTEN.forEach(function(k){ m[k]=Math.floor(ngcNum($('bc-'+k).value)); });
     var r=ngcBulk(m);
-    ids.forEach(function(k){ $('bc-'+k+'-v').textContent=ngcFmt(r[k]); });
-    info.textContent = r.kg ? ngcKgFmt.format(r.kg)+' kg sind etwa '+int.format(r.karten)+' Karten.' : '';
-    if (!r.ok){ out.textContent='–'; box.classList.add('bad'); hint.textContent='Ich kaufe Bulk ab '+int.format(NGC_PREISE.MIN)+' Karten an, das sind etwa '+ngcKgFmt.format(NGC_MIN_KG)+' kg.'; return; }
+    NGC_SORTEN.forEach(function(k){ $('bc-'+k+'-v').textContent=ngcFmt(r[k]); });
+    info.textContent = r.anzahl ? int.format(r.anzahl)+' Karten insgesamt.' : '';
+    if (!r.ok){ out.textContent='–'; box.classList.add('bad'); hint.textContent='Ich kaufe Bulk ab '+int.format(NGC_PREISE.MIN)+' Karten an, alle Kategorien zusammen.'; return; }
     box.classList.remove('bad'); hint.textContent=hintText; out.textContent=ngcFmt(r.cent);
   }
-  ids.forEach(function(k){
+  NGC_SORTEN.forEach(function(k){
     var el=$('bc-'+k);
     el.addEventListener('input',bulk);
-    el.addEventListener('blur',function(){var n=ngcKg(el.value);el.value=n?ngcKgFmt.format(n):'';bulk();});
+    el.addEventListener('blur',function(){var n=Math.floor(ngcNum(el.value));el.value=n?int.format(n):'0';bulk();});
   });
   bulk();
 })();
