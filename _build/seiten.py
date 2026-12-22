@@ -50,7 +50,7 @@ saar = f'''<main>
         <li><b>Übergabe bei dir</b><span>Ich zähle die Karten vor Ort nach und prüfe die Stapel per Stichprobe.</span></li>
         <li><b>Geld bekommen</b><span>Bar auf die Hand, per PayPal oder per Überweisung. Dazu gibt es einen Ankaufbeleg.</span></li>
       </ol>
-      {foto("abholung.jpg", "Übergabe einer Pokémon-Karten-Sammlung im Saarland")}
+      {foto("pokemon-karten-sortiert.jpg", "Kasten mit sortierten Pokémon-Karten in mehreren Stapeln", "Karten bei mir auf dem Schreibtisch, nach Stapeln sortiert.")}
     </div>
   </section>
 
@@ -171,7 +171,7 @@ einzel = f'''<main>
           </table>
         </div>
       </div>
-      {foto("einzelkarten.jpg", "Pokémon-Einzelkarten in Hüllen, bereit für die Prüfung")}
+      {foto("ex-und-v-karten.jpg", "Stapel mit Pokémon-Karten wie Impoleon V und Silvarro ex", "Ein Stapel mit V- und ex-Karten.")}
     </div>
   </section>
 

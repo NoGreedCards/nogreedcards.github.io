@@ -17,7 +17,7 @@ Einstellungen in `build.py`:
 
 - `GSC_CODE`: Bestätigung der Google Search Console
 - `GOOGLE_PROFIL_URL`: Link zum Google-Unternehmensprofil. Erst damit erscheinen die Google-Rezensionen auf der Startseite.
-- Echte Fotos: `fotos/abholung.jpg` und `fotos/einzelkarten.jpg` ablegen und neu bauen, dann erscheinen sie auf der Saarland- und der Einzelkarten-Seite.
+- Echte Fotos liegen in `fotos/` (ohne Standortdaten, etwa 1.500 px breit): `pokemon-karten-sortiert.jpg` (Saarland-Seite), `ex-und-v-karten.jpg` (Einzelkarten-Seite), `bulk-auf-der-waage.jpg` (Bulk-Seite). Fehlt eine Datei, lässt der Build das Foto weg.
 - `sitemap.xml` und `robots.txt` entstehen automatisch. Seiten mit `noindex=True` stehen nicht darin.
 
 Schriften liegen in `fonts/` (Rubik für Überschriften, Text und Zahlen, SIL Open Font License). Ordner mit `_` am Anfang veröffentlicht GitHub Pages nicht.

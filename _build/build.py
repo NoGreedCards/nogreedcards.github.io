@@ -356,6 +356,7 @@ footer nav a,footer a{display:inline-block;padding-block:6px}
 }
 /* Echte Fotos: erscheinen, sobald die Datei in fotos/ liegt */
 .foto{margin:0;display:grid;gap:8px}
+.steps + .foto,.grid2 + .foto{margin-top:24px}
 .foto img{width:100%;height:auto;display:block;border-radius:var(--r-lg, 24px);border:1px solid var(--glass-line)}
 .foto figcaption{font-size:13px;color:var(--muted)}
 .trust-grid.mit-google{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,.75fr)) minmax(0,1.3fr)}
@@ -485,10 +486,17 @@ def meta_tags(name, title, desc, jsonld="", noindex=False, bild="vorschau.jpg"):
             + analytics())
 
 # Echte Fotos: Datei nach fotos/ legen (JPG, quer, etwa 1600 px breit), dann erscheint sie an ihrer Stelle.
+def jpg_masse(pfad):
+    """Breite und Höhe aus dem JPG-Kopf lesen, damit die Seite beim Laden nicht springt."""
+    d = open(pfad, "rb").read(); i = 2
+    while d[i+1] not in (0xC0, 0xC1, 0xC2): i += 2 + int.from_bytes(d[i+2:i+4], "big")
+    return int.from_bytes(d[i+7:i+9], "big"), int.from_bytes(d[i+5:i+7], "big")
+
 def foto(datei, alt, text=""):
     if not os.path.exists(os.path.join(HERE, "..", "fotos", datei)): return ""
     cap = f"<figcaption>{text}</figcaption>" if text else ""
-    return f'<figure class="foto"><img src="fotos/{datei}" alt="{alt}" loading="lazy">{cap}</figure>'
+    b, h = jpg_masse(os.path.join(HERE, "..", "fotos", datei))
+    return f'<figure class="foto"><img src="fotos/{datei}" alt="{alt}" width="{b}" height="{h}" loading="lazy">{cap}</figure>'
 
 ORBS = '<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'
 
@@ -1159,6 +1167,21 @@ wert = f"""<main>
         {beispiel("Ein Schuhkarton", "Etwa 1.000 Karten, vor allem Commons und Uncommons.", cu=850, holo=130, ex=15, fa=5)}
         {beispiel("Zwei Schuhkartons", "Etwa 2.000 Karten aus ein paar Jahren Sammeln.", cu=1700, holo=250, ex=40, fa=10)}
         {beispiel("Eine große Kiste", "Etwa 5.000 Karten. Das Versandetikett bekommst du von mir.", cu=4200, holo=650, ex=110, fa=40)}
+      </div>
+    </div>
+  </section>
+
+  <hr class="tear">
+
+  <section>
+    <div class="wrap">
+      <div class="grid2" style="align-items:center">
+        <div>
+          <div class="sec-head" style="margin-bottom:24px"><div class="eyebrow">Wiegen statt zählen</div><h2>Eine Küchenwaage reicht.</h2>
+            <p class="lead">100 Karten wiegen etwa 180 g. Auf dem Foto zeigt die Waage 1.953&nbsp;g, das sind rund 1.100 Karten.</p></div>
+          <a class="btn btn-line" href="index.html#bulk-calc">Zum Bulk-Rechner</a>
+        </div>
+        {foto("bulk-auf-der-waage.jpg", "Pokémon-Bulk auf einer Küchenwaage, Anzeige 1953 Gramm")}
       </div>
     </div>
   </section>
