@@ -250,6 +250,7 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .ebay-box .quotes{grid-template-columns:1fr;gap:16px}
 .ebay-box .score-link{text-decoration:none}
 .ebay-box .score-link:hover span:first-child{text-decoration:underline}
+.score-stack{display:grid;gap:20px;align-content:start;min-width:0}
 .score-cm{padding:20px;gap:4px 16px}
 .score-cm .score-num{font-size:34px}
 .score-cm .score-name{font-size:15px}
@@ -305,6 +306,62 @@ footer nav a,footer a{display:inline-block;padding-block:6px}
 .btn-turnier{color:#0b3a30;background:linear-gradient(160deg,#bff0d6 0%,#6fd0ac 45%,#3fae8f 100%);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px -8px rgba(63,174,143,.8)}
 .btn-turnier:hover{filter:brightness(1.06)}
 @media (max-width:480px){ header nav{gap:8px} header .brand-name{display:none} }
+/* Fußzeile in Spalten */
+.foot-brand{display:grid;gap:6px;align-content:start}
+.foot-ort{margin-top:10px;line-height:1.7}
+.foot .foot-cols{display:flex;align-items:flex-start;gap:20px clamp(28px,5vw,64px)}
+.foot-cols > div{display:grid;gap:0;align-content:start}
+.foot-cols b{color:var(--fg);font-weight:600;padding-bottom:4px}
+.foot .foot-cols a{padding-block:7px}
+.foot-ort a{padding-block:0}
+/* Startseite: Suchbegriff als Überschrift, Spruch darunter */
+.hero h1.h1-key{font-size:clamp(35px,5vw,58px);line-height:1.06}
+.claim{font-family:var(--font-display);font-weight:700;font-size:clamp(21px,2.5vw,28px);line-height:1.2;margin-top:16px;color:var(--gold-soft)}
+.hero .claim + .lead{margin-top:14px}
+.saar-box{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:20px 40px;align-items:center;padding:clamp(24px,4vw,40px)}
+.saar-box h2{font-size:clamp(26px,3.4vw,36px)}
+.saar-box .lead{margin-top:12px}
+@media (max-width:860px){ .saar-box{grid-template-columns:1fr} .saar-box .btn{justify-self:start} }
+/* Ratgeber */
+.guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:860px){ .guides{grid-template-columns:1fr} }
+.guide{text-decoration:none;transition:border-color .15s, transform .15s;align-content:stretch}
+.guide:hover{border-color:color-mix(in srgb, var(--gold) 60%, transparent);transform:translateY(-2px)}
+.guide{grid-template-rows:auto 1fr auto}
+.guide .shop-go{font-size:14px}
+.path .hero-actions{margin-top:auto;gap:4px 16px}
+.article{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(32px,5vw,64px);align-items:start;padding-bottom:80px}
+@media (max-width:980px){ .article{grid-template-columns:minmax(0,1fr)} .article .side{position:static} }
+.prose{display:grid;gap:16px;max-width:68ch;font-size:17px;line-height:1.7;color:#c9c0d2;min-width:0}
+.prose h2{font-size:clamp(24px,3vw,31px);color:var(--fg);margin-top:28px}
+.prose h3{color:var(--fg);margin-top:8px}
+.prose b{color:var(--fg);font-weight:600}
+.prose a{color:var(--gold-soft)}
+.prose ul,.prose ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.prose li::marker{color:var(--gold)}
+.byline{font-size:14px;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--glass-line);border-radius:20px;background:rgba(255,255,255,.04)}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.tbl th{color:var(--fg);font-weight:600}
+.tbl tbody tr:last-child td,.tbl tbody tr:last-child th{border-bottom:0}
+.tbl .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  .tbl.stack thead{display:none}
+  .tbl.stack tr{display:grid;padding:14px 16px;gap:4px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .tbl.stack tr:last-child{border-bottom:0}
+  .tbl.stack th,.tbl.stack td{padding:0;border:0}
+  .tbl.stack tbody th{font-size:17px;padding-bottom:4px}
+  .tbl.stack td::before{content:attr(data-l) ": ";color:var(--muted)}
+}
+/* Echte Fotos: erscheinen, sobald die Datei in fotos/ liegt */
+.foto{margin:0;display:grid;gap:8px}
+.steps + .foto,.grid2 + .foto{margin-top:24px}
+.foto img{width:100%;height:auto;display:block;border-radius:var(--r-lg, 24px);border:1px solid var(--glass-line)}
+.foto figcaption{font-size:13px;color:var(--muted)}
+.trust-grid.mit-google{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,.75fr)) minmax(0,1.3fr)}
+@media (max-width:980px){ .trust-grid.mit-google{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .trust-grid.mit-google{grid-template-columns:1fr} }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -345,20 +402,26 @@ def header(cur):
 
 FOOTER = '''<footer>
   <div class="wrap foot">
-    <div style="display:grid;gap:6px">
+    <div class="foot-brand">
       <span class="foot-motto">Keep the Hobby Cheap.</span>
       <span>Faire Preise. Ehrlicher Bulk. Keine Abzocke.</span>
+      <span class="foot-ort">NoGreedCards<br>66793 Saarwellingen, Saarland<br>WhatsApp: <a href="https://wa.me/4915679839831" target="_blank" rel="noopener">+49 15679 839831</a></span>
     </div>
-    <nav aria-label="Fußzeile">
-      <a href="ablauf.html">Ankauf</a>
-      <a href="bulk-wert.html">Was ist mein Bulk wert?</a>
-      <a href="versand.html">Versand</a>
-      <a href="https://www.youtube.com/@NoGreedCollector" target="_blank" rel="noopener">YouTube</a>
-      <a href="turniere.html">Turniere</a>
-      <!-- PLATZHALTER: Impressum und Datenschutz anlegen, bevor die Seite gewerblich live geht -->
-      <a href="mailto:nogreedtcg@gmail.com">Kontakt</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
+    <nav class="foot-cols" aria-label="Fußzeile">
+      <div><b>Karten verkaufen</b>
+        <a href="bulk-wert.html">Bulk verkaufen</a>
+        <a href="einzelkarten-verkaufen.html">Einzelkarten verkaufen</a>
+        <a href="pokemon-karten-verkaufen-saarland.html">Saarbrücken und Saarland</a>
+        <a href="ablauf.html">So läuft der Ankauf</a>
+        <a href="versand.html">Versand</a></div>
+      <div><b>Mehr</b>
+        <a href="ratgeber.html">Ratgeber</a>
+        <a href="turniere.html">Turniere</a>
+        <a href="https://www.youtube.com/@NoGreedCollector" target="_blank" rel="noopener">YouTube</a></div>
+      <div><b>Kontakt</b>
+        <a href="mailto:nogreedtcg@gmail.com">E-Mail</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a></div>
     </nav>
   </div>
 </footer>'''
@@ -387,6 +450,10 @@ def typo(html):
 
 SITE = "https://www.nogreedcards.de/"
 
+# Google: Werte eintragen, sobald sie da sind. Leer = der Teil erscheint nicht auf der Seite.
+GSC_CODE = ""           # Bestätigung der Search Console: Inhalt von content="..." aus dem HTML-Tag
+GOOGLE_PROFIL_URL = "https://share.google/hMmc7fOxVqJwTMhPt"  # Link zum Unternehmensprofil (Google Maps), zeigt die Google-Rezensionen
+
 # Besucherzählung mit GoatCounter (ohne Cookies, keine IP-Speicherung).
 # Code des GoatCounter-Kontos eintragen, z. B. "nogreedcards". Leer = keine Zählung.
 GC_CODE = os.environ.get("NGC_GC_CODE", "nogreedcards")
@@ -394,29 +461,53 @@ def analytics():
     if not GC_CODE: return ""
     return f'<script data-goatcounter="https://{GC_CODE}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
 
-def meta_tags(name, title, desc, jsonld=""):
+SITEMAP = []   # alle Seiten, die in Google erscheinen sollen (füllt meta_tags)
+def meta_tags(name, title, desc, jsonld="", noindex=False, bild="vorschau.jpg"):
     url = SITE + ("" if name == "index.html" else name)
-    return (f'<link rel="canonical" href="{url}">\n'
+    if noindex:
+        kopf = '<meta name="robots" content="noindex">\n'
+    else:
+        SITEMAP.append(url)
+        kopf = f'<link rel="canonical" href="{url}">\n'
+    if GSC_CODE and name == "index.html":
+        kopf += f'<meta name="google-site-verification" content="{GSC_CODE}">\n'
+    return (kopf +
             f'<meta property="og:type" content="website">\n'
             f'<meta property="og:site_name" content="NoGreedCards">\n'
             f'<meta property="og:locale" content="de_DE">\n'
             f'<meta property="og:title" content="{title}">\n'
             f'<meta property="og:description" content="{desc}">\n'
             f'<meta property="og:url" content="{url}">\n'
-            f'<meta property="og:image" content="{SITE}ngc-logo.png">\n'
+            f'<meta property="og:image" content="{SITE}{bild}">\n'
+            f'<meta property="og:image:width" content="1200">\n'
+            f'<meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
             + (f'<script type="application/ld+json">{jsonld}</script>\n' if jsonld else "")
             + analytics())
 
+# Echte Fotos: Datei nach fotos/ legen (JPG, quer, etwa 1600 px breit), dann erscheint sie an ihrer Stelle.
+def jpg_masse(pfad):
+    """Breite und Höhe aus dem JPG-Kopf lesen, damit die Seite beim Laden nicht springt."""
+    d = open(pfad, "rb").read(); i = 2
+    while d[i+1] not in (0xC0, 0xC1, 0xC2): i += 2 + int.from_bytes(d[i+2:i+4], "big")
+    return int.from_bytes(d[i+7:i+9], "big"), int.from_bytes(d[i+5:i+7], "big")
+
+def foto(datei, alt, text=""):
+    if not os.path.exists(os.path.join(HERE, "..", "fotos", datei)): return ""
+    cap = f"<figcaption>{text}</figcaption>" if text else ""
+    b, h = jpg_masse(os.path.join(HERE, "..", "fotos", datei))
+    return f'<figure class="foto"><img src="fotos/{datei}" alt="{alt}" width="{b}" height="{h}" loading="lazy">{cap}</figure>'
+
 ORBS = '<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'
 
-def page(name, title, desc, cur, body, script="", jsonld=""):
+def page(name, title, desc, cur, body, script="", jsonld="", noindex=False):
     head = f'''<title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#181121">
-{meta_tags(name, title, desc, jsonld)}{FONTS}
+{meta_tags(name, title, desc, jsonld, noindex)}{FONTS}
 <style>{FONT_CSS}{CSS}</style>
 '''
     content = ORBS + typo(f"{header(cur)}\n{body}\n{FOOTER}\n") + (f"<script>{script}</script>\n" if script else "")
@@ -429,8 +520,21 @@ def page(name, title, desc, cur, body, script="", jsonld=""):
 
 exec(read("turniere.py"))
 
+# ---------------- Ratgeber: Übersicht der Artikel (Texte stehen in seiten.py) ----------------
+# Datei, Überschrift, Kurztext, veröffentlicht am
+ARTIKEL = [
+    ("ratgeber-sammlung-gefunden.html", "Pokémon-Sammlung gefunden: was jetzt?", "Alte Karten aus Kinderzimmer oder Keller: sechs Schritte vom Fund bis zum Geld.", "2026-12-22"),
+    ("ratgeber-bulk-oder-wertvoll.html", "Bulk oder wertvoll? So erkennst du es", "Welche Zeichen auf der Karte zählen und wo du den Preis nachschaust.", "2026-12-22"),
+    ("ratgeber-ankauf-ebay-kleinanzeigen.html", "Ankauf, eBay oder Kleinanzeigen?", "Vier Wege im Vergleich: was sie kosten, was sie an Arbeit machen und wann sich welcher lohnt.", "2026-12-22"),
+]
+PFEIL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+def ratgeber_karten(ohne="", h="h3"):
+    return '<div class="guides">' + "".join(
+        f'<a class="card guide" href="{d}"><{h}>{t}</{h}><p>{k}</p><span class="shop-go">Lesen {PFEIL}</span></a>'
+        for d, t, k, _ in ARTIKEL if d != ohne) + '</div>'
+
 # ---------------- Startseite ----------------
-landing = read("landing_main.html")
+landing = read("landing_main.html").replace("RATGEBER_KARTEN", ratgeber_karten())
 landing = landing.replace('<a class="btn btn-gold" href="kontakt.html">Bulk anbieten</a>', '<a class="btn btn-gold" href="ankauf.html#bulk">Bulk anbieten</a>')
 landing = landing.replace('<a class="btn btn-line" href="#verkaufen">Preise und Ablauf</a>', '<a class="btn btn-line" href="ablauf.html">So läuft der Ankauf</a>')
 landing = landing.replace('<a class="btn btn-line" href="kontakt.html">Bulk anbieten</a>', '<a class="btn btn-line" href="ankauf.html#bulk">Bulk anbieten</a>')
@@ -447,24 +551,32 @@ landing = landing.replace(old_steps, '''      <ol class="steps" aria-label="So l
 assert landing.count("kontakt.html") == 0
 import json
 ORG_LD = json.dumps({
-    "@context": "https://schema.org", "@type": "Organization",
-    "name": "NoGreedCards", "url": SITE, "logo": SITE + "ngc-logo.png",
-    "email": "nogreedtcg@gmail.com",
+    "@context": "https://schema.org", "@type": "LocalBusiness", "@id": SITE + "#nogreedcards",
+    "name": "NoGreedCards", "url": SITE, "logo": SITE + "ngc-logo.png", "image": SITE + "vorschau.jpg",
+    "email": "nogreedtcg@gmail.com", "telephone": "+4915679839831",
+    "address": {"@type": "PostalAddress", "postalCode": "66793", "addressLocality": "Saarwellingen", "addressRegion": "Saarland", "addressCountry": "DE"},
     "description": "Ankauf von Pokémon-Karten zu festen Preisen je Karte: Common und Uncommon 15 € je 1.000, Holo und Reverse Holo 40 € je 1.000, EX und V 0,40 € je Karte, Full Art 0,50 € je Karte, Einzelkarten zu 80 % des Cardmarket-Preises. Aus dem Saarland, Ankauf per Post oder Abholung im Umkreis.",
     "areaServed": [{"@type": "State", "name": "Saarland"}, {"@type": "Country", "name": "Deutschland"}],
     "knowsAbout": ["Pokémon-Sammelkarten", "Bulk-Ankauf"],
-    "sameAs": ["https://www.youtube.com/@NoGreedCollector"]
+    "sameAs": ["https://www.youtube.com/@NoGreedCollector", "https://www.ebay.de/usr/nogreedcards", "https://www.cardmarket.com/de/Pokemon/Users/NoGreedCards"] + ([GOOGLE_PROFIL_URL] if GOOGLE_PROFIL_URL else [])
 }, ensure_ascii=False)
-page("index.html", "Pokémon Karten verkaufen im Saarland: Bulk-Ankauf · NoGreedCards",
-     "Pokémon-Karten verkaufen: NoGreedCards aus dem Saarland zahlt 15 € je 1.000 Common und Uncommon, 40 € je 1.000 Holos, 0,40 € je EX/V und 0,50 € je Full Art. Einzelkarten zu 80 % des Cardmarket-Preises.",
+# Google-Rezensionen: Kachel, Kasten und Prüfhinweis erscheinen erst mit GOOGLE_PROFIL_URL
+def google_teil(html):
+    if GOOGLE_PROFIL_URL:
+        html = html.replace("GOOGLE_PROFIL_URL", GOOGLE_PROFIL_URL)
+        return re.sub(r"<!--/?GOOGLE-->", "", re.sub(r"<!--OHNE-GOOGLE-->.*?<!--/OHNE-GOOGLE-->", "", html, flags=re.S))
+    return re.sub(r"<!--/?OHNE-GOOGLE-->", "", re.sub(r"<!--GOOGLE-->.*?<!--/GOOGLE-->", "", html, flags=re.S))
+landing = google_teil(landing)
+page("index.html", "Pokémon-Karten verkaufen im Saarland und per Post · NoGreedCards",
+     "Pokémon-Karten verkaufen zu festen Preisen: 15 € je 1.000 Karten Bulk, 40 € je 1.000 Holos, Einzelkarten zu 80 %. Abholung im Saarland oder per Post.",
      "", landing, read("prices.js") + read("landing.js"), ORG_LD)
 
 # ---------------- Anfrage ----------------
 ankauf = f'''<main>
   <div class="wrap page-hero">
     <div class="crumbs"><a href="index.html">Start</a> / Ankauf-Anfrage</div>
-    <h1>Was willst du <em>verkaufen</em>?</h1>
-    <p class="lead">In 2 Minuten zu deinem festen Angebot, per WhatsApp oder E-Mail. Unverbindlich: Du entscheidest danach, ob du verkaufst. Bitte schick noch keine Karten, bevor du das Angebot hast.</p>
+    <h1>Pokémon-Karten <em>anbieten</em></h1>
+    <p class="lead">Sag mir, was du verkaufen willst: In 2 Minuten zu deinem festen Angebot, per WhatsApp oder E-Mail. Unverbindlich: Du entscheidest danach, ob du verkaufst. Bitte schick noch keine Karten, bevor du das Angebot hast.</p>
     <div class="wa-mini"><span>Keine Lust auf ein Formular? Schick mir ein Foto und die Menge.</span><a class="btn btn-wa wa-link" href="https://wa.me/" target="_blank" rel="noopener" data-text="Hallo Steven, ich möchte Pokémon-Karten an NoGreedCards verkaufen."><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg> Auf WhatsApp schreiben</a></div>
     <div style="margin-top:12px">{stepper(1)}</div>
   </div>
@@ -815,7 +927,7 @@ ankauf_js = read("prices.js") + r"""
   window.addEventListener('hashchange', function(){ setMode(modeAusHash()); });
 })();
 """
-page("ankauf.html", "Pokémon Karten verkaufen: Ankauf-Anfrage · NoGreedCards", "Verkauf deinen Pokémon-Bulk oder deine Einzelkarten an NoGreedCards: Schätzung sofort, Anfrage in 2 Minuten, Ankauf per Post.", "", ankauf, ankauf_js)
+page("ankauf.html", "Pokémon-Karten anbieten: Angebot anfragen · NoGreedCards", "Biete deinen Pokémon-Bulk oder deine Einzelkarten an: Schätzung sofort, Anfrage in 2 Minuten, Ankauf per Post oder Abholung im Umkreis.", "", ankauf, ankauf_js)
 
 # ---------------- Danke ----------------
 danke = f'''<main>
@@ -866,13 +978,13 @@ danke_js = r"""
   dl.hidden=false;
 })();
 """
-page("danke.html", "Anfrage gesendet · NoGreedCards", "Deine Ankauf-Anfrage bei NoGreedCards ist eingegangen.", "", danke, danke_js)
+page("danke.html", "Anfrage gesendet · NoGreedCards", "Deine Ankauf-Anfrage bei NoGreedCards ist eingegangen.", "", danke, danke_js, noindex=True)
 
 # ---------------- Versand ----------------
 versand = f'''<main>
   <div class="wrap page-hero">
     <div class="crumbs"><a href="index.html">Start</a> / <a href="ablauf.html">Ankauf</a> / Versand</div>
-    <h1>So kommen deine Karten <em>sicher</em> an.</h1>
+    <h1>Pokémon-Karten <em>sicher</em> verschicken</h1>
     <p class="lead">Diese Seite brauchst du erst, wenn du mein Angebot angenommen hast. Um das Porto kümmere ich mich: Nach deiner Zusage bekommst du das fertige Versandetikett in einer eigenen E-Mail.</p>
     <div style="margin-top:12px">{stepper(3)}</div>
   </div>
@@ -919,14 +1031,14 @@ versand = f'''<main>
     </div>
   </div>
 </main>'''
-page("versand.html", "Pokémon-Karten verschicken: Versand · NoGreedCards", "So verpackst und verschickst du deine Pokémon-Karten für den Ankauf bei NoGreedCards.", "", versand)
+page("versand.html", "Pokémon-Karten sicher verpacken und verschicken · NoGreedCards", "So verpackst und verschickst du deine Pokémon-Karten für den Ankauf bei NoGreedCards.", "", versand)
 
 # ---------------- Ablauf + Bedingungen + FAQ ----------------
 ablauf = f'''<main>
   <div class="wrap page-hero">
     <div class="crumbs"><a href="index.html">Start</a> / So läuft der Ankauf</div>
-    <h1>Vom Karton zum <em>Geld</em> in fünf Schritten.</h1>
-    <p class="lead">Kein Feilschen und keine Überraschungen. Du weißt bei jedem Schritt, was passiert und was du bekommst.</p>
+    <h1>So läuft der Pokémon-Karten-<em>Ankauf</em></h1>
+    <p class="lead">Vom Karton zum Geld in fünf Schritten. Kein Feilschen und keine Überraschungen. Du weißt bei jedem Schritt, was passiert und was du bekommst.</p>
     <div class="hero-actions" style="margin-top:8px"><a class="btn btn-gold" href="ankauf.html">Anfrage starten</a></div>
   </div>
 
@@ -1023,9 +1135,9 @@ FAQ_LD = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "main
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FRAGEN]}, ensure_ascii=False)
 wert = f"""<main>
   <div class="wrap page-hero">
-    <div class="crumbs"><a href="index.html">Start</a> / Was ist mein Bulk wert?</div>
-    <h1>Was ist mein Pokémon-<em>Bulk</em> wert?</h1>
-    <p class="lead">Bulk sind die vielen Karten, die beim Sammeln übrig bleiben. Statt dass sie im Schrank liegen, bekommst du dafür Geld, zu festen Preisen je Karte. Hier siehst du die Preise und drei Beispiele.</p>
+    <div class="crumbs"><a href="index.html">Start</a> / Bulk verkaufen</div>
+    <h1>Pokémon-<em>Bulk</em> verkaufen</h1>
+    <p class="lead">Was ist mein Bulk wert? Bulk sind die vielen Karten, die beim Sammeln übrig bleiben. Statt dass sie im Schrank liegen, bekommst du dafür Geld, zu festen Preisen je Karte. Hier siehst du die Preise und drei Beispiele.</p>
     <div class="hero-actions"><a class="btn btn-gold" href="ankauf.html#bulk">Bulk anbieten</a><a class="text-link" href="index.html#bulk-calc">Zum Bulk-Rechner →</a></div>
   </div>
 
@@ -1059,6 +1171,52 @@ wert = f"""<main>
     </div>
   </section>
 
+  <hr class="tear">
+
+  <section>
+    <div class="wrap">
+      <div class="grid2" style="align-items:center">
+        <div>
+          <div class="sec-head" style="margin-bottom:24px"><div class="eyebrow">Wiegen statt zählen</div><h2>Eine Küchenwaage reicht.</h2>
+            <p class="lead">100 Karten wiegen etwa 180 g. Auf dem Foto zeigt die Waage 1.953&nbsp;g, das sind rund 1.100 Karten.</p></div>
+          <a class="btn btn-line" href="index.html#bulk-calc">Zum Bulk-Rechner</a>
+        </div>
+        {foto("bulk-auf-der-waage.jpg", "Pokémon-Bulk auf einer Küchenwaage, Anzeige 1953 Gramm")}
+      </div>
+    </div>
+  </section>
+
+  <hr class="tear">
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Was zählt als Bulk?</div><h2>Bulk ist fast alles, was doppelt ist.</h2>
+        <p class="lead">Gemeint sind die Karten, die einzeln kaum jemand sucht. Zusammen sind sie trotzdem etwas wert.</p></div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Das kaufe ich als Bulk</h3>
+          <ul>
+            <li>Common und Uncommon, erkennbar an Kreis ● und Raute ◆</li>
+            <li>Holos und Reverse Holos</li>
+            <li>EX-, V-, GX-, VMAX- und ex-Karten</li>
+            <li>Full Arts, bei denen das Bild über die ganze Karte geht</li>
+            <li>Basis-Energien nehme ich kostenlos mit, sie zählen nicht zur Menge</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Das gehört nicht dazu</h3>
+          <ul>
+            <li>Karten mit Knicken, Rissen oder Wasserschäden</li>
+            <li>Fälschungen, selbst gedruckte Karten und andere Kartenspiele</li>
+            <li>Hüllen, Toploader und Sammelalben</li>
+            <li>Wertvolle Karten: Biete sie besser <a href="einzelkarten-verkaufen.html" style="color:var(--gold-soft)">einzeln an</a>, dafür bekommst du mehr</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sort-foot">Unsicher, was in deinem Karton steckt? Hier steht, <a href="ratgeber-bulk-oder-wertvoll.html" style="color:var(--gold-soft)">woran du wertvolle Karten erkennst</a>. Im Saarland <a href="pokemon-karten-verkaufen-saarland.html" style="color:var(--gold-soft)">hole ich deinen Bulk auch ab</a>.</p>
+    </div>
+  </section>
+
   <div class="band">
     <section id="fragen">
       <div class="wrap">
@@ -1071,10 +1229,11 @@ wert = f"""<main>
     </section>
   </div>
 </main>"""
-page("bulk-wert.html", "Was ist mein Pokémon-Bulk wert? Preise je Karte und Beispiele · NoGreedCards",
-     f"Was bekommst du für Pokémon-Bulk? {eur(PR['cu']*1000)} je 1.000 Common und Uncommon, {eur(PR['holo']*1000)} je 1.000 Holos, {eur(PR['ex'])} je EX/V und {eur(PR['fa'])} je Full Art. Mit Beispielen für Schuhkarton und Kiste.",
+page("bulk-wert.html", "Pokémon-Bulk verkaufen: Was ist mein Bulk wert? · NoGreedCards",
+     f"Pokémon-Bulk verkaufen: {eur(PR['cu']*1000)} je 1.000 Common und Uncommon, {eur(PR['holo']*1000)} je 1.000 Holos, {eur(PR['ex'])} je EX/V. Mit Beispielen für Schuhkarton und Kiste.",
      "", wert, jsonld=FAQ_LD)
 
+exec(read("seiten.py"))
 
 # ---------------- Impressum ----------------
 ADRESSE = """Steven Lars Schmitt<br>NoGreedCards<br>Mühlenbergring 2<br>66793 Saarwellingen<br>Deutschland"""
@@ -1107,5 +1266,12 @@ datenschutz = re.sub(rf"<!--/?{_on}-->", "", datenschutz)
 _n = iter(range(1, 100))
 datenschutz = re.sub(r"<h2>\d+\. ", lambda m: f"<h2>{next(_n)}. ", datenschutz)
 page("datenschutz.html", "Datenschutz · NoGreedCards", "Datenschutzerklärung von NoGreedCards.", "", datenschutz)
+
+# ---------------- Sitemap ----------------
+for out in (REPO_OUT, ART_OUT):
+    open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc></url>\n" for u in sorted(SITEMAP)) + "</urlset>\n")
+    open(os.path.join(out, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
 
 print("ok")
