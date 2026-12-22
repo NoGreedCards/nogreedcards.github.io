@@ -30,6 +30,11 @@
     info.textContent = r.anzahl ? (mode==='kg'?'ca. ':'')+int.format(r.anzahl)+' Karten insgesamt.' : '';
     if (!r.ok){ out.textContent='–'; box.classList.add('bad'); hint.textContent='Ich kaufe Bulk ab '+int.format(NGC_PREISE.MIN)+' Karten an, alle Kategorien zusammen.'; }
     else { box.classList.remove('bad'); hint.textContent=hintText; out.textContent=ngcFmt(r.cent); }
+    // Stapel auf der Bühne: gleiche Skala für alle, damit mehr Karten immer ein höherer Stapel sind
+    document.querySelectorAll('.turm').forEach(function(t){
+      var n=m[t.getAttribute('data-t')]||0;
+      t.style.setProperty('--h', Math.min(1, Math.log(1+n)/Math.log(20001)).toFixed(3)); t.classList.toggle('leer', !n);
+    });
     // Weiter zum Formular mit dieser Menge
     var q=['modus='+mode]; NGC_SORTEN.forEach(function(k){ q.push(k+'='+encodeURIComponent($('bc-'+k).value)); });
     $('bc-go').href='ankauf.html?'+q.join('&')+'#bulk';
@@ -84,9 +89,8 @@
 
   // Handy-Knopfleiste: nur zeigen, wenn der Rechner nicht im Bild ist
   var leiste=$('leiste');
-  if (leiste && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      var e=es[0]; leiste.classList.toggle('da', !e.isIntersecting && e.boundingClientRect.top<0);
-    }).observe(box);
+  if (leiste){
+    var pruef=function(){ leiste.classList.toggle('da', box.getBoundingClientRect().bottom<0); };
+    addEventListener('scroll', pruef, {passive:true}); addEventListener('resize', pruef); pruef();
   }
 })();

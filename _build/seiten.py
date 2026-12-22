@@ -172,7 +172,7 @@ einzel = f'''<main>
           </table>
         </div>
       </div>
-      {foto("ex-und-v-karten.jpg", "Stapel mit Pokémon-Karten wie Impoleon V und Silvarro ex", "Ein Stapel mit V- und ex-Karten.")}
+      {foto("ex-karten-stapel.jpg", "Stapel mit Pokémon-Karten wie Silvarro ex", "Ein Stapel mit V- und ex-Karten.")}
     </div>
   </section>
 

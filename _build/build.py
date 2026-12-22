@@ -511,16 +511,31 @@ def foto(datei, alt, text=""):
 ORBS = '<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'
 
 # Bild im Kopf der Unterseiten (aus der 3D-Bühne der Pixel-Arena)
-KOPFBILD = {"bulk-wert.html": ("stapel", 1206, 1011), "pokemon-karten-verkaufen-saarland.html": ("geld", 910, 808),
+KOPFBILD = {"pokemon-karten-verkaufen-saarland.html": ("geld", 910, 808),
             "versand.html": ("paket", 898, 818), "ablauf.html": ("paket", 898, 818), "ratgeber.html": ("einzel", 922, 650)}
 
+# Bühne mit vier Stapeln: Geometrie aus quelle-bilder/szenen.html (teil), Höhe je Stapel über --h (0 bis 1)
+def buehne(klasse="b3d", mengen=(1000, 1000, 10, 2)):
+    import math
+    T = [("cu", "common", 7.83, 17.67, 14.49, 14, "rgba(255,122,90,.6)", 584, 212), ("holo", "holo", 30.17, 16.92, 16.85, 8, "rgba(90,180,255,.6)", 581, 203),
+         ("ex", "ex", 53.08, 16.58, 16.85, -8, "rgba(255,194,74,.6)", 581, 199), ("fa", "fullart", 74.5, 17.75, 14.49, -14, "rgba(150,120,255,.7)", 583, 213)]
+    aus = f'<div class="{klasse}" aria-hidden="true"><img src="bilder/buehne.webp" alt="" width="1200" height="890">'
+    for i, ((k, karte, x, w, b, dreh, licht, h0, w0), n) in enumerate(zip(T, mengen)):
+        h = min(1, math.log(1+n)/math.log(20001))
+        aus += (f'<div class="turm" data-t="{k}" style="--x:{x}%;--w:{w}%;--b:{b}%;--dreh:{dreh}deg;--l:{licht};--t:-{i*1.3:.1f}s;--h:{h:.3f}">'
+                f'<img class="fk" src="bilder/karte-{karte}.webp" alt="" width="420" height="587"><div class="tm"><img src="bilder/turm-{k}.webp" alt="" width="{w0}" height="{h0}"></div></div>')
+    return aus + '</div>'
+
 def page(name, title, desc, cur, body, script="", jsonld="", noindex=False):
+    body = body.replace("__BUEHNE__", buehne())
+    if name == "bulk-wert.html":
+        body = body.replace('<div class="wrap page-hero">', '<div class="wrap page-hero mit-bild">' + buehne("ph-bild b3d", (8000, 1500, 120, 30)))
     if name in KOPFBILD:
         b, w, h = KOPFBILD[name]
         assert body.count('<div class="wrap page-hero">') == 1, name
         body = body.replace('<div class="wrap page-hero">', f'<div class="wrap page-hero mit-bild"><img class="ph-bild" src="bilder/{b}.webp" alt="" width="{w}" height="{h}">')
     if name != "index.html":
-        body = '<div class="kopf-szene" aria-hidden="true"><div class="boden"></div></div>\n' + body.replace('<div class="band">', '<div class="band szene">')
+        body = '<div class="kopf-szene" aria-hidden="true"><div class="boden"></div></div>\n' + body.replace('<div class="band">', '<div class="band szene land"><div class="kulisse" aria-hidden="true"></div>')
     head = f'''<title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="favicon.ico" sizes="any">
