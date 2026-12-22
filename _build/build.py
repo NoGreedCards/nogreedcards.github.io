@@ -193,6 +193,18 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .wa-mini{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:12px 16px;border:1px solid color-mix(in srgb, #22b263 40%, transparent);border-radius:12px;background:rgba(34,178,99,.08);font-size:14px}
 .wa-mini .btn{padding:9px 16px;font-size:14px}
 .f small .conv{font-weight:500;color:var(--gold-soft)}
+@media (min-width:861px){ .hero{align-items:start} .hero > div:first-child{position:sticky;top:110px;padding-top:8px} }
+@media (min-width:861px){ .hero{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)} }
+@media (min-width:1100px){
+  .cr{grid-template-columns:minmax(0,1fr) 208px 66px;grid-template-areas:"name step val" "conv conv conv";align-items:center;padding-block:8px}
+  .cr-val{align-self:center}
+  .qty{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}
+  .st-btn{height:40px;font-size:20px}
+  .qty .field{padding-inline:8px 10px}
+  .qty .field input{font-size:16px;padding-block:8px}
+  .st-unit{min-width:0;font-size:12px}
+  .cr-conv{text-align:right}
+}
 .sort-foot{margin-top:24px;color:var(--muted)}
 .source-note{margin-top:32px;border-top:1px dashed var(--line);border-bottom:0}
 .source-note a{color:var(--gold-soft)}
