@@ -544,9 +544,12 @@ footer nav a,footer a{display:inline-block;padding-block:6px}
 .steps + .foto,.grid2 + .foto{margin-top:24px}
 .foto img{width:100%;height:auto;display:block;border-radius:var(--r-lg, 24px);border:1px solid var(--glass-line)}
 .foto figcaption{font-size:13px;color:var(--muted)}
+/* Bewertungs-Kacheln: so hoch wie ihr Text, untereinander gleich hoch */
+.minis{grid-column:span 2;align-self:center;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px}
 .trust-grid.mit-google{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,.75fr)) minmax(0,1.3fr)}
-@media (max-width:980px){ .trust-grid.mit-google{grid-template-columns:1fr 1fr} }
-@media (max-width:560px){ .trust-grid.mit-google{grid-template-columns:1fr} }
+.mit-google .minis{grid-column:span 3}
+@media (max-width:1080px){ .trust-grid.mit-google{grid-template-columns:1fr 1fr} .trust-grid .minis{grid-column:1/-1;order:1;align-self:auto} }
+@media (max-width:560px){ .trust-grid.mit-google{grid-template-columns:1fr} .trust-grid .minis{grid-auto-flow:row;order:0} }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -770,15 +773,17 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
         <span class="avatar" aria-hidden="true">S</span>
         <div><b>Ein Ansprechpartner für dich</b><span>Du schreibst direkt mit Steven, nicht mit einem Callcenter oder Chatbot. Fragen klärst du per WhatsApp oder <span class="nobr">E-Mail</span>, ganz wie es dir lieber ist, und deine Karten bleiben in einer Hand, von der Anfrage bis zur Auszahlung.</span></div>
       </div>
+      <div class="minis">
       <a class="mini-score" href="https://feedback.ebay.de/fdbk/feedback_profile/nogreedcards" target="_blank" rel="noopener">
-        <b>eBay</b><span>98,8&nbsp;% positiv · 94 Bewertungen ↗</span>
+        <b>eBay</b><span>98,8&nbsp;% positiv · 94&nbsp;Bewertungen&nbsp;↗</span>
       </a>
       <a class="mini-score" href="https://www.cardmarket.com/de/Pokemon/Users/NoGreedCards" target="_blank" rel="noopener">
-        <b>Cardmarket</b><span>100&nbsp;% positiv · 135 Verkäufe ↗</span>
+        <b>Cardmarket</b><span>100&nbsp;% positiv · 135&nbsp;Verkäufe&nbsp;↗</span>
       </a>
       <a class="mini-score" href="https://share.google/hMmc7fOxVqJwTMhPt" target="_blank" rel="noopener">
-        <b>Google</b><span>Profil ansehen ↗</span>
+        <b>Google</b><span>Profil ansehen&nbsp;↗</span>
       </a>
+      </div>
       <div class="promise"><b>Du behältst die Kontrolle</b><span>Dein Betrag steht fest, sobald du zusagst. Und falls doch etwas nicht passt, entscheidest du: angepasster Betrag oder deine Karten kommen zurück. <a href="ablauf.html#bedingungen">Bedingungen</a></span></div>
     </div>
   </section>
