@@ -147,7 +147,13 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 @media (max-width:1080px){ .rate-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:620px){ .rate-grid{grid-template-columns:1fr 1fr;gap:12px} }
 .rate-tile{gap:8px;align-content:start}
-.rate-tile h3{font-size:16px;line-height:1.25}
+.rate-tile h3{font-size:16px;line-height:1.25;min-height:2.5em}
+@media (max-width:1080px){ .rt-gold{grid-column:span 2} }
+@media (max-width:620px){ .rt-gold{grid-column:1 / -1} }
+@media (min-width:981px){ .sort-grid h3{min-height:2.5em} }
+.path-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+.path-list li{display:flex;gap:8px;align-items:flex-start}
+.path-list svg{flex:none;width:16px;height:16px;margin-top:3px}
 .rt-price{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:4px}
 .rt-unit{font-size:13px;color:var(--muted);line-height:1.4}
 .rt-gold{border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
@@ -156,7 +162,11 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .calc-q{margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--fg)}
 .calc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .calc-tab{font:inherit;text-align:left;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg);display:grid;gap:2px;transition:border-color .15s, background .15s}
-.calc-tab b{font-size:15px}
+.calc-tab b{font-size:15px;display:flex;align-items:center;gap:6px}
+.ic{width:16px;height:16px;flex:none;vertical-align:-3px}
+.opt .ic{margin-right:6px}
+.qty .field input{flex:1 1 auto;width:auto;min-width:0}
+.st-unit{flex:none}
 .calc-tab span{font-size:12px;color:var(--muted)}
 .calc-tab:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line))}
 .calc-tab[aria-selected="true"]{border-color:var(--gold);background:color-mix(in srgb, var(--gold) 13%, transparent)}
@@ -290,6 +300,7 @@ footer a:hover{color:var(--gold-soft)}
 nav a.nav-link{padding-block:10px}
 @media (max-width:560px){ .part-head{grid-template-columns:1fr} }
 footer nav a,footer a{display:inline-block;padding-block:6px}
+.foot nav{row-gap:2px;column-gap:18px}
 /* Turnier-Button: Grün aus dem NGC-Logo, runde Glas-Optik */
 .btn-turnier{color:#0b3a30;background:linear-gradient(160deg,#bff0d6 0%,#6fd0ac 45%,#3fae8f 100%);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px -8px rgba(63,174,143,.8)}
 .btn-turnier:hover{filter:brightness(1.06)}
@@ -478,8 +489,8 @@ ankauf = f'''<main>
           <legend>Deine Bulk-Karten</legend>
           <div class="f"><span>Wie gibst du die Menge an?</span>
             <div class="opts seg">
-              <label class="opt"><input type="radio" name="mengenart" value="Anzahl" checked><span># Ich zähle</span></label>
-              <label class="opt"><input type="radio" name="mengenart" value="Gewicht"><span>⚖ Ich wiege (kg)</span></label>
+              <label class="opt"><input type="radio" name="mengenart" value="Anzahl" checked><span><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3.5 15h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Ich zähle</span></label>
+              <label class="opt"><input type="radio" name="mengenart" value="Gewicht"><span><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M12 4.5a1.5 1.5 0 1 0 0 .01M5 7l-3 7a3 3 0 0 0 6 0L5 7Zm14 0-3 7a3 3 0 0 0 6 0l-3-7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ich wiege (kg)</span></label>
             </div>
             <small id="ma-hint"></small>
           </div>
@@ -912,7 +923,7 @@ ablauf = f'''<main>
       <ol class="timeline">
         <li><span class="t-num">01</span><div class="t-body"><h3>Anfrage</h3><p>Du füllst das Ankauf-Formular aus: Bulk ab 500 Karten, grob nach vier Kategorien gezählt, eine Liste deiner Einzelkarten oder beides zusammen. Das dauert etwa 2 Minuten.</p><div class="t-meta"><span class="chip">Du</span><span class="chip">2 Min.</span></div></div></li>
         <li><span class="t-num">02</span><div class="t-body"><h3>Angebot</h3><p>Ich schicke dir ein Angebot mit festem Betrag per WhatsApp oder E-Mail, je nachdem, was du im Formular gewählt hast. Bulk nach festen Preisen je Karte, Einzelkarten zu 80 % des aktuellen Cardmarket-Preises. Bei Einzelkarten frage ich eventuell nach Fotos.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">meist in 2 Tagen</span></div></div></li>
-        <li><span class="t-num">03</span><div class="t-body"><h3>Versand oder Abholung</h3><p>Du sagst zu und schickst die Karten per Post mit deiner Anfragenummer. <a href="versand.html" style="color:var(--gold-soft)">Versandanleitung</a> Ab 5.000 Karten übernehme ich das Porto komplett. Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache auch bei dir ab, das wählst du im Formular.</p><div class="t-meta"><span class="chip">Du</span></div></div></li>
+        <li><span class="t-num">03</span><div class="t-body"><h3>Versand oder Abholung</h3><p>Du sagst zu und schickst die Karten per Post mit deiner Anfragenummer, so wie in der <a href="versand.html" style="color:var(--gold-soft)">Versandanleitung</a> beschrieben. Ab 5.000 Karten übernehme ich das Porto komplett. Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache auch bei dir ab, das wählst du im Formular.</p><div class="t-meta"><span class="chip">Du</span></div></div></li>
         <li><span class="t-num">04</span><div class="t-body"><h3>Prüfung</h3><p>Ich zähle Bulk nach, prüfe die Kategorien per Stichprobe und prüfe Einzelkarten auf Zustand und Echtheit. Passt die Sendung, bleibt es beim zugesagten Betrag. Weicht sie stark ab, entscheidest du: angepasster Betrag oder Karten zurück.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">bis 2 Werktage nach Eingang</span></div></div></li>
         <li><span class="t-num">05</span><div class="t-body"><h3>Auszahlung</h3><p>Du bekommst dein Geld per PayPal oder Überweisung, ab 5.000 Karten zusammen mit deinem Porto. Hole ich ab, wählst du: bar vor Ort oder trotzdem PayPal oder Überweisung. Dazu bekommst du einen Ankaufbeleg.</p><div class="t-meta"><span class="chip chip-gold">Fertig</span></div></div></li>
       </ol>

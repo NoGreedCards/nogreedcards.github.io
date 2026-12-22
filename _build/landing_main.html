@@ -24,8 +24,8 @@
       </div>
       <p class="calc-q">Wie willst du deine Menge angeben?</p>
       <div class="calc-tabs" role="tablist" aria-label="Rechner wählen">
-        <button type="button" role="tab" class="calc-tab" id="ct-stk" aria-selected="true" aria-controls="bc-rows"><b><span aria-hidden="true">#</span> Ich zähle</b><span>in 1.000er-Schritten</span></button>
-        <button type="button" role="tab" class="calc-tab" id="ct-kg" aria-selected="false" aria-controls="bc-rows"><b><span aria-hidden="true">⚖</span> Ich wiege</b><span>in Kilo, ohne Zählen</span></button>
+        <button type="button" role="tab" class="calc-tab" id="ct-stk" aria-selected="true" aria-controls="bc-rows"><b><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3.5 15h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Ich zähle</b><span>in 1.000er-Schritten</span></button>
+        <button type="button" role="tab" class="calc-tab" id="ct-kg" aria-selected="false" aria-controls="bc-rows"><b><svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M12 4.5a1.5 1.5 0 1 0 0 .01M5 7l-3 7a3 3 0 0 0 6 0L5 7Zm14 0-3 7a3 3 0 0 0 6 0l-3-7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ich wiege</b><span>in Kilo, ohne Zählen</span></button>
       </div>
       <div id="bc-rows" role="tabpanel">
         <div class="cr" data-k="cu">
@@ -152,6 +152,11 @@
               <tr><td>Full Art<span class="unit">je Karte</span></td><td>0,50 €</td></tr>
             </tbody>
           </table>
+          <ul class="path-list">
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zählen oder wiegen, wie es dir leichter fällt</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ab 5.000 Karten übernehme ich dein Porto komplett</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Im Umkreis hole ich deinen Bulk auch ab</span></li>
+          </ul>
           <a class="btn btn-line" href="ankauf.html#bulk">Bulk anbieten</a>
         </article>
 
