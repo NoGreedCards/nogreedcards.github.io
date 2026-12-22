@@ -452,7 +452,7 @@ SITE = "https://www.nogreedcards.de/"
 
 # Google: Werte eintragen, sobald sie da sind. Leer = der Teil erscheint nicht auf der Seite.
 GSC_CODE = ""           # Bestätigung der Search Console: Inhalt von content="..." aus dem HTML-Tag
-GOOGLE_PROFIL_URL = ""  # Link zum Unternehmensprofil (Google Maps), zeigt die Google-Rezensionen
+GOOGLE_PROFIL_URL = "https://share.google/hMmc7fOxVqJwTMhPt"  # Link zum Unternehmensprofil (Google Maps), zeigt die Google-Rezensionen
 
 # Besucherzählung mit GoatCounter (ohne Cookies, keine IP-Speicherung).
 # Code des GoatCounter-Kontos eintragen, z. B. "nogreedcards". Leer = keine Zählung.
