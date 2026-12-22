@@ -165,7 +165,7 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .calc-tab b{font-size:15px;display:flex;align-items:center;gap:6px}
 .ic{width:16px;height:16px;flex:none;vertical-align:-3px}
 .opt .ic{margin-right:6px}
-.qty .field input{flex:1 1 auto;width:auto;min-width:0}
+.qty .field input{flex:1 1 0;width:0;min-width:0}
 .st-unit{flex:none}
 .calc-tab span{font-size:12px;color:var(--muted)}
 .calc-tab:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line))}
@@ -440,7 +440,7 @@ old_steps = landing[_st:landing.index('\n      </ol>', _st) + len('\n      </ol>
 landing = landing.replace(old_steps, '''      <ol class="steps" aria-label="So läuft ein Ankauf ab">
         <li><b>Anfrage</b><span>Du füllst das Formular in 2 Minuten aus.</span></li>
         <li><b>Angebot</b><span>Du bekommst ein festes Angebot per WhatsApp oder E-Mail. Unverbindlich.</span></li>
-        <li><b>Versand oder Abholung</b><span>Du schickst die Karten per Post, ab 5.000 Karten übernehme ich das Porto komplett. Wohnst du im Umkreis, hole ich deinen Bulk auch gern bei dir ab.</span></li>
+        <li><b>Versand oder Abholung</b><span>Du schickst die Karten per Post. Das fertige Versandetikett bekommst du von mir per E-Mail, Versandkosten bis 10 € übernehme ich. Wohnst du im Umkreis, hole ich deinen Bulk auch gern bei dir ab.</span></li>
         <li><b>Auszahlung</b><span>Per PayPal oder Überweisung innerhalb von 2 Werktagen nach Eingang. Bei Abholung auf Wunsch sofort in bar.</span></li>
       </ol>
       <p style="margin-top:24px"><a href="ablauf.html" style="color:var(--gold-soft)">Alle Schritte und Ankaufbedingungen ansehen →</a></p>''')
@@ -511,7 +511,7 @@ ankauf = f'''<main>
               <label class="opt"><input type="radio" name="uebergabe" value="Versand per Post" checked><span>Ich schicke per Post</span></label>
               <label class="opt"><input type="radio" name="uebergabe" value="Abholung gewünscht"><span>Bitte abholen</span></label>
             </div>
-            <small id="ue-hint">Du verschickst die Karten nach meiner Zusage. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a></small>
+            <small id="ue-hint">Nach meiner Zusage schicke ich dir das fertige Versandetikett per E-Mail. Versandkosten bis 10 € übernehme ich. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a></small>
           </div>
           <label class="f" id="f-ort" hidden><span>Wo soll ich abholen? <em class="opt-tag">(PLZ und Ort)</em></span>
             <input id="ort" name="abholort" type="text" autocomplete="postal-code" placeholder="z. B. 66793 Saarwellingen">
@@ -548,7 +548,7 @@ ankauf = f'''<main>
               <label class="opt"><input type="radio" name="auszahlung" value="PayPal" checked><span>PayPal</span></label>
               <label class="opt"><input type="radio" name="auszahlung" value="Überweisung"><span>Überweisung</span></label>
             </div>
-            <small id="az-hint">Ab 5.000 Karten zahle ich dir das Porto komplett mit der Auszahlung zurück.</small>
+            <small id="az-hint">Ich zahle innerhalb von 2 Werktagen nach Eingang deiner Karten aus.</small>
           </div>
         </fieldset>
 
@@ -564,9 +564,9 @@ ankauf = f'''<main>
           </div>
           <div class="row2">
             <label class="f" id="f-tel"><span>WhatsApp-Nummer <em class="opt-tag">(optional)</em></span><input id="tel" name="whatsapp" type="tel" autocomplete="tel" placeholder="z. B. 0151 23456789"><span class="err" id="err-tel" hidden>Bitte prüf deine WhatsApp-Nummer.</span></label>
-            <label class="f" id="f-mail"><span>E-Mail <em class="opt-tag">(optional)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige E-Mail an.</span></label>
+            <label class="f" id="f-mail"><span>E-Mail <em class="opt-tag" id="mail-tag">(optional)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige E-Mail an.</span></label>
           </div>
-          <div class="f" id="f-kontakt"><small>Eins von beiden reicht. Mit E-Mail bekommst du den Ankaufbeleg auch per E-Mail.</small><span class="err" id="err-kontakt" hidden>Bitte gib eine WhatsApp-Nummer oder eine E-Mail an.</span></div>
+          <div class="f" id="f-kontakt"><small id="kontakt-hint">Eins von beiden reicht. Mit E-Mail bekommst du den Ankaufbeleg auch per E-Mail.</small><span class="err" id="err-kontakt" hidden>Bitte gib eine WhatsApp-Nummer oder eine E-Mail an.</span></div>
           <label class="f"><span>Wie hast du von mir gehört? <em class="opt-tag">(optional)</em></span>
             <select id="quelle" name="quelle">
               <option value="">Bitte wählen</option>
@@ -604,7 +604,7 @@ ankauf = f'''<main>
         <p class="receipt-foot bonus" id="s-tipp"></p>
       </div>
       <div class="side-note"><b>Fester Betrag</b><span>Sobald du mein Angebot annimmst, steht dein Betrag fest. Weicht deine Sendung stark ab, entscheidest du: angepasster Betrag oder Karten zurück. Details in den <a href="ablauf.html#bedingungen" style="color:var(--gold-soft)">Ankaufbedingungen</a>.</span></div>
-      <div class="side-note"><b>Was danach passiert</b><span>Du bekommst ein Angebot per WhatsApp oder E-Mail. Erst wenn du zusagst, schickst du die Karten per Post, ab 5.000 Karten auf meine Kosten. Oder wir machen einen Termin zur Abholung aus, und du bekommst dein Geld bar vor Ort oder per PayPal oder Überweisung.</span></div>
+      <div class="side-note"><b>Was danach passiert</b><span>Du bekommst ein Angebot per WhatsApp oder E-Mail. Erst wenn du zusagst, schickst du die Karten per Post. Das fertige Versandetikett bekommst du von mir per E-Mail, Versandkosten bis 10 € übernehme ich. Oder wir machen einen Termin zur Abholung aus, und du bekommst dein Geld bar vor Ort oder per PayPal oder Überweisung.</span></div>
     </aside>
   </div>
 </main>'''
@@ -709,7 +709,7 @@ ankauf_js = read("prices.js") + r"""
     var ab=uebergabe()==='Abholung gewünscht';
     $('f-ort').hidden=!ab; if(!ab) flag('f-ort','err-ort',false);
     $('ue-hint').innerHTML = ab ? 'Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache gern bei dir ab. Im nächsten Schritt wählst du: Bargeld vor Ort oder trotzdem PayPal oder Überweisung. Den Termin klären wir mit dem Angebot.'
-                                : 'Du verschickst die Karten nach meiner Zusage. Ab 5.000 Karten übernehme ich das Porto komplett. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a>';
+                                : 'Nach meiner Zusage schicke ich dir das fertige Versandetikett in einer eigenen E-Mail. Du klebst es aufs Paket und bringst es zur Post. Versandkosten bis 10 € übernehme ich. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a>';
     setBar();
   }
   // Bargeld gibt es nur bei Abholung
@@ -719,7 +719,7 @@ ankauf_js = read("prices.js") + r"""
     if(!ab && bar.checked) form.querySelector('input[name="auszahlung"][value="PayPal"]').checked=true;
     $('az-frage').textContent = ab ? 'Wie willst du dein Geld bei der Abholung?' : 'Wie willst du dein Geld?';
     $('az-hint').textContent = ab ? 'Bargeld bekommst du direkt bei der Übergabe, nachdem ich die Karten vor Ort geprüft habe. Mit PayPal oder Überweisung zahle ich innerhalb von 2 Werktagen.'
-                                  : 'Ab 5.000 Karten zahle ich dir das Porto komplett mit der Auszahlung zurück.';
+                                  : 'Ich zahle innerhalb von 2 Werktagen nach Eingang deiner Karten aus.';
   }
   form.querySelectorAll('input[name="uebergabe"]').forEach(function(r){ r.addEventListener('change', setUebergabe); });
   setUebergabe();
@@ -738,15 +738,24 @@ ankauf_js = read("prices.js") + r"""
     if (hatBulk() && flag('f-menge','err-menge', !last.ok)){ $('err-menge').textContent=minTxt()+(last.anzahl?' Du bist bei '+stk(last.anzahl)+'.':''); $('n-cu').focus(); return; }
     if (abholung() && flag('f-ort','err-ort', $('ort').value.trim().length<3)){ $('ort').focus(); return; }
     if (hatEinzel() && flag('f-liste','err-liste', !$('liste').value.trim())){ $('liste').focus(); return; }
-    part(2); $('name').focus({preventScroll:true});
+    setMailPflicht(); part(2); $('name').focus({preventScroll:true});
   });
   $('back').addEventListener('click', function(){ part(1); });
 
+  // Wer per Post schickt, bekommt das Versandetikett per E-Mail
+  function mailPflicht(){ return !abholung(); }
+  function setMailPflicht(){
+    var m=mailPflicht();
+    $('mail-tag').textContent = m ? '(für dein Versandetikett)' : '(optional)';
+    $('kontakt-hint').textContent = m ? 'Deine E-Mail brauche ich, weil ich dir dorthin das fertige Versandetikett schicke. Die WhatsApp-Nummer ist freiwillig.'
+                                      : 'Eins von beiden reicht. Mit E-Mail bekommst du den Ankaufbeleg auch per E-Mail.';
+    $('err-mail').textContent = m ? 'Bitte gib deine E-Mail an, dorthin schicke ich dein Versandetikett.' : 'Bitte gib eine gültige E-Mail an.';
+  }
   function kontaktweg(){ var r=form.querySelector('input[name="kontaktweg"]:checked'); return r?r.value:'WhatsApp'; }
   function setKontakt(){
     var wa=kontaktweg()==='WhatsApp';
     $('kw-hint').textContent = wa ? 'Ich schreibe dir von meiner Geschäftsnummer. Fotos von Karten kannst du mir dort direkt schicken.'
-                                  : 'Du bekommst Angebot, Versandadresse und Ankaufbeleg per E-Mail.';
+                                  : 'Du bekommst Angebot, Versandetikett und Ankaufbeleg per E-Mail.';
     flag('f-tel','err-tel',false); flag('f-mail','err-mail',false); $('err-kontakt').hidden=true;
   }
   form.querySelectorAll('input[name="kontaktweg"]').forEach(function(r){ r.addEventListener('change', setKontakt); });
@@ -761,9 +770,12 @@ ankauf_js = read("prices.js") + r"""
     var kw=kontaktweg(), mailV=$('mail').value.trim(), telV=$('tel').value.replace(/[^0-9]/g,'');
     var mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailV);
     // Beide Felder optional, aber mindestens eins muss ausgefüllt sein
-    var keins = !telV.length && !mailV.length;
+    setMailPflicht();
+    var keins = !telV.length && !mailV.length && !mailPflicht();
     $('err-kontakt').hidden = !keins;
-    if (keins){ bad=true; $('f-tel').classList.add('bad'); $('f-mail').classList.add('bad'); if(!first) first=$(kw==='E-Mail'?'mail':'tel'); }
+    if (mailPflicht()){ chk('f-tel','err-tel', telV.length>0 && telV.length<8,'tel');
+           chk('f-mail','err-mail', !mailOk,'mail'); }
+    else if (keins){ bad=true; $('f-tel').classList.add('bad'); $('f-mail').classList.add('bad'); if(!first) first=$(kw==='E-Mail'?'mail':'tel'); }
     else { chk('f-tel','err-tel', telV.length>0 && telV.length<8,'tel');
            chk('f-mail','err-mail', mailV.length>0 && !mailOk,'mail'); }
     $('err-ok').hidden = $('ok-18').checked && $('ok-agb').checked;
@@ -820,14 +832,14 @@ danke = f'''<main>
         <span class="id" id="anfrage-id">NGC-······</span>
         <span style="color:var(--muted);font-size:14px">Notier sie dir und leg sie später deinem Paket bei.</span>
       </div>
-      <div class="callout" id="callout"><b>Bitte noch nichts verschicken.</b> Warte auf mein Angebot. Erst wenn du zusagst, bekommst du die Versandadresse.</div>
+      <div class="callout" id="callout"><b>Bitte noch nichts verschicken.</b> Warte auf mein Angebot. Erst wenn du zusagst, bekommst du von mir das fertige Versandetikett per E-Mail.</div>
       <dl class="summary" id="summary" hidden></dl>
     </div>
     <div class="card">
       <h3>So geht es weiter</h3>
       <ol class="timeline" style="margin-top:8px">
         <li><span class="t-num">02</span><div class="t-body"><b>Angebot per WhatsApp oder E-Mail</b><p>Mit Preis und den nächsten Schritten. Bei Einzelkarten frage ich eventuell nach Fotos.</p></div></li>
-        <li id="tl-3"><span class="t-num">03</span><div class="t-body"><b>Du sagst zu</b><p>Dann bekommst du die Versandadresse und schickst die Karten mit deiner Anfragenummer.</p><a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig →</a></div></li>
+        <li id="tl-3"><span class="t-num">03</span><div class="t-body"><b>Du sagst zu</b><p>Dann schicke ich dir das fertige Versandetikett in einer eigenen E-Mail. Du klebst es aufs Paket, legst deine Anfragenummer bei und bringst es zur Post.</p><a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig →</a></div></li>
         <li><span class="t-num">04</span><div class="t-body"><b>Prüfung und Auszahlung</b><p>Ich zähle nach, prüfe den Zustand und zahle dir den Betrag aus.</p></div></li>
       </ol>
     </div>
@@ -861,7 +873,7 @@ versand = f'''<main>
   <div class="wrap page-hero">
     <div class="crumbs"><a href="index.html">Start</a> / <a href="ablauf.html">Ankauf</a> / Versand</div>
     <h1>So kommen deine Karten <em>sicher</em> an.</h1>
-    <p class="lead">Diese Seite brauchst du erst, wenn du mein Angebot angenommen hast. Die Versandadresse bekommst du mit dem Angebot per WhatsApp oder E-Mail.</p>
+    <p class="lead">Diese Seite brauchst du erst, wenn du mein Angebot angenommen hast. Um das Porto kümmere ich mich: Nach deiner Zusage bekommst du das fertige Versandetikett in einer eigenen E-Mail.</p>
     <div style="margin-top:12px">{stepper(3)}</div>
   </div>
   <div class="wrap" style="display:grid;gap:56px;padding-bottom:80px">
@@ -874,7 +886,7 @@ versand = f'''<main>
           <li>Hohlräume mit Zeitungspapier füllen, damit nichts rutscht.</li>
           <li>Karton mit einer Plastiktüte innen gegen Nässe schützen.</li>
           <li>Zettel mit deiner <b style="color:var(--fg)">Anfragenummer</b> obenauf legen.</li>
-          <li>Paket mit Sendungsnummer verschicken und Foto vom Inhalt machen.</li>
+          <li>Foto vom Inhalt machen, Versandetikett aufkleben und das Paket zur Post bringen.</li>
         </ul>
       </div>
       <div class="card">
@@ -883,7 +895,7 @@ versand = f'''<main>
         <ul>
           <li>Jede Karte in eine Hülle (Sleeve), wertvolle zusätzlich in einen Toploader.</li>
           <li>Zwischen zwei Pappen legen und mit Klebeband fixieren, nicht direkt auf die Karte.</li>
-          <li>Ab einem Wert von 25 € bitte versichert verschicken.</li>
+          <li>Frankieren musst du nichts, das Versandetikett bekommst du von mir.</li>
           <li>Zettel mit Anfragenummer und deiner Kartenliste beilegen.</li>
         </ul>
       </div>
@@ -891,19 +903,19 @@ versand = f'''<main>
     <div class="grid2">
       <div class="card">
         <h3>Nach dem Versand</h3>
-        <p>Schick mir die Sendungsnummer, einfach als Antwort im selben Chat oder per E-Mail. Sobald das Paket da ist, bekommst du eine kurze Eingangsbestätigung.</p>
+        <p>Die Sendungsnummer habe ich über dein Versandetikett schon. Gib mir einfach kurz Bescheid, wenn das Paket bei der Post ist. Sobald das Paket da ist, bekommst du eine kurze Eingangsbestätigung.</p>
         <p>Danach prüfe ich die Sendung. Passt sie zu deiner Anfrage, zahle ich dir den zugesagten Betrag innerhalb von 2 Werktagen aus.</p>
       </div>
       <div class="card">
         <h3>Wer zahlt das Porto?</h3>
-        <p>Ab 5.000 Karten übernehme ich das Porto komplett, egal was es kostet. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück. Schick mir dafür ein Foto vom Beleg mit der Sendungsnummer. Bei kleineren Mengen zahlst du das Porto selbst.</p>
-        <p>Geht ein Paket verloren, gilt die Sendungsverfolgung. Deshalb nie ohne Sendungsnummer verschicken.</p>
+        <p>Um das Porto kümmere ich mich. Nach deiner Zusage schicke ich dir das fertige Versandetikett in einer eigenen E-Mail. Du druckst es aus, klebst es aufs Paket und bringst es zur Post. Versandkosten bis 10 € übernehme ich.</p>
+        <p>Geht ein Paket verloren, gilt die Sendungsverfolgung über dein Versandetikett.</p>
       </div>
     </div>
     <div class="card" id="abholung">
       <span class="chip" style="justify-self:start">Abholung</span>
       <h3>Lieber abholen lassen?</h3>
-      <p>Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache gern bei dir ab. Dann sparst du dir das Verpacken und das Porto. Dein Geld bekommst du, wie du willst: bar vor Ort oder per PayPal oder Überweisung. Wähl dafür im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Den Termin klären wir mit dem Angebot.</p>
+      <p>Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache gern bei dir ab. Dann sparst du dir das Verpacken und den Weg zur Post. Dein Geld bekommst du, wie du willst: bar vor Ort oder per PayPal oder Überweisung. Wähl dafür im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Den Termin klären wir mit dem Angebot.</p>
     </div>
   </div>
 </main>'''
@@ -923,9 +935,9 @@ ablauf = f'''<main>
       <ol class="timeline">
         <li><span class="t-num">01</span><div class="t-body"><h3>Anfrage</h3><p>Du füllst das Ankauf-Formular aus: Bulk ab 500 Karten, grob nach vier Kategorien gezählt, eine Liste deiner Einzelkarten oder beides zusammen. Das dauert etwa 2 Minuten.</p><div class="t-meta"><span class="chip">Du</span><span class="chip">2 Min.</span></div></div></li>
         <li><span class="t-num">02</span><div class="t-body"><h3>Angebot</h3><p>Ich schicke dir ein Angebot mit festem Betrag per WhatsApp oder E-Mail, je nachdem, was du im Formular gewählt hast. Bulk nach festen Preisen je Karte, Einzelkarten zu 80 % des aktuellen Cardmarket-Preises. Bei Einzelkarten frage ich eventuell nach Fotos.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">meist in 2 Tagen</span></div></div></li>
-        <li><span class="t-num">03</span><div class="t-body"><h3>Versand oder Abholung</h3><p>Du sagst zu und schickst die Karten per Post mit deiner Anfragenummer, so wie in der <a href="versand.html" style="color:var(--gold-soft)">Versandanleitung</a> beschrieben. Ab 5.000 Karten übernehme ich das Porto komplett. Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache auch bei dir ab, das wählst du im Formular.</p><div class="t-meta"><span class="chip">Du</span></div></div></li>
+        <li><span class="t-num">03</span><div class="t-body"><h3>Versand oder Abholung</h3><p>Du sagst zu, und ich kümmere mich um das Porto: Das fertige Versandetikett schicke ich dir in einer eigenen E-Mail. Du klebst es aufs Paket, legst deine Anfragenummer bei, so wie in der <a href="versand.html" style="color:var(--gold-soft)">Versandanleitung</a> beschrieben, und bringst es zur Post. Versandkosten bis 10 € übernehme ich. Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache auch bei dir ab, das wählst du im Formular.</p><div class="t-meta"><span class="chip">Du</span></div></div></li>
         <li><span class="t-num">04</span><div class="t-body"><h3>Prüfung</h3><p>Ich zähle Bulk nach, prüfe die Kategorien per Stichprobe und prüfe Einzelkarten auf Zustand und Echtheit. Passt die Sendung, bleibt es beim zugesagten Betrag. Weicht sie stark ab, entscheidest du: angepasster Betrag oder Karten zurück.</p><div class="t-meta"><span class="chip">Ich</span><span class="chip">bis 2 Werktage nach Eingang</span></div></div></li>
-        <li><span class="t-num">05</span><div class="t-body"><h3>Auszahlung</h3><p>Du bekommst dein Geld per PayPal oder Überweisung, ab 5.000 Karten zusammen mit deinem Porto. Hole ich ab, wählst du: bar vor Ort oder trotzdem PayPal oder Überweisung. Dazu bekommst du einen Ankaufbeleg.</p><div class="t-meta"><span class="chip chip-gold">Fertig</span></div></div></li>
+        <li><span class="t-num">05</span><div class="t-body"><h3>Auszahlung</h3><p>Du bekommst dein Geld per PayPal oder Überweisung. Hole ich ab, wählst du: bar vor Ort oder trotzdem PayPal oder Überweisung. Dazu bekommst du einen Ankaufbeleg.</p><div class="t-meta"><span class="chip chip-gold">Fertig</span></div></div></li>
       </ol>
     </div>
   </section>
@@ -941,7 +953,7 @@ ablauf = f'''<main>
       <ol class="terms">
         <li><span><b>Nur Originale:</b> Ich kaufe nur echte Pokémon-Karten. Fälschungen, Proxies, andere Kartenspiele und stark beschädigte Karten zählen nicht und werden nicht bezahlt. Geht der Rest ohnehin zurück, lege ich sie bei, sonst entsorge ich sie.</span></li>
         <li><span><b>Fester Betrag:</b> Ich schicke dir ein Angebot mit festem Betrag, berechnet aus deinen Angaben. Sagst du zu, gilt dieser Betrag, solange deine Sendung zu deinen Angaben passt. Bis zur Auszahlung bleiben die Karten dein Eigentum.</span></li>
-        <li><span><b>Versand auf dein Risiko:</b> Du verschickst die Karten auf eigene Gefahr und nur mit Sendungsnummer. Ab einem Wert von 25 € bitte versichert. Geht ein Paket ohne Sendungsnummer verloren, kann ich dafür nicht haften. Bei einem verfolgten Paket hilft dir die Sendungsnummer, den Schaden beim Versanddienst geltend zu machen.</span></li>
+        <li><span><b>Versand auf dein Risiko:</b> Du verschickst die Karten auf eigene Gefahr, mit dem Versandetikett, das ich dir schicke. Geht ein Paket verloren, hilft die Sendungsnummer, den Schaden beim Versanddienst geltend zu machen.</span></li>
         <li><span><b>Mindestmenge Bulk:</b> 500 Karten, alle Kategorien zusammen. Hüllen, Toploader und Sammelalben kaufe ich nicht mit an.</span></li>
         <li><span><b>Preise je Karte:</b> Common und Uncommon 15 € je 1.000 Karten (1,5 ct je Karte), Holo und Reverse Holo 40 € je 1.000 Karten (4 ct je Karte), EX, V, GX, VMAX, VSTAR und ex 0,40 € je Karte, Full Art 0,50 € je Karte. Deutsche und englische Karten zahle ich gleich. Du gibst an, wie viele Karten du je Kategorie hast.</span></li>
         <li><span><b>Toleranz:</b> Ich zähle Bulk nach und prüfe die Kategorien per Stichprobe. Weicht die Anzahl um bis zu 10 % ab oder ist die Aufteilung nach Kategorie leicht anders als angegeben, zahle ich gegebenenfalls nach Absprache trotzdem den vollen entsprechenden Betrag.</span></li>
@@ -950,7 +962,7 @@ ablauf = f'''<main>
         <li><span><b>Preis:</b> Bei Einzelkarten gilt der Cardmarket-Preis am Tag der Prüfung, für den passenden Zustand und die passende Sprache.</span></li>
         <li><span><b>Größere Abweichungen:</b> Fehlen mehr als 10 % der Karten oder stimmt die Aufteilung nach Kategorie in großen Teilen nicht, zum Beispiel viele Commons im Holo-Stapel, berechne ich den Betrag nach der Preisliste neu und schicke dir Fotos und meine Zählung als Beleg. Du hast 7 Tage Zeit und wählst: angepasster Betrag oder Rücksendung deiner Karten, das Rückporto zahlst du. Antwortest du nicht, erinnere ich dich nach 7 Tagen und zahle dir nach 14 Tagen den angepassten Betrag aus.</span></li>
         <li><span><b>Auszahlung:</b> Passt die Sendung, zahle ich innerhalb von 2 Werktagen nach Eingang per PayPal oder Überweisung aus. Bei Abholung zahle ich auf Wunsch bar bei der Übergabe, nachdem ich die Karten vor Ort gezählt und geprüft habe.</span></li>
-        <li><span><b>Porto:</b> Ab 5.000 Karten erstatte ich das Porto für deine Sendung komplett mit der Auszahlung. Dafür brauche ich ein Foto vom Beleg mit Sendungsnummer. Bei kleineren Mengen zahlst du das Porto selbst.</span></li>
+        <li><span><b>Porto:</b> Nach deiner Zusage schicke ich dir das fertige Versandetikett in einer eigenen E-Mail. Versandkosten bis 10 € übernehme ich.</span></li>
         <li><span><b>Minderjährige:</b> Verkauf nur mit Einverständnis der Eltern.</span></li>
         <li><span><b>Beleg:</b> Für jeden Ankauf stelle ich einen Ankaufbeleg mit Name, Datum, Karten und Preis aus.</span></li>
       </ol>
@@ -966,7 +978,7 @@ ablauf = f'''<main>
           <details><summary>Muss ich jede Karte einzeln zählen?</summary><p>Nein, eine grobe Schätzung reicht. 100 Karten wiegen etwa 180 g, mit einer Küchenwaage kommst du also schnell auf die Anzahl: 1,8 kg sind etwa 1.000 Karten. Ich zähle nach, wenn die Karten bei mir sind. Beispiele, was ein Karton bringt, findest du unter <a href="bulk-wert.html" style="color:var(--gold-soft)">Was ist mein Bulk wert?</a></p></details>
           <details><summary>Kaufst du auch englische oder japanische Karten?</summary><p>Englische Karten ja, zu denselben Preisen wie deutsche. Bei anderen Sprachen schreib es bitte in die Nachricht, dann mache ich ein eigenes Angebot.</p></details>
           <details><summary>Holst du die Karten auch ab?</summary><p>Ja, im Umkreis und nach Absprache. Wähl im Ankauf-Formular „Bitte abholen“ und gib PLZ und Ort an. Dein Geld bekommst du dann bar vor Ort oder trotzdem per PayPal oder Überweisung, das wählst du im Formular.</p></details>
-          <details><summary>Wer zahlt das Porto?</summary><p>Ab 5.000 Karten ich, und zwar komplett. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück. Bei kleineren Mengen zahlst du es selbst.</p></details>
+          <details><summary>Wer zahlt das Porto?</summary><p>Ich kümmere mich darum. Nach deiner Zusage bekommst du das fertige Versandetikett in einer eigenen E-Mail, du klebst es nur noch aufs Paket und bringst es zur Post. Versandkosten bis 10 € übernehme ich.</p></details>
           <details><summary>Was ist mit Karten in Sammelalben?</summary><p>Bitte nimm sie vorher heraus. Alben und Hüllen kann ich nicht mit ankaufen.</p></details>
           <details><summary>Warum WhatsApp?</summary><p>Weil es schneller geht. Du kannst mir Fotos deiner Karten direkt schicken, und Rückfragen sind in einer Minute geklärt. Wer lieber nicht chattet, wählt im Formular E-Mail.</p></details>
           <details><summary>Bin ich nach der Anfrage zum Verkauf verpflichtet?</summary><p>Nein. Die Anfrage ist unverbindlich. Verkauft ist erst, wenn du mein Angebot annimmst.</p></details>
@@ -1005,7 +1017,7 @@ FRAGEN = [
     ("Wie zähle ich meine Karten?", "Eine grobe Schätzung reicht. 100 Karten wiegen etwa 180 g, mit einer Küchenwaage kommst du also schnell auf die Anzahl: 1,8 kg sind etwa 1.000 Karten. Ich zähle nach, wenn die Karten bei mir sind."),
     ("Was ist mit wertvollen Karten?", f"Einzelne wertvolle Karten kannst du zusätzlich als Einzelkarten anbieten. Dafür zahle ich {int(PR['quote']*100)} % des aktuellen Cardmarket-Preises."),
     ("Wie und wann bekomme ich mein Geld?", "Per PayPal oder Überweisung, innerhalb von 2 Werktagen, nachdem deine Karten bei mir angekommen sind und zu deinen Angaben passen. Hole ich deine Karten ab, bekommst du dein Geld auf Wunsch direkt bar."),
-    ("Wer zahlt das Porto?", "Ab 5.000 Karten übernehme ich das Porto komplett. Du zahlst es beim Verschicken und bekommst es mit der Auszahlung zurück. Bei kleineren Mengen zahlst du es selbst."),
+    ("Wer zahlt das Porto?", "Ich kümmere mich darum. Nach deiner Zusage bekommst du das fertige Versandetikett in einer eigenen E-Mail, du klebst es nur noch aufs Paket und bringst es zur Post. Versandkosten bis 10 € übernehme ich."),
 ]
 FAQ_LD = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FRAGEN]}, ensure_ascii=False)
@@ -1042,7 +1054,7 @@ wert = f"""<main>
       <div class="grid3">
         {beispiel("Ein Schuhkarton", "Etwa 1.000 Karten, vor allem Commons und Uncommons.", cu=850, holo=130, ex=15, fa=5)}
         {beispiel("Zwei Schuhkartons", "Etwa 2.000 Karten aus ein paar Jahren Sammeln.", cu=1700, holo=250, ex=40, fa=10)}
-        {beispiel("Eine große Kiste", "Etwa 5.000 Karten. Das Porto übernehme ich komplett.", cu=4200, holo=650, ex=110, fa=40)}
+        {beispiel("Eine große Kiste", "Etwa 5.000 Karten. Das Versandetikett bekommst du von mir.", cu=4200, holo=650, ex=110, fa=40)}
       </div>
     </div>
   </section>

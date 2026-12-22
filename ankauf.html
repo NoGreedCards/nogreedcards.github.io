@@ -346,7 +346,7 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .calc-tab b{font-size:15px;display:flex;align-items:center;gap:6px}
 .ic{width:16px;height:16px;flex:none;vertical-align:-3px}
 .opt .ic{margin-right:6px}
-.qty .field input{flex:1 1 auto;width:auto;min-width:0}
+.qty .field input{flex:1 1 0;width:0;min-width:0}
 .st-unit{flex:none}
 .calc-tab span{font-size:12px;color:var(--muted)}
 .calc-tab:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line))}
@@ -612,6 +612,8 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
   box-shadow:inset 0 -4px 8px rgba(120,86,20,.45),0 8px 18px -8px rgba(217,181,99,.8)}
 .timeline > li::before{border-left:2px solid rgba(255,255,255,.12)}
 .chip-gold,.t-meta .chip{backdrop-filter:blur(8px)}
+@media (max-width:420px){ .hero > div:first-child > .eyebrow:first-child{font-size:11px;letter-spacing:.08em;padding-inline:10px} }
+@media (max-width:860px){ .hero{grid-template-columns:minmax(0,1fr)} }
 </style>
 </head>
 <body>
@@ -683,7 +685,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
               <label class="opt"><input type="radio" name="uebergabe" value="Versand per Post" checked><span>Ich schicke per Post</span></label>
               <label class="opt"><input type="radio" name="uebergabe" value="Abholung gewünscht"><span>Bitte abholen</span></label>
             </div>
-            <small id="ue-hint">Du verschickst die Karten nach meiner Zusage. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a></small>
+            <small id="ue-hint">Nach meiner Zusage schicke ich dir das fertige Versandetikett per <span class="nobr">E-Mail</span>. Versandkosten bis 10&nbsp;€ übernehme ich. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a></small>
           </div>
           <label class="f" id="f-ort" hidden><span>Wo soll ich abholen? <em class="opt-tag">(PLZ und Ort)</em></span>
             <input id="ort" name="abholort" type="text" autocomplete="postal-code" placeholder="z. B. 66793 Saarwellingen">
@@ -720,7 +722,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
               <label class="opt"><input type="radio" name="auszahlung" value="PayPal" checked><span>PayPal</span></label>
               <label class="opt"><input type="radio" name="auszahlung" value="Überweisung"><span>Überweisung</span></label>
             </div>
-            <small id="az-hint">Ab 5.000 Karten zahle ich dir das Porto komplett mit der Auszahlung zurück.</small>
+            <small id="az-hint">Ich zahle innerhalb von 2 Werktagen nach Eingang deiner Karten aus.</small>
           </div>
         </fieldset>
 
@@ -736,9 +738,9 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
           </div>
           <div class="row2">
             <label class="f" id="f-tel"><span>WhatsApp-Nummer <em class="opt-tag">(optional)</em></span><input id="tel" name="whatsapp" type="tel" autocomplete="tel" placeholder="z. B. 0151 23456789"><span class="err" id="err-tel" hidden>Bitte prüf deine WhatsApp-Nummer.</span></label>
-            <label class="f" id="f-mail"><span><span class="nobr">E-Mail</span> <em class="opt-tag">(optional)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige <span class="nobr">E-Mail</span> an.</span></label>
+            <label class="f" id="f-mail"><span><span class="nobr">E-Mail</span> <em class="opt-tag" id="mail-tag">(optional)</em></span><input id="mail" name="email" type="email" autocomplete="email"><span class="err" id="err-mail" hidden>Bitte gib eine gültige <span class="nobr">E-Mail</span> an.</span></label>
           </div>
-          <div class="f" id="f-kontakt"><small>Eins von beiden reicht. Mit <span class="nobr">E-Mail</span> bekommst du den Ankaufbeleg auch per <span class="nobr">E-Mail</span>.</small><span class="err" id="err-kontakt" hidden>Bitte gib eine WhatsApp-Nummer oder eine <span class="nobr">E-Mail</span> an.</span></div>
+          <div class="f" id="f-kontakt"><small id="kontakt-hint">Eins von beiden reicht. Mit <span class="nobr">E-Mail</span> bekommst du den Ankaufbeleg auch per <span class="nobr">E-Mail</span>.</small><span class="err" id="err-kontakt" hidden>Bitte gib eine WhatsApp-Nummer oder eine <span class="nobr">E-Mail</span> an.</span></div>
           <label class="f"><span>Wie hast du von mir gehört? <em class="opt-tag">(optional)</em></span>
             <select id="quelle" name="quelle">
               <option value="">Bitte wählen</option>
@@ -776,7 +778,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
         <p class="receipt-foot bonus" id="s-tipp"></p>
       </div>
       <div class="side-note"><b>Fester Betrag</b><span>Sobald du mein Angebot annimmst, steht dein Betrag fest. Weicht deine Sendung stark ab, entscheidest du: angepasster Betrag oder Karten zurück. Details in den <a href="ablauf.html#bedingungen" style="color:var(--gold-soft)">Ankaufbedingungen</a>.</span></div>
-      <div class="side-note"><b>Was danach passiert</b><span>Du bekommst ein Angebot per WhatsApp oder <span class="nobr">E-Mail</span>. Erst wenn du zusagst, schickst du die Karten per Post, ab 5.000 Karten auf meine Kosten. Oder wir machen einen Termin zur Abholung aus, und du bekommst dein Geld bar vor Ort oder per PayPal oder Überweisung.</span></div>
+      <div class="side-note"><b>Was danach passiert</b><span>Du bekommst ein Angebot per WhatsApp oder <span class="nobr">E-Mail</span>. Erst wenn du zusagst, schickst du die Karten per Post. Das fertige Versandetikett bekommst du von mir per <span class="nobr">E-Mail</span>, Versandkosten bis 10&nbsp;€ übernehme ich. Oder wir machen einen Termin zur Abholung aus, und du bekommst dein Geld bar vor Ort oder per PayPal oder Überweisung.</span></div>
     </aside>
   </div>
 </main>
@@ -936,7 +938,7 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
     var ab=uebergabe()==='Abholung gewünscht';
     $('f-ort').hidden=!ab; if(!ab) flag('f-ort','err-ort',false);
     $('ue-hint').innerHTML = ab ? 'Wohnst du im Umkreis, hole ich deinen Bulk nach Absprache gern bei dir ab. Im nächsten Schritt wählst du: Bargeld vor Ort oder trotzdem PayPal oder Überweisung. Den Termin klären wir mit dem Angebot.'
-                                : 'Du verschickst die Karten nach meiner Zusage. Ab 5.000 Karten übernehme ich das Porto komplett. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a>';
+                                : 'Nach meiner Zusage schicke ich dir das fertige Versandetikett in einer eigenen E-Mail. Du klebst es aufs Paket und bringst es zur Post. Versandkosten bis 10 € übernehme ich. <a href="versand.html" style="color:var(--gold-soft)">So verpackst du richtig</a>';
     setBar();
   }
   // Bargeld gibt es nur bei Abholung
@@ -946,7 +948,7 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
     if(!ab && bar.checked) form.querySelector('input[name="auszahlung"][value="PayPal"]').checked=true;
     $('az-frage').textContent = ab ? 'Wie willst du dein Geld bei der Abholung?' : 'Wie willst du dein Geld?';
     $('az-hint').textContent = ab ? 'Bargeld bekommst du direkt bei der Übergabe, nachdem ich die Karten vor Ort geprüft habe. Mit PayPal oder Überweisung zahle ich innerhalb von 2 Werktagen.'
-                                  : 'Ab 5.000 Karten zahle ich dir das Porto komplett mit der Auszahlung zurück.';
+                                  : 'Ich zahle innerhalb von 2 Werktagen nach Eingang deiner Karten aus.';
   }
   form.querySelectorAll('input[name="uebergabe"]').forEach(function(r){ r.addEventListener('change', setUebergabe); });
   setUebergabe();
@@ -965,15 +967,24 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
     if (hatBulk() && flag('f-menge','err-menge', !last.ok)){ $('err-menge').textContent=minTxt()+(last.anzahl?' Du bist bei '+stk(last.anzahl)+'.':''); $('n-cu').focus(); return; }
     if (abholung() && flag('f-ort','err-ort', $('ort').value.trim().length<3)){ $('ort').focus(); return; }
     if (hatEinzel() && flag('f-liste','err-liste', !$('liste').value.trim())){ $('liste').focus(); return; }
-    part(2); $('name').focus({preventScroll:true});
+    setMailPflicht(); part(2); $('name').focus({preventScroll:true});
   });
   $('back').addEventListener('click', function(){ part(1); });
 
+  // Wer per Post schickt, bekommt das Versandetikett per E-Mail
+  function mailPflicht(){ return !abholung(); }
+  function setMailPflicht(){
+    var m=mailPflicht();
+    $('mail-tag').textContent = m ? '(für dein Versandetikett)' : '(optional)';
+    $('kontakt-hint').textContent = m ? 'Deine E-Mail brauche ich, weil ich dir dorthin das fertige Versandetikett schicke. Die WhatsApp-Nummer ist freiwillig.'
+                                      : 'Eins von beiden reicht. Mit E-Mail bekommst du den Ankaufbeleg auch per E-Mail.';
+    $('err-mail').textContent = m ? 'Bitte gib deine E-Mail an, dorthin schicke ich dein Versandetikett.' : 'Bitte gib eine gültige E-Mail an.';
+  }
   function kontaktweg(){ var r=form.querySelector('input[name="kontaktweg"]:checked'); return r?r.value:'WhatsApp'; }
   function setKontakt(){
     var wa=kontaktweg()==='WhatsApp';
     $('kw-hint').textContent = wa ? 'Ich schreibe dir von meiner Geschäftsnummer. Fotos von Karten kannst du mir dort direkt schicken.'
-                                  : 'Du bekommst Angebot, Versandadresse und Ankaufbeleg per E-Mail.';
+                                  : 'Du bekommst Angebot, Versandetikett und Ankaufbeleg per E-Mail.';
     flag('f-tel','err-tel',false); flag('f-mail','err-mail',false); $('err-kontakt').hidden=true;
   }
   form.querySelectorAll('input[name="kontaktweg"]').forEach(function(r){ r.addEventListener('change', setKontakt); });
@@ -988,9 +999,12 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
     var kw=kontaktweg(), mailV=$('mail').value.trim(), telV=$('tel').value.replace(/[^0-9]/g,'');
     var mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailV);
     // Beide Felder optional, aber mindestens eins muss ausgefüllt sein
-    var keins = !telV.length && !mailV.length;
+    setMailPflicht();
+    var keins = !telV.length && !mailV.length && !mailPflicht();
     $('err-kontakt').hidden = !keins;
-    if (keins){ bad=true; $('f-tel').classList.add('bad'); $('f-mail').classList.add('bad'); if(!first) first=$(kw==='E-Mail'?'mail':'tel'); }
+    if (mailPflicht()){ chk('f-tel','err-tel', telV.length>0 && telV.length<8,'tel');
+           chk('f-mail','err-mail', !mailOk,'mail'); }
+    else if (keins){ bad=true; $('f-tel').classList.add('bad'); $('f-mail').classList.add('bad'); if(!first) first=$(kw==='E-Mail'?'mail':'tel'); }
     else { chk('f-tel','err-tel', telV.length>0 && telV.length<8,'tel');
            chk('f-mail','err-mail', mailV.length>0 && !mailOk,'mail'); }
     $('err-ok').hidden = $('ok-18').checked && $('ok-agb').checked;
