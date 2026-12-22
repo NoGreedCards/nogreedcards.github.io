@@ -334,6 +334,59 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .rt-unit{font-size:13px;color:var(--muted);line-height:1.4}
 .rt-gold{border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
 @media (max-width:620px){ .rate-tile{padding:16px} .rate-tile h3{font-size:15px} }
+/* Bulk-Rechner mit zwei Wegen: zählen oder wiegen */
+.calc-q{margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.calc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc-tab{font:inherit;text-align:left;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg);display:grid;gap:2px;transition:border-color .15s, background .15s}
+.calc-tab b{font-size:15px}
+.calc-tab span{font-size:12px;color:var(--muted)}
+.calc-tab:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line))}
+.calc-tab[aria-selected="true"]{border-color:var(--gold);background:color-mix(in srgb, var(--gold) 13%, transparent)}
+.calc-tab[aria-selected="true"] b{color:var(--gold-soft)}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name val" "step step" "conv conv";gap:6px 10px;padding-block:10px;border-bottom:1px dashed var(--line-soft)}
+.cr-name{grid-area:name;display:grid;gap:2px;font-size:14px}
+.cr-name small{font-size:12px;color:var(--muted)}
+.cr-val{grid-area:val;align-self:start;font-size:15px;text-align:right;white-space:nowrap}
+.qty{grid-area:step;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
+.st-btn{font:inherit;font-size:22px;line-height:1;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;transition:border-color .15s, transform .1s}
+.st-btn:hover{border-color:var(--gold)}
+.st-btn:active{transform:scale(.95)}
+.qty .field{flex:none}
+.qty .field input{text-align:right;font-size:17px;padding-block:9px}
+.st-unit{font-size:13px;color:var(--muted);padding-left:6px;min-width:38px}
+.cr-conv{grid-area:conv;font-size:12px;color:var(--gold-soft)}
+.cr-conv:empty{display:none}
+.calc-cta{display:grid;gap:10px;margin-top:18px}
+.calc-cta .btn{justify-content:center}
+.btn-wa{color:#05301c;background:linear-gradient(160deg,#bff6d4 0%,#62d394 45%,#22b263 100%);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px -8px rgba(34,178,99,.8)}
+.btn-wa:hover{filter:brightness(1.06)}
+.wa-ic{width:20px;height:20px;flex:none}
+.btn-wa-lg{font-size:17px;padding:16px 26px}
+/* WhatsApp-Bereich */
+.wa-box{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;padding:clamp(24px,4vw,44px);border-radius:var(--r-lg, 18px);border:1px solid color-mix(in srgb, #22b263 45%, transparent);background:linear-gradient(150deg,rgba(34,178,99,.15),rgba(255,255,255,.04) 60%)}
+@media (max-width:860px){ .wa-box{grid-template-columns:1fr;gap:22px} }
+.wa-box h2{margin-top:10px}
+.wa-box .lead{margin-top:14px}
+.wa-steps{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.wa-steps li{display:flex;align-items:center;gap:8px;font-size:14px;background:rgba(255,255,255,.05);border:1px solid var(--line-soft);border-radius:999px;padding:6px 14px 6px 6px}
+.wa-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#22b263;color:#05301c;font-size:13px}
+.wa-act{display:grid;gap:12px;justify-items:start}
+.wa-act small{font-size:13px;color:var(--muted)}
+.wa-mini{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:12px 16px;border:1px solid color-mix(in srgb, #22b263 40%, transparent);border-radius:12px;background:rgba(34,178,99,.08);font-size:14px}
+.wa-mini .btn{padding:9px 16px;font-size:14px}
+.f small .conv{font-weight:500;color:var(--gold-soft)}
+@media (min-width:861px){ .hero{align-items:start} .hero > div:first-child{position:sticky;top:110px;padding-top:8px} }
+@media (min-width:861px){ .hero{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)} }
+@media (min-width:1100px){
+  .cr{grid-template-columns:minmax(0,1fr) 208px 66px;grid-template-areas:"name step val" "conv conv conv";align-items:center;padding-block:8px}
+  .cr-val{align-self:center}
+  .qty{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}
+  .st-btn{height:40px;font-size:20px}
+  .qty .field{padding-inline:8px 10px}
+  .qty .field input{font-size:16px;padding-block:8px}
+  .st-unit{min-width:0;font-size:12px}
+  .cr-conv{text-align:right}
+}
 .sort-foot{margin-top:24px;color:var(--muted)}
 .source-note{margin-top:32px;border-top:1px dashed var(--line);border-bottom:0}
 .source-note a{color:var(--gold-soft)}
@@ -587,26 +640,51 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
       </ul>
     </div>
 
-    <!-- BULK-RECHNER: Preise stehen in prices.js. -->
+    <!-- BULK-RECHNER: zwei Wege, Menge anzugeben (zählen in 1.000er-Schritten oder wiegen). Preise stehen in prices.js. -->
     <aside class="receipt" id="bulk-calc" aria-label="Bulk-Rechner">
       <div class="receipt-head">
         <span class="eyebrow">Bulk-Rechner</span>
         <span class="seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
-      <div id="bc-rows">
-        <label class="calc-row" for="bc-cu"><span>Common &amp; Uncommon<small>15&nbsp;€ je 1.000</small></span>
-          <span class="field"><input id="bc-cu" type="text" inputmode="numeric" value="1.000" aria-describedby="bc-unit"></span><span class="mono" id="bc-cu-v">15,00&nbsp;€</span></label>
-        <label class="calc-row" for="bc-holo"><span>Holo &amp; Reverse Holo<small>40&nbsp;€ je 1.000</small></span>
-          <span class="field"><input id="bc-holo" type="text" inputmode="numeric" value="200" aria-describedby="bc-unit"></span><span class="mono" id="bc-holo-v">8,00&nbsp;€</span></label>
-        <label class="calc-row" for="bc-ex"><span>EX, V, GX, VMAX, ex<small>0,40&nbsp;€ je Karte</small></span>
-          <span class="field"><input id="bc-ex" type="text" inputmode="numeric" value="10" aria-describedby="bc-unit"></span><span class="mono" id="bc-ex-v">4,00&nbsp;€</span></label>
-        <label class="calc-row" for="bc-fa"><span>Full Art<small>0,50&nbsp;€ je Karte</small></span>
-          <span class="field"><input id="bc-fa" type="text" inputmode="numeric" value="2" aria-describedby="bc-unit"></span><span class="mono" id="bc-fa-v">1,00&nbsp;€</span></label>
-        <p class="receipt-foot" id="bc-unit" style="margin-top:4px">Anzahl Karten je Kategorie, grob geschätzt reicht. <a href="#sortieren" style="color:var(--gold-soft)">So sortierst du in 10 Minuten&nbsp;→</a></p>
+      <p class="calc-q">Wie willst du deine Menge angeben?</p>
+      <div class="calc-tabs" role="tablist" aria-label="Rechner wählen">
+        <button type="button" role="tab" class="calc-tab" id="ct-stk" aria-selected="true" aria-controls="bc-rows"><b><span aria-hidden="true">#</span> Ich zähle</b><span>in 1.000er-Schritten</span></button>
+        <button type="button" role="tab" class="calc-tab" id="ct-kg" aria-selected="false" aria-controls="bc-rows"><b><span aria-hidden="true">⚖</span> Ich wiege</b><span>in Kilo, ohne Zählen</span></button>
       </div>
-      <div class="receipt-total"><span>Du bekommst ca.</span><b id="bulk-val" aria-live="polite">28,00&nbsp;€</b></div>
+      <div id="bc-rows" role="tabpanel">
+        <div class="cr" data-k="cu">
+          <label class="cr-name" for="bc-cu">Common &amp; Uncommon<small id="bc-cu-u">15&nbsp;€ je 1.000 Karten</small></label>
+          <span class="mono cr-val" id="bc-cu-v">–</span>
+          <div class="qty"><button type="button" class="st-btn" data-d="-1" aria-label="Common &amp; Uncommon weniger">−</button><span class="field"><input id="bc-cu" type="text" inputmode="decimal" value="1.000" autocomplete="off"><span class="st-unit" id="bc-cu-e">Stück</span></span><button type="button" class="st-btn" data-d="1" aria-label="Common &amp; Uncommon mehr">+</button></div>
+          <small class="cr-conv" id="bc-cu-c"></small>
+        </div>
+        <div class="cr" data-k="holo">
+          <label class="cr-name" for="bc-holo">Holo &amp; Reverse Holo<small id="bc-holo-u">40&nbsp;€ je 1.000 Karten</small></label>
+          <span class="mono cr-val" id="bc-holo-v">–</span>
+          <div class="qty"><button type="button" class="st-btn" data-d="-1" aria-label="Holo &amp; Reverse Holo weniger">−</button><span class="field"><input id="bc-holo" type="text" inputmode="decimal" value="1.000" autocomplete="off"><span class="st-unit" id="bc-holo-e">Stück</span></span><button type="button" class="st-btn" data-d="1" aria-label="Holo &amp; Reverse Holo mehr">+</button></div>
+          <small class="cr-conv" id="bc-holo-c"></small>
+        </div>
+        <div class="cr" data-k="ex" data-stk="1">
+          <label class="cr-name" for="bc-ex">EX, V, GX, VMAX, ex<small id="bc-ex-u">0,40&nbsp;€ je Karte</small></label>
+          <span class="mono cr-val" id="bc-ex-v">–</span>
+          <div class="qty"><button type="button" class="st-btn" data-d="-1" aria-label="EX, V, GX, VMAX, ex weniger">−</button><span class="field"><input id="bc-ex" type="text" inputmode="decimal" value="10" autocomplete="off"><span class="st-unit" id="bc-ex-e">Stück</span></span><button type="button" class="st-btn" data-d="1" aria-label="EX, V, GX, VMAX, ex mehr">+</button></div>
+          
+        </div>
+        <div class="cr" data-k="fa" data-stk="1">
+          <label class="cr-name" for="bc-fa">Full Art<small id="bc-fa-u">0,50&nbsp;€ je Karte</small></label>
+          <span class="mono cr-val" id="bc-fa-v">–</span>
+          <div class="qty"><button type="button" class="st-btn" data-d="-1" aria-label="Full Art weniger">−</button><span class="field"><input id="bc-fa" type="text" inputmode="decimal" value="2" autocomplete="off"><span class="st-unit" id="bc-fa-e">Stück</span></span><button type="button" class="st-btn" data-d="1" aria-label="Full Art mehr">+</button></div>
+          
+        </div>
+        <p class="receipt-foot" id="bc-unit" style="margin-top:4px"></p>
+      </div>
+      <div class="receipt-total"><span>Du bekommst ca.</span><b id="bulk-val" aria-live="polite">60,00&nbsp;€</b></div>
       <p class="receipt-foot" id="bulk-hint">Schätzung. Deinen festen Betrag bekommst du im Angebot.</p>
-      <p class="receipt-foot" id="bulk-info" aria-live="polite">1.212 Karten insgesamt.</p>
+      <p class="receipt-foot" id="bulk-info" aria-live="polite"></p>
+      <div class="calc-cta">
+        <a class="btn btn-gold" id="bc-go" href="ankauf.html#bulk">Mit dieser Menge anbieten</a>
+        <a class="btn btn-wa wa-link" id="bc-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg> Per WhatsApp schicken</a>
+      </div>
     </aside>
   </div>
 
@@ -645,6 +723,30 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
       </div>
       <p class="sort-foot">Bulk kaufe ich ab 500 Karten an, alle Kategorien zusammen. Basis-Energien nehme ich gern kostenlos mit. <a href="#sortieren" style="color:var(--gold-soft)">So sortierst du in 10 Minuten&nbsp;→</a></p>
       <div class="hero-actions" style="margin-top:24px"><a class="btn btn-gold" href="ankauf.html#bulk">Bulk anbieten</a><a class="text-link" href="ankauf.html#einzel">Einzelkarten anfragen&nbsp;→</a></div>
+    </div>
+  </section>
+
+  <hr class="tear">
+
+  <!-- WHATSAPP: Anfrage ohne Formular. Nummer steht in prices.js (NGC_WA). -->
+  <section id="whatsapp" class="wa-sec">
+    <div class="wrap">
+      <div class="wa-box">
+        <div class="wa-text">
+          <div class="eyebrow">Ohne Formular</div>
+          <h2>Keine Lust auf ein Formular? Schreib mir einfach auf WhatsApp.</h2>
+          <p class="lead">Schick mir ein Foto deiner Karten und grob die Menge. Du bekommst dein Angebot genauso wie über das Formular, nur ohne Felder auszufüllen.</p>
+          <ol class="wa-steps">
+            <li><b>1</b><span>Foto und Menge schicken</span></li>
+            <li><b>2</b><span>Festes Angebot bekommen</span></li>
+            <li><b>3</b><span>Verschicken oder abholen lassen</span></li>
+          </ol>
+        </div>
+        <div class="wa-act">
+          <a class="btn btn-wa btn-wa-lg wa-link" href="https://wa.me/" target="_blank" rel="noopener" data-text="Hallo Steven, ich möchte Pokémon-Karten an NoGreedCards verkaufen."><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg> Auf WhatsApp schreiben</a>
+          <small>Du schreibst an die WhatsApp-Business-Nummer von NoGreedCards. Lieber per <span class="nobr">E-Mail</span>? Dann nimm das <a href="ankauf.html" style="color:var(--gold-soft)">Formular</a>.</small>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -833,9 +935,14 @@ var NGC_PREISE = {
   holo: 4,           // Holo & Reverse Holo: 4 ct je Karte = 40 € je 1.000
   ex: 40,            // EX, V, GX, VMAX, VSTAR, ex: 0,40 € je Karte
   fa: 50,            // Full Art: 0,50 € je Karte
+  gKarte: 1.8,       // 100 Karten wiegen etwa 180 g (nur zum Umrechnen beim Wiegen)
   quote: 0.8         // Einzelkarten: 80 % vom Cardmarket-Preis
 };
 var NGC_SORTEN = ['cu','holo','ex','fa'];
+var NGC_WIEGBAR = ['cu','holo'];   // diese Kategorien kann man auch in kg angeben
+// WhatsApp-Business-Nummer im internationalen Format ohne + und Leerzeichen, z. B. "4915123456789".
+// Leer = Link öffnet WhatsApp ohne festen Empfänger (nur für die Vorschau).
+var NGC_WA = "4915679839831";
 // Zahl mit Tausenderpunkt (Stückzahlen, Euro)
 function ngcNum(s){ var v=parseFloat(String(s).replace(/\./g,'').replace(',','.')); return isFinite(v)&&v>0?v:0; }
 // m: {cu, holo, ex, fa} in Karten -> Teilbeträge in Cent, Anzahl, Summe
@@ -848,6 +955,13 @@ function ngcBulk(m){
   r.ok = r.anzahl>=P.MIN;
   return r;
 }
+// Kilogramm: Komma oder Punkt als Dezimalzeichen
+function ngcKg(s){ var v=parseFloat(String(s).replace(/\s|kg/gi,'').replace(',','.')); return isFinite(v)&&v>0?Math.round(v*100)/100:0; }
+function ngcKgZuKarten(kg){ return Math.round(kg*1000/NGC_PREISE.gKarte/10)*10; }
+function ngcKartenZuKg(n){ return Math.round(n*NGC_PREISE.gKarte/100)/10; }
+var ngcKgFmt=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
+// WhatsApp-Link mit vorausgefülltem Text
+function ngcWaLink(text){ return 'https://wa.me/'+NGC_WA+(text?'?text='+encodeURIComponent(text):''); }
 var ngcEur=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
 function ngcFmt(cent){ return ngcEur.format(cent/100); }
 (function(){
@@ -859,22 +973,69 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
   function single(){var v=ngcNum(cm.value);cmOut.textContent=v?ngcFmt(Math.round(v*100*NGC_PREISE.quote)):'–';}
   cm.addEventListener('input',single);single();
 
-  // Bulk-Rechner nach Stückzahl: Common/Uncommon, Holo/Reverse, EX/V, Full Art
+  // Statische WhatsApp-Knöpfe
+  document.querySelectorAll('.wa-link[data-text]').forEach(function(a){ a.href=ngcWaLink(a.getAttribute('data-text')); });
+
+  // Bulk-Rechner: "Ich zähle" (Stück, 1.000er-Schritte) oder "Ich wiege" (kg für C/U und Holo)
   var box=$('bulk-calc'), out=$('bulk-val'), hint=$('bulk-hint'), info=$('bulk-info'), hintText=hint.textContent;
+  var NAMEN={cu:'Common & Uncommon', holo:'Holo & Reverse Holo', ex:'EX, V, GX, ex', fa:'Full Art'};
+  var mode='stk';
+  function wiegbar(k){ return mode==='kg' && NGC_WIEGBAR.indexOf(k)>=0; }
+  function schritt(k){ return wiegbar(k) ? 0.5 : (NGC_WIEGBAR.indexOf(k)>=0 ? 1000 : 10); }
+  function wert(k){ var v=$('bc-'+k).value; return wiegbar(k) ? ngcKg(v) : Math.floor(ngcNum(v)); }
+  function karten(k){ return wiegbar(k) ? ngcKgZuKarten(wert(k)) : wert(k); }
+  function zeig(k,x){ $('bc-'+k).value = wiegbar(k) ? (x?ngcKgFmt.format(x):'0') : int.format(x); }
+  var last=null;
   function bulk(){
-    var m={}; NGC_SORTEN.forEach(function(k){ m[k]=Math.floor(ngcNum($('bc-'+k).value)); });
-    var r=ngcBulk(m);
-    NGC_SORTEN.forEach(function(k){ $('bc-'+k+'-v').textContent=ngcFmt(r[k]); });
-    info.textContent = r.anzahl ? int.format(r.anzahl)+' Karten insgesamt.' : '';
-    if (!r.ok){ out.textContent='–'; box.classList.add('bad'); hint.textContent='Ich kaufe Bulk ab '+int.format(NGC_PREISE.MIN)+' Karten an, alle Kategorien zusammen.'; return; }
-    box.classList.remove('bad'); hint.textContent=hintText; out.textContent=ngcFmt(r.cent);
+    var m={}; NGC_SORTEN.forEach(function(k){ m[k]=karten(k); });
+    var r=ngcBulk(m); last=r;
+    NGC_SORTEN.forEach(function(k){
+      $('bc-'+k+'-v').textContent=ngcFmt(r[k]);
+      var c=$('bc-'+k+'-c'); if(c) c.textContent = wiegbar(k) && m[k] ? 'ca. '+int.format(m[k])+' Karten' : '';
+    });
+    info.textContent = r.anzahl ? (mode==='kg'?'ca. ':'')+int.format(r.anzahl)+' Karten insgesamt.' : '';
+    if (!r.ok){ out.textContent='–'; box.classList.add('bad'); hint.textContent='Ich kaufe Bulk ab '+int.format(NGC_PREISE.MIN)+' Karten an, alle Kategorien zusammen.'; }
+    else { box.classList.remove('bad'); hint.textContent=hintText; out.textContent=ngcFmt(r.cent); }
+    // Weiter zum Formular mit dieser Menge
+    var q=['modus='+mode]; NGC_SORTEN.forEach(function(k){ q.push(k+'='+encodeURIComponent($('bc-'+k).value)); });
+    $('bc-go').href='ankauf.html?'+q.join('&')+'#bulk';
+    // WhatsApp-Nachricht mit der Schätzung
+    var t='Hallo Steven, ich möchte Pokémon-Karten an NoGreedCards verkaufen.\n';
+    NGC_SORTEN.forEach(function(k){ if(wert(k)) t+=NAMEN[k]+': '+(wiegbar(k)?ngcKgFmt.format(wert(k))+' kg':int.format(wert(k))+' Karten')+'\n'; });
+    t+='Rechner-Schätzung: '+(r.ok?'ca. '+ngcFmt(r.cent):'unter 500 Karten');
+    $('bc-wa').href=ngcWaLink(t);
   }
+  function setMode(m, init){
+    if (m===mode && !init) return;
+    var alt={}; NGC_SORTEN.forEach(function(k){ alt[k]=karten(k); });
+    mode=m;
+    $('ct-stk').setAttribute('aria-selected', m==='stk'); $('ct-kg').setAttribute('aria-selected', m==='kg');
+    NGC_SORTEN.forEach(function(k){
+      var w=NGC_WIEGBAR.indexOf(k)>=0;
+      $('bc-'+k+'-e').textContent = wiegbar(k) ? 'kg' : 'Stück';
+      $('bc-'+k).setAttribute('inputmode', wiegbar(k)?'decimal':'numeric');
+      if (w) zeig(k, m==='kg' ? ngcKartenZuKg(alt[k]) : alt[k]);
+    });
+    $('bc-unit').innerHTML = m==='kg'
+      ? 'Wieg die Stapel ohne Hüllen und Alben, 100 Karten wiegen etwa 180 g. Die wenigen EX- und Full-Art-Karten zählst du einzeln. <a href="#sortieren" style="color:var(--gold-soft)">So sortierst du →</a>'
+      : 'Mit + und − gehst du in 1.000er-Schritten, du kannst aber auch jede Zahl eintippen. <a href="#sortieren" style="color:var(--gold-soft)">So sortierst du →</a>';
+    bulk();
+  }
+  $('ct-stk').addEventListener('click',function(){ setMode('stk'); });
+  $('ct-kg').addEventListener('click',function(){ setMode('kg'); });
   NGC_SORTEN.forEach(function(k){
     var el=$('bc-'+k);
     el.addEventListener('input',bulk);
-    el.addEventListener('blur',function(){var n=Math.floor(ngcNum(el.value));el.value=n?int.format(n):'0';bulk();});
+    el.addEventListener('blur',function(){ zeig(k, wert(k)); bulk(); });
+    el.closest('.cr').querySelectorAll('.st-btn').forEach(function(b){
+      b.addEventListener('click',function(){
+        var s=schritt(k), x=wert(k)+(+b.getAttribute('data-d'))*s;
+        x = Math.max(0, Math.round(x/s)*s);   // auf den Schritt einrasten
+        zeig(k, Math.round(x*100)/100); bulk();
+      });
+    });
   });
-  bulk();
+  setMode('stk', true);
 })();
 </script>
 </body>

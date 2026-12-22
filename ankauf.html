@@ -333,6 +333,59 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .rt-unit{font-size:13px;color:var(--muted);line-height:1.4}
 .rt-gold{border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
 @media (max-width:620px){ .rate-tile{padding:16px} .rate-tile h3{font-size:15px} }
+/* Bulk-Rechner mit zwei Wegen: zählen oder wiegen */
+.calc-q{margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.calc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc-tab{font:inherit;text-align:left;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg);display:grid;gap:2px;transition:border-color .15s, background .15s}
+.calc-tab b{font-size:15px}
+.calc-tab span{font-size:12px;color:var(--muted)}
+.calc-tab:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line))}
+.calc-tab[aria-selected="true"]{border-color:var(--gold);background:color-mix(in srgb, var(--gold) 13%, transparent)}
+.calc-tab[aria-selected="true"] b{color:var(--gold-soft)}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name val" "step step" "conv conv";gap:6px 10px;padding-block:10px;border-bottom:1px dashed var(--line-soft)}
+.cr-name{grid-area:name;display:grid;gap:2px;font-size:14px}
+.cr-name small{font-size:12px;color:var(--muted)}
+.cr-val{grid-area:val;align-self:start;font-size:15px;text-align:right;white-space:nowrap}
+.qty{grid-area:step;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
+.st-btn{font:inherit;font-size:22px;line-height:1;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;transition:border-color .15s, transform .1s}
+.st-btn:hover{border-color:var(--gold)}
+.st-btn:active{transform:scale(.95)}
+.qty .field{flex:none}
+.qty .field input{text-align:right;font-size:17px;padding-block:9px}
+.st-unit{font-size:13px;color:var(--muted);padding-left:6px;min-width:38px}
+.cr-conv{grid-area:conv;font-size:12px;color:var(--gold-soft)}
+.cr-conv:empty{display:none}
+.calc-cta{display:grid;gap:10px;margin-top:18px}
+.calc-cta .btn{justify-content:center}
+.btn-wa{color:#05301c;background:linear-gradient(160deg,#bff6d4 0%,#62d394 45%,#22b263 100%);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px -8px rgba(34,178,99,.8)}
+.btn-wa:hover{filter:brightness(1.06)}
+.wa-ic{width:20px;height:20px;flex:none}
+.btn-wa-lg{font-size:17px;padding:16px 26px}
+/* WhatsApp-Bereich */
+.wa-box{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;padding:clamp(24px,4vw,44px);border-radius:var(--r-lg, 18px);border:1px solid color-mix(in srgb, #22b263 45%, transparent);background:linear-gradient(150deg,rgba(34,178,99,.15),rgba(255,255,255,.04) 60%)}
+@media (max-width:860px){ .wa-box{grid-template-columns:1fr;gap:22px} }
+.wa-box h2{margin-top:10px}
+.wa-box .lead{margin-top:14px}
+.wa-steps{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.wa-steps li{display:flex;align-items:center;gap:8px;font-size:14px;background:rgba(255,255,255,.05);border:1px solid var(--line-soft);border-radius:999px;padding:6px 14px 6px 6px}
+.wa-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#22b263;color:#05301c;font-size:13px}
+.wa-act{display:grid;gap:12px;justify-items:start}
+.wa-act small{font-size:13px;color:var(--muted)}
+.wa-mini{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:12px 16px;border:1px solid color-mix(in srgb, #22b263 40%, transparent);border-radius:12px;background:rgba(34,178,99,.08);font-size:14px}
+.wa-mini .btn{padding:9px 16px;font-size:14px}
+.f small .conv{font-weight:500;color:var(--gold-soft)}
+@media (min-width:861px){ .hero{align-items:start} .hero > div:first-child{position:sticky;top:110px;padding-top:8px} }
+@media (min-width:861px){ .hero{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)} }
+@media (min-width:1100px){
+  .cr{grid-template-columns:minmax(0,1fr) 208px 66px;grid-template-areas:"name step val" "conv conv conv";align-items:center;padding-block:8px}
+  .cr-val{align-self:center}
+  .qty{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}
+  .st-btn{height:40px;font-size:20px}
+  .qty .field{padding-inline:8px 10px}
+  .qty .field input{font-size:16px;padding-block:8px}
+  .st-unit{min-width:0;font-size:12px}
+  .cr-conv{text-align:right}
+}
 .sort-foot{margin-top:24px;color:var(--muted)}
 .source-note{margin-top:32px;border-top:1px dashed var(--line);border-bottom:0}
 .source-note a{color:var(--gold-soft)}
@@ -573,6 +626,7 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
     <div class="crumbs"><a href="index.html">Start</a> / Ankauf-Anfrage</div>
     <h1>Was willst du <em>verkaufen</em>?</h1>
     <p class="lead">In 2 Minuten zu deinem festen Angebot, per WhatsApp oder <span class="nobr">E-Mail</span>. Unverbindlich: Du entscheidest danach, ob du verkaufst. Bitte schick noch keine Karten, bevor du das Angebot hast.</p>
+    <div class="wa-mini"><span>Keine Lust auf ein Formular? Schick mir ein Foto und die Menge.</span><a class="btn btn-wa wa-link" href="https://wa.me/" target="_blank" rel="noopener" data-text="Hallo Steven, ich möchte Pokémon-Karten an NoGreedCards verkaufen."><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg> Auf WhatsApp schreiben</a></div>
     <div style="margin-top:12px"><ol class="stepper" aria-label="Fortschritt des Ankaufs"><li class="now" aria-current="step"><b>01</b><span>Anfrage</span></li><li class=""><b>02</b><span>Angebot</span></li><li class=""><b>03</b><span>Versand</span></li><li class=""><b>04</b><span>Prüfung</span></li><li class=""><b>05</b><span>Auszahlung</span></li></ol></div>
   </div>
 
@@ -594,10 +648,16 @@ footer .foot{width:min(1120px,100% - 40px);max-width:none;padding:22px 24px;bord
 
         <fieldset id="fs-bulk" role="tabpanel" aria-labelledby="tab-bulk">
           <legend>Deine Bulk-Karten</legend>
-          <p class="f"><small>Leg deine Karten grob auf vier Stapel und schätz, wie viele es je Stapel sind. 100 Karten wiegen etwa 180 g, eine Küchenwaage hilft beim Zählen. <a href="index.html#sortieren" style="color:var(--gold-soft)">So sortierst du</a></small></p>
+          <div class="f"><span>Wie gibst du die Menge an?</span>
+            <div class="opts seg">
+              <label class="opt"><input type="radio" name="mengenart" value="Anzahl" checked><span># Ich zähle</span></label>
+              <label class="opt"><input type="radio" name="mengenart" value="Gewicht"><span>⚖ Ich wiege (kg)</span></label>
+            </div>
+            <small id="ma-hint"></small>
+          </div>
           <div class="row4" id="grp-anzahl">
-            <label class="f"><span>Common &amp; Uncommon</span><span class="n-field"><input id="n-cu" name="anzahl_common_uncommon" type="text" inputmode="numeric" placeholder="z. B. 1.000" autocomplete="off"><span>Karten</span></span><small>15&nbsp;€ je 1.000</small></label>
-            <label class="f"><span>Holo &amp; Reverse Holo</span><span class="n-field"><input id="n-holo" name="anzahl_holo_reverse" type="text" inputmode="numeric" placeholder="z. B. 200" autocomplete="off"><span>Karten</span></span><small>40&nbsp;€ je 1.000</small></label>
+            <label class="f"><span>Common &amp; Uncommon</span><span class="n-field"><input id="n-cu" name="anzahl_common_uncommon" type="text" inputmode="numeric" placeholder="z. B. 1.000" autocomplete="off"><span id="n-cu-e">Karten</span></span><small>15&nbsp;€ je 1.000 <b class="conv" id="n-cu-c"></b></small></label>
+            <label class="f"><span>Holo &amp; Reverse Holo</span><span class="n-field"><input id="n-holo" name="anzahl_holo_reverse" type="text" inputmode="numeric" placeholder="z. B. 200" autocomplete="off"><span id="n-holo-e">Karten</span></span><small>40&nbsp;€ je 1.000 <b class="conv" id="n-holo-c"></b></small></label>
             <label class="f"><span>EX, V, GX, VMAX, ex</span><span class="n-field"><input id="n-ex" name="anzahl_ex_v" type="text" inputmode="numeric" placeholder="z. B. 10" autocomplete="off"><span>Karten</span></span><small>0,40&nbsp;€ je Karte</small></label>
             <label class="f"><span>Full Art</span><span class="n-field"><input id="n-fa" name="anzahl_full_art" type="text" inputmode="numeric" placeholder="z. B. 2" autocomplete="off"><span>Karten</span></span><small>0,50&nbsp;€ je Karte</small></label>
           </div>
@@ -736,9 +796,14 @@ var NGC_PREISE = {
   holo: 4,           // Holo & Reverse Holo: 4 ct je Karte = 40 € je 1.000
   ex: 40,            // EX, V, GX, VMAX, VSTAR, ex: 0,40 € je Karte
   fa: 50,            // Full Art: 0,50 € je Karte
+  gKarte: 1.8,       // 100 Karten wiegen etwa 180 g (nur zum Umrechnen beim Wiegen)
   quote: 0.8         // Einzelkarten: 80 % vom Cardmarket-Preis
 };
 var NGC_SORTEN = ['cu','holo','ex','fa'];
+var NGC_WIEGBAR = ['cu','holo'];   // diese Kategorien kann man auch in kg angeben
+// WhatsApp-Business-Nummer im internationalen Format ohne + und Leerzeichen, z. B. "4915123456789".
+// Leer = Link öffnet WhatsApp ohne festen Empfänger (nur für die Vorschau).
+var NGC_WA = "4915679839831";
 // Zahl mit Tausenderpunkt (Stückzahlen, Euro)
 function ngcNum(s){ var v=parseFloat(String(s).replace(/\./g,'').replace(',','.')); return isFinite(v)&&v>0?v:0; }
 // m: {cu, holo, ex, fa} in Karten -> Teilbeträge in Cent, Anzahl, Summe
@@ -751,6 +816,13 @@ function ngcBulk(m){
   r.ok = r.anzahl>=P.MIN;
   return r;
 }
+// Kilogramm: Komma oder Punkt als Dezimalzeichen
+function ngcKg(s){ var v=parseFloat(String(s).replace(/\s|kg/gi,'').replace(',','.')); return isFinite(v)&&v>0?Math.round(v*100)/100:0; }
+function ngcKgZuKarten(kg){ return Math.round(kg*1000/NGC_PREISE.gKarte/10)*10; }
+function ngcKartenZuKg(n){ return Math.round(n*NGC_PREISE.gKarte/100)/10; }
+var ngcKgFmt=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
+// WhatsApp-Link mit vorausgefülltem Text
+function ngcWaLink(text){ return 'https://wa.me/'+NGC_WA+(text?'?text='+encodeURIComponent(text):''); }
 var ngcEur=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
 function ngcFmt(cent){ return ngcEur.format(cent/100); }
 
@@ -784,7 +856,30 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
   for (var k in tabs) (function(k){ tabs[k].addEventListener('click', function(){ setMode(k); }); })(k);
 
   var NAMEN={cu:'Common & Uncommon', holo:'Holo & Reverse', ex:'EX, V, GX, ex', fa:'Full Art'};
-  function n(k){ return Math.floor(ngcNum($('n-'+k).value)); }
+  function kgModus(){ var r=form.querySelector('input[name="mengenart"]:checked'); return r && r.value==='Gewicht'; }
+  function wiegbar(k){ return kgModus() && NGC_WIEGBAR.indexOf(k)>=0; }
+  function roh(k){ var v=$('n-'+k).value; return wiegbar(k) ? ngcKg(v) : Math.floor(ngcNum(v)); }
+  function n(k){ return wiegbar(k) ? ngcKgZuKarten(roh(k)) : roh(k); }
+  function mengeTxt(k){ return wiegbar(k) ? ngcKgFmt.format(roh(k))+' kg (ca. '+int.format(n(k))+')' : int.format(n(k)); }
+  var kgAlt=false;
+  function setMengenart(){
+    var kg=kgModus(), alt={};
+    if (kg!==kgAlt){
+      NGC_WIEGBAR.forEach(function(k){ var el=$('n-'+k), v=kgAlt?ngcKgZuKarten(ngcKg(el.value)):Math.floor(ngcNum(el.value));
+        if (el.value.trim()) el.value = kg ? ngcKgFmt.format(ngcKartenZuKg(v)) : int.format(v); });
+      kgAlt=kg;
+    }
+    NGC_WIEGBAR.forEach(function(k){
+      var el=$('n-'+k), slug=k==='cu'?'common_uncommon':'holo_reverse';
+      el.name=(kg?'kg_':'anzahl_')+slug; el.inputMode=kg?'decimal':'numeric';
+      el.placeholder = kg ? (k==='cu'?'z. B. 1,8':'z. B. 0,4') : (k==='cu'?'z. B. 1.000':'z. B. 200');
+      $('n-'+k+'-e').textContent = kg ? 'kg' : 'Karten';
+    });
+    $('ma-hint').textContent = kg ? 'Wieg die Stapel ohne Hüllen und Alben, 100 Karten wiegen etwa 180 g. EX- und Full-Art-Karten zählst du einzeln.'
+                                  : 'Leg deine Karten grob auf vier Stapel und schätz, wie viele es je Stapel sind.';
+    calc();
+  }
+  form.querySelectorAll('input[name="mengenart"]').forEach(function(r){ r.addEventListener('change', setMengenart); });
   function menge(){ var m={}; NGC_SORTEN.forEach(function(k){ m[k]=n(k); }); return m; }
   function row(l,v){ return '<div class="receipt-row"><span>'+l+'</span><span class="mono">'+v+'</span></div>'; }
   function stk(x){ return int.format(x)+' Karten'; }
@@ -803,8 +898,8 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
         : 'Schätzung. Einzelkarten prüfe ich selbst nach, deinen festen Betrag bekommst du im Angebot.';
     } else if (mode==='bulk'){
       var r=last;
-      NGC_SORTEN.forEach(function(k){ rows+=row(NAMEN[k]+' · '+int.format(n(k)), ngcFmt(r[k])); });
-      rows+=row('Karten gesamt', int.format(r.anzahl));
+      NGC_SORTEN.forEach(function(k){ rows+=row(NAMEN[k]+' · '+(wiegbar(k)?ngcKgFmt.format(roh(k))+' kg':int.format(n(k))), ngcFmt(r[k])); });
+      rows+=row('Karten gesamt', (kgModus()?'ca. ':'')+int.format(r.anzahl));
       $('s-total').textContent = r.ok ? ngcFmt(r.cent) : '–';
       $('s-foot').textContent = r.anzahl>0 && !r.ok ? minTxt() : 'Schätzung. Deinen festen Betrag bekommst du im Angebot.';
     } else {
@@ -815,11 +910,12 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
       $('s-foot').textContent='Ich prüfe jede Karte und ihren aktuellen Cardmarket-Preis selbst.';
     }
     $('s-rows').innerHTML=rows; $('s-tipp').textContent='';
+    NGC_WIEGBAR.forEach(function(k){ $('n-'+k+'-c').textContent = wiegbar(k) && roh(k) ? '· ca. '+int.format(n(k))+' Karten' : ''; });
   }
   NGC_SORTEN.forEach(function(k){
     var el=$('n-'+k);
     el.addEventListener('input', calc);
-    el.addEventListener('blur', function(){ var x=n(k); this.value = x ? int.format(x) : ''; calc(); });
+    el.addEventListener('blur', function(){ var x=roh(k); this.value = x ? (wiegbar(k)?ngcKgFmt.format(x):int.format(x)) : ''; calc(); });
   });
   $('wert').addEventListener('input', calc);
 
@@ -901,7 +997,7 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
     var summary={ id:id, art:art.value, name:$('name').value.trim(), mail:$('mail').value.trim(), tel:$('tel').value.trim(), kontaktweg:kontaktweg(),
       auszahlung:data.get('auszahlung'), schaetzung:$('s-total').textContent,
       uebergabe: hatBulk() ? (abholung() ? 'Abholung in '+$('ort').value.trim() : 'Versand per Post') : null,
-      menge: hatBulk() ? stk(last.anzahl)+' ('+NGC_SORTEN.map(function(k){ return NAMEN[k]+' '+int.format(n(k)); }).join(', ')+')' : null,
+      menge: hatBulk() ? (kgModus()?'ca. ':'')+stk(last.anzahl)+' ('+NGC_SORTEN.map(function(k){ return NAMEN[k]+' '+mengeTxt(k); }).join(', ')+')' : null,
       karten: hatEinzel() ? $('liste').value.trim().split('\n').filter(Boolean).length : null };
     try { sessionStorage.setItem('ngc-anfrage', JSON.stringify(summary)); } catch(e){}
 
@@ -911,6 +1007,13 @@ function ngcFmt(cent){ return ngcEur.format(cent/100); }
     $('h-redirect').value=new URL('danke.html', location.href).href;
     form.submit();
   });
+
+  // Menge aus dem Rechner der Startseite übernehmen (ankauf.html?modus=kg&cu=1,8&holo=…)
+  var q=new URLSearchParams(location.search);
+  if (q.get('modus')==='kg') form.querySelector('input[name="mengenart"][value="Gewicht"]').checked=true;
+  setMengenart();
+  NGC_SORTEN.forEach(function(k){ var v=q.get(k); if (v!==null && v!=='0') $('n-'+k).value=v; });
+  document.querySelectorAll('.wa-link[data-text]').forEach(function(a){ a.href=ngcWaLink(a.getAttribute('data-text')); });
 
   setMode(modeAusHash());
   window.addEventListener('hashchange', function(){ setMode(modeAusHash()); });
