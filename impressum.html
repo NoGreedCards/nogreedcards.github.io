@@ -333,6 +333,47 @@ details p{color:var(--muted);margin-top:10px;max-width:66ch}
 .rt-unit{font-size:13px;color:var(--muted);line-height:1.4}
 .rt-gold{border-color:color-mix(in srgb, var(--gold) 45%, transparent)}
 @media (max-width:620px){ .rate-tile{padding:16px} .rate-tile h3{font-size:15px} }
+/* Bulk-Rechner mit zwei Wegen: zählen oder wiegen */
+.calc-q{margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--fg)}
+.calc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc-tab{font:inherit;text-align:left;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg);display:grid;gap:2px;transition:border-color .15s, background .15s}
+.calc-tab b{font-size:15px}
+.calc-tab span{font-size:12px;color:var(--muted)}
+.calc-tab:hover{border-color:color-mix(in srgb, var(--gold) 60%, var(--line))}
+.calc-tab[aria-selected="true"]{border-color:var(--gold);background:color-mix(in srgb, var(--gold) 13%, transparent)}
+.calc-tab[aria-selected="true"] b{color:var(--gold-soft)}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name val" "step step" "conv conv";gap:6px 10px;padding-block:10px;border-bottom:1px dashed var(--line-soft)}
+.cr-name{grid-area:name;display:grid;gap:2px;font-size:14px}
+.cr-name small{font-size:12px;color:var(--muted)}
+.cr-val{grid-area:val;align-self:start;font-size:15px;text-align:right;white-space:nowrap}
+.qty{grid-area:step;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
+.st-btn{font:inherit;font-size:22px;line-height:1;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;transition:border-color .15s, transform .1s}
+.st-btn:hover{border-color:var(--gold)}
+.st-btn:active{transform:scale(.95)}
+.qty .field{flex:none}
+.qty .field input{text-align:right;font-size:17px;padding-block:9px}
+.st-unit{font-size:13px;color:var(--muted);padding-left:6px;min-width:38px}
+.cr-conv{grid-area:conv;font-size:12px;color:var(--gold-soft)}
+.cr-conv:empty{display:none}
+.calc-cta{display:grid;gap:10px;margin-top:18px}
+.calc-cta .btn{justify-content:center}
+.btn-wa{color:#05301c;background:linear-gradient(160deg,#bff6d4 0%,#62d394 45%,#22b263 100%);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px -8px rgba(34,178,99,.8)}
+.btn-wa:hover{filter:brightness(1.06)}
+.wa-ic{width:20px;height:20px;flex:none}
+.btn-wa-lg{font-size:17px;padding:16px 26px}
+/* WhatsApp-Bereich */
+.wa-box{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;padding:clamp(24px,4vw,44px);border-radius:var(--r-lg, 18px);border:1px solid color-mix(in srgb, #22b263 45%, transparent);background:linear-gradient(150deg,rgba(34,178,99,.15),rgba(255,255,255,.04) 60%)}
+@media (max-width:860px){ .wa-box{grid-template-columns:1fr;gap:22px} }
+.wa-box h2{margin-top:10px}
+.wa-box .lead{margin-top:14px}
+.wa-steps{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.wa-steps li{display:flex;align-items:center;gap:8px;font-size:14px;background:rgba(255,255,255,.05);border:1px solid var(--line-soft);border-radius:999px;padding:6px 14px 6px 6px}
+.wa-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#22b263;color:#05301c;font-size:13px}
+.wa-act{display:grid;gap:12px;justify-items:start}
+.wa-act small{font-size:13px;color:var(--muted)}
+.wa-mini{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:12px 16px;border:1px solid color-mix(in srgb, #22b263 40%, transparent);border-radius:12px;background:rgba(34,178,99,.08);font-size:14px}
+.wa-mini .btn{padding:9px 16px;font-size:14px}
+.f small .conv{font-weight:500;color:var(--gold-soft)}
 .sort-foot{margin-top:24px;color:var(--muted)}
 .source-note{margin-top:32px;border-top:1px dashed var(--line);border-bottom:0}
 .source-note a{color:var(--gold-soft)}
