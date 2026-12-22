@@ -403,6 +403,7 @@ def header(cur):
       {a("ablauf.html","So läuft der Ankauf","ablauf")}
       {a("index.html#bewertungen","Bewertungen","")}
       {a("index.html#shops","Shops","")}
+      {a("cards-for-kids.html","Cards for Kids","c4k")}
       <a class="btn btn-turnier btn-sm" href="turniere.html">Turniere</a>
       <a class="btn btn-gold btn-sm" href="ankauf.html">Angebot holen</a>
     </nav>
@@ -427,6 +428,7 @@ FOOTER = '''<footer class="szene">
       <div><b>Mehr</b>
         <a href="ratgeber.html">Ratgeber</a>
         <a href="turniere.html">Turniere</a>
+        <a href="cards-for-kids.html">Cards for Kids</a>
         <a href="https://www.youtube.com/@NoGreedCollector" target="_blank" rel="noopener">YouTube</a></div>
       <div><b>Kontakt</b>
         <a href="mailto:nogreedtcg@gmail.com">E-Mail</a>

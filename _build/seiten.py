@@ -50,7 +50,7 @@ saar = f'''<main>
         <li><b>Übergabe bei dir</b><span>Ich zähle die Karten vor Ort nach und prüfe die Stapel per Stichprobe.</span></li>
         <li><b>Geld bekommen</b><span>Bar auf die Hand, per PayPal oder per Überweisung. Dazu gibt es einen Ankaufbeleg.</span></li>
       </ol>
-      {foto("pokemon-karten-sortiert.jpg", "Kasten mit sortierten Pokémon-Karten in mehreren Stapeln", "Karten bei mir auf dem Schreibtisch, nach Stapeln sortiert.")}
+      {foto("lugia-und-ho-oh.jpg", "Lugia- und Ho-Oh-Karten in vier Stapeln vor einer 151-Box und einem Dragoran-Plüschtier", "Karten bei mir auf dem Schreibtisch, nach Stapeln sortiert.")}
     </div>
   </section>
 
@@ -172,7 +172,7 @@ einzel = f'''<main>
           </table>
         </div>
       </div>
-      {foto("ex-karten-stapel.jpg", "Stapel mit Pokémon-Karten wie Silvarro ex", "Ein Stapel mit V- und ex-Karten.")}
+      {foto("ex-und-v-karten.jpg", "Pokémon-Karten in Hüllen, darunter Lucario ex, Greninja ex und Hisuian Electrode V", "V- und ex-Karten in Hüllen.")}
     </div>
   </section>
 
@@ -371,3 +371,75 @@ artikel("ratgeber-ankauf-ebay-kleinanzeigen.html", "Ankauf",
 </ul>
 <p>Wie das bei mir aussieht, kannst du nachlesen: <a href="index.html#preise">Preise</a>, <a href="ablauf.html#bedingungen">Ankaufbedingungen</a> und <a href="index.html#bewertungen">Bewertungen</a>.</p>
 ''')
+
+# ---------------- Cards for Kids ----------------
+# Angaben aus der Aufnahme vom 22.12.2026 und dem Instagram-Profil cards4kids.sb
+C4K = "cards-for-kids.html"
+C4K_INSTA = "https://www.instagram.com/cards4kids.sb/"
+def film(name, text):
+    """Video aus video/ mit gleichnamigem Standbild. Fehlt die Datei, bleibt die Stelle leer."""
+    if not os.path.exists(os.path.join(HERE, "..", "video", name + ".mp4")): return ""
+    return (f'<figure class="c4k-film"><video controls muted playsinline preload="none" poster="video/{name}.jpg" width="1280" height="720" aria-label="{text}">'
+            f'<source src="video/{name}.mp4" type="video/mp4"></video><figcaption>{text}</figcaption></figure>')
+c4k = f'''<main>
+  <div class="wrap c4k-kopf">
+    <div>
+      <div class="crumbs"><a href="index.html">Start</a> / Cards for Kids</div>
+      <h1><span style="white-space:nowrap">Cards for Kids</span> <em>Saarbrücken</em></h1>
+      <p class="c4k-motto">Karten spenden – Karma sammeln</p>
+      <p class="lead">Cards for Kids sammelt Kartenspenden aus der Community für die Kinderkrebshilfe Saar. NoGreedCards gehört seit Kurzem zum Team.</p>
+      <div class="hero-actions" style="margin-top:24px">
+        <a class="btn btn-gold" href="{C4K_INSTA}" target="_blank" rel="noopener">cards4kids.sb auf Instagram</a>
+      </div>
+    </div>
+    {film("cards-for-kids-stand", "Der Stand von Cards for Kids mit Glücksrad.")}
+  </div>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">So funktioniert es</div><h2>Von deiner Kiste zur Kinderkrebshilfe.</h2></div>
+      <ol class="c4k-weg">
+        <li><b>Du spendest</b><span>Die Community gibt Sachspenden ab: Karten, Tins, Boxen und mehr.</span></li>
+        <li><b>Wir packen Pakete</b><span>Aus den Spenden werden kleine Pakete.</span></li>
+        <li><b>Wir stehen am Stand</b><span>Die Pakete verkaufen wir auf Veranstaltungen. Am Glücksrad kannst du auch etwas gewinnen.</span></li>
+        <li><b>Der Erlös wird gespendet</b><span>Er geht vollständig an die Kinderkrebshilfe Saar.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <hr class="tear">
+
+  <section>
+    <div class="wrap c4k-duo">
+      <div>
+        <div class="eyebrow">Was gesucht wird</div>
+        <h2>Das kannst du spenden.</h2>
+        <ul class="c4k-liste">
+          <li>Sammelkarten aller Art</li><li>Kartenzubehör</li><li>Tins und Boxen</li><li>Versiegelte Produkte</li>
+          <li>Sammelfiguren</li><li>Actionfiguren</li><li>Videospiele</li><li>Konsolen</li>
+        </ul>
+      </div>
+      <div>
+        <div class="eyebrow">Zuletzt dabei</div>
+        <h2>Hier waren wir.</h2>
+        <dl class="c4k-orte">
+          <div><dt>WeihNerdsmarkt 2026</dt><dd>Völklingen, 13. Dezember. Hier war NoGreedCards zum ersten Mal mit dabei.</dd></div>
+          <div><dt>HiroCon</dt><dd>Ein Wochenende mit eigenem Stand.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><div class="eyebrow">Mitmachen</div><h2>Spende etwas oder komm am Stand vorbei.</h2>
+          <p class="lead">Schreib Cards for Kids auf Instagram, wenn du etwas abgeben willst. Dort stehen auch die nächsten Veranstaltungen.</p></div>
+        <div class="hero-actions"><a class="btn btn-gold" href="{C4K_INSTA}" target="_blank" rel="noopener">Cards for Kids schreiben</a><a class="text-link" href="https://www.instagram.com/kinderkrebshilfe.saar/" target="_blank" rel="noopener">Kinderkrebshilfe Saar auf Instagram →</a></div>
+      </div>
+    </section>
+  </div>
+</main>'''
+page(C4K, "Cards for Kids Saarbrücken: Karten spenden · NoGreedCards",
+     "Cards for Kids sammelt Pokémon-Karten und andere Sachspenden für die Kinderkrebshilfe Saar. So funktioniert die Aktion und so machst du mit.",
+     "c4k", c4k, jsonld=ld(krumen(C4K, "Cards for Kids")))

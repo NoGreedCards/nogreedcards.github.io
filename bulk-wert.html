@@ -792,7 +792,7 @@ section.szene,section:has(+ .band),.band > section{padding-bottom:clamp(124px,12
 
 /* ---------- Startseite ---------- */
 .nb{white-space:nowrap}
-.buehne{position:relative;isolation:isolate;margin-top:-96px;padding-top:96px;overflow:clip;background:radial-gradient(60% 58% at 27% 74%,#1f9a80 0%,#12655a 36%,#0c3440 66%,transparent 100%),radial-gradient(46% 60% at 88% 30%,#33208a 0%,transparent 100%),linear-gradient(180deg,#0b0410 0%,#0a1420 55%,#0d3a3a 100%)}
+.buehne{position:relative;isolation:isolate;margin-top:-96px;padding-top:96px;overflow:clip;background:radial-gradient(60% 58% at 27% 74%,rgba(31,154,128,.3) 0%,rgba(18,101,90,.24) 36%,rgba(12,52,64,.2) 66%,transparent 100%),radial-gradient(46% 60% at 88% 30%,rgba(51,32,138,.6) 0%,transparent 100%),linear-gradient(180deg,#0b0410 0%,#0a101c 55%,#0b2229 100%)}
 .hero{padding-block:clamp(40px,5vw,68px) clamp(56px,6vw,84px);gap:clamp(36px,5vw,72px);align-items:stretch!important}
 .hero > div:first-child{position:static!important;padding-top:0!important;display:flex;flex-direction:column}
 .hero > div:first-child > .eyebrow:first-child{background:none;border:0;padding:0;color:var(--ice);font-size:15px;letter-spacing:.14em}
@@ -870,7 +870,7 @@ ul.wrap.trust{padding-inline:20px}
 .wa-steps li{background:none;border:0;padding:0;font-size:19px;font-weight:700;gap:14px}
 .wa-steps b{width:40px;height:40px;border-radius:0;font-family:var(--pixel);font-weight:400;font-size:30px;line-height:1;padding-bottom:5px;background:#5fd0a6;box-shadow:inset 0 -5px 0 rgba(11,80,66,.55)}
 .chat{display:grid;width:100%;padding:0 8px 10px 4px}
-.chat img{width:74%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 80%;border:4px solid #fff;box-shadow:0 0 0 4px var(--nacht);display:block;margin:0 0 -22px auto}
+.chat img{width:74%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border:4px solid #fff;box-shadow:0 0 0 4px var(--nacht);display:block;margin:0 0 -22px auto}
 .chat p{position:relative;padding:18px 44px 18px 20px;font-family:var(--pixel);font-size:27px;line-height:1.02;min-height:96px;color:#fff}
 .chat p::after{content:"";position:absolute;right:16px;bottom:13px;border:9px solid transparent;border-top:11px solid var(--sys);border-bottom:0;animation:blink 1s steps(2) infinite}
 .wa-act{gap:20px;justify-items:stretch}
@@ -978,7 +978,7 @@ footer .foot{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:no
 .hero > .receipt:not(#bulk-calc) .receipt-head .eyebrow{font-family:var(--pixel);font-size:34px;letter-spacing:.01em;text-transform:none;color:#fff;line-height:1}
 .hero .crumbs + h1.h1-key{margin-top:14px}
 
-.kopf-szene{position:absolute;left:0;right:0;top:0;height:620px;z-index:-2;overflow:hidden;background:radial-gradient(60% 80% at 76% 70%,#187463,#0c3f42 45%,transparent 90%),linear-gradient(180deg,#0b0410,#0a1c2a);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.kopf-szene{position:absolute;left:0;right:0;top:0;height:620px;z-index:-2;overflow:hidden;background:radial-gradient(60% 80% at 76% 70%,rgba(24,116,99,.5),rgba(12,63,66,.42) 45%,transparent 90%),linear-gradient(180deg,#0b0410,#0a1c2a);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
 .page-hero{padding-block:clamp(44px,6vw,84px) 40px}
 .page-hero h1{font-size:clamp(37px,5.4vw,66px);line-height:1;letter-spacing:-.025em}
 .page-hero h1 em{color:inherit;background:linear-gradient(180deg,#d8f7a8 18%,#5fd0a6 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1003,7 +1003,9 @@ footer .foot{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:no
 footer.szene::before{display:none}
 main:has(> .band:last-child,> #shops:last-child) ~ footer.szene::before{display:block}
 .seal{border-radius:0}
-@media (min-width:721px) and (max-width:940px){ header .wrap.bar{padding-left:10px} header .brand-name{display:none} nav a.nav-link{padding-inline:8px;font-size:14px} header .btn-sm{padding-inline:12px;font-size:14px} }
+header nav a{white-space:nowrap}
+@media (min-width:721px) and (max-width:1099px){ header .wrap.bar{padding-left:10px} header .brand-name{display:none} nav a.nav-link{padding-inline:8px;font-size:14px} header .btn-sm{padding-inline:12px;font-size:14px} }
+@media (min-width:721px) and (max-width:859px){ header nav{gap:4px} nav a.nav-link{padding-inline:5px;font-size:13px} header .btn-sm{padding-inline:9px;font-size:13px} }
 
 /* ===== Zweite Runde: Bühne mit beweglichen Stapeln, Landschaften, lebendige Kanten ===== */
 .b3d{position:relative;width:min(100%,540px);aspect-ratio:1200/890;margin:0 auto -30px;perspective:900px}
@@ -1058,6 +1060,31 @@ main:has(> .band:last-child,> #shops:last-child) ~ footer.szene::before{display:
 /* Ziffern in den Zahlenkästen mittig */
 .steps li::before{line-height:1;padding-bottom:5px;box-sizing:border-box;width:42px;height:42px}
 .t-num{line-height:1}
+/* ---- Cards for Kids: Blau und Gold vom Roll-up der Aktion ---- */
+.c4k-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:32px 56px;align-items:center;padding-block:48px 72px}
+.c4k-kopf h1{margin:10px 0 16px;font-size:clamp(38px,5vw,62px);line-height:1.02}
+.c4k-motto{font-family:var(--pixel);font-size:30px;line-height:1.05;color:#f2c84b;margin:0 0 18px}
+.c4k-film{margin:0;background:#0a1f55;border:4px solid #fff;box-shadow:0 0 0 4px var(--nacht);padding:12px}
+.c4k-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0a1f55}
+.c4k-film figcaption{padding:12px 4px 2px;font-size:15px;color:#d5deea}
+.c4k-weg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.c4k-weg li{position:relative;padding:28px 28px 0 0;border-top:8px solid #0a1f55;display:grid;gap:6px;align-content:start}
+.c4k-weg li::before{content:"";position:absolute;left:0;top:-16px;width:24px;height:24px;background:#f2c84b;box-shadow:0 0 0 4px var(--nacht)}
+.c4k-weg li:last-child{border-top-color:transparent}
+.c4k-weg li:last-child::before{background:#5fd0a6}
+.c4k-weg b{font-size:21px;font-weight:800;color:var(--fg)}
+.c4k-weg span{color:var(--muted)}
+.c4k-duo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px 64px;align-items:start}
+.c4k-duo h2{margin:10px 0 20px}
+.c4k-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.c4k-liste li{padding:14px 0;border-bottom:2px solid rgba(255,255,255,.14);font-size:18px;font-weight:600}
+.c4k-orte{margin:0;display:grid;gap:22px}
+.c4k-orte dt{font-size:21px;font-weight:800}
+.c4k-orte dd{margin:4px 0 0;color:var(--muted)}
+@media (max-width:900px){ .c4k-kopf,.c4k-duo{grid-template-columns:minmax(0,1fr)} .c4k-kopf{padding-block:24px 48px} }
+@media (max-width:760px){
+  .c4k-weg{grid-template-columns:1fr} .c4k-weg li{border-top:0;border-left:8px solid #0a1f55;padding:0 0 32px 28px;margin-left:8px} .c4k-weg li::before{left:-16px;top:2px}
+  .c4k-weg li:last-child{border-left-color:transparent;padding-bottom:0} .c4k-liste{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -1073,6 +1100,7 @@ main:has(> .band:last-child,> #shops:last-child) ~ footer.szene::before{display:
       <a class="nav-link" href="ablauf.html">So läuft der Ankauf</a>
       <a class="nav-link" href="index.html#bewertungen">Bewertungen</a>
       <a class="nav-link" href="index.html#shops">Shops</a>
+      <a class="nav-link" href="cards-for-kids.html">Cards for Kids</a>
       <a class="btn btn-turnier btn-sm" href="turniere.html">Turniere</a>
       <a class="btn btn-gold btn-sm" href="ankauf.html">Angebot holen</a>
     </nav>
@@ -1223,6 +1251,7 @@ main:has(> .band:last-child,> #shops:last-child) ~ footer.szene::before{display:
       <div><b>Mehr</b>
         <a href="ratgeber.html">Ratgeber</a>
         <a href="turniere.html">Turniere</a>
+        <a href="cards-for-kids.html">Cards for Kids</a>
         <a href="https://www.youtube.com/@NoGreedCollector" target="_blank" rel="noopener">YouTube</a></div>
       <div><b>Kontakt</b>
         <a href="mailto:nogreedtcg@gmail.com"><span class="nobr">E-Mail</span></a>

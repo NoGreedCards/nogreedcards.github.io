@@ -7,13 +7,23 @@ function gelaende(g,x,y,w,h,ty,seed,voll){const r=rng(seed),n=12,z=16;g.save();g
  const cx=x+w*(.25+.5*r()),cy=y+h*(.3+.15*r()),R=w*(.12+.06*r());g.fillStyle=ty[1];for(let a=-20;a<20;a++)for(let b=-20;b<20;b++)if((a*a+b*b)*z*z<R*R)g.fillRect((cx/z|0)*z+a*z,(cy/z|0)*z+b*z,z+.5,z+.5);
  for(let l=0;l<3;l++){g.fillStyle=[ty[0],ty[2],'#160a22'][l];g.globalAlpha=[.75,.85,.95][l];let m=.42+.16*l+r()*.05;for(let i=0;i<=w/z;i++){m+=(r()-.5)*.075;m=Math.max(.36+.14*l,Math.min(.8,m));const yy=Math.floor((y+h*m)/z)*z;g.fillRect(x+i*z,yy,z+.5,y+h-yy)}}
  g.globalAlpha=1;for(let i=0;i<26;i++){g.fillStyle='rgba(255,255,255,.8)';g.fillRect(x+(r()*w/z|0)*z,y+(r()*h*.4/z|0)*z,z*.6,z*.6)}g.restore()}
+/* Full Art: Mondlandschaft randlos über die ganze Karte */
+function vollbild(g,x,y,w,h,ty,seed){const r=rng(seed),z=16;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();const q=g.createLinearGradient(0,y,0,y+h);q.addColorStop(0,'#1c1052');q.addColorStop(.32,'#4c34b4');q.addColorStop(.6,ty[0]);q.addColorStop(1,ty[1]);g.fillStyle=q;g.fillRect(x,y,w,h);
+ for(let i=0;i<54;i++){g.fillStyle=`rgba(255,255,255,${.45+r()*.5})`;const sx=(r()*w/z|0)*z,sy=(r()*h*.5/z|0)*z;if(sy>70||sx>300&&sx<380)g.fillRect(x+sx,y+sy,z*.6,z*.6)}
+ const cx=Math.round(w*.56/z),cy=Math.round(h*.335/z),R=7.6;for(let a=-9;a<=9;a++)for(let b=-9;b<=9;b++){const d=Math.hypot(a,b);if(d<R+1.6&&d>=R){g.fillStyle='rgba(203,184,255,.28)';g.fillRect(x+(cx+a)*z,y+(cy+b)*z,z,z)}if(d<R){g.fillStyle=Math.hypot(a+2.4,b+2)<R-1.2?'#f4eeff':'#d9caff';g.fillRect(x+(cx+a)*z,y+(cy+b)*z,z+.5,z+.5)}}
+ [[-3,-2],[-2,-2],[-3,-1],[2,1],[3,1],[2,2],[-1,3],[0,3],[3,-3]].forEach(([a,b])=>{g.fillStyle='#bfa9f2';g.fillRect(x+(cx+a)*z,y+(cy+b)*z,z+.5,z+.5)});
+ [['#8f6ff0',.50],['#5a3cc4',.585],['#36208c',.68],['#1b0f45',.80]].forEach(([c,m0],l)=>{g.fillStyle=c;let m=m0;for(let i=0;i<=w/z;i++){m+=(r()-.5)*.045;m=Math.max(m0-.055,Math.min(m0+.045,m));const yy=Math.floor(h*m/z)*z;g.fillRect(x+i*z,y+yy,z+.5,h-yy)}});g.restore()}
 function karte2(art,seed){return W.cv(504,704,(g,w,h)=>{const ty=FARBE[art],glanz=art!=='COMMON';
  const R={COMMON:['#e9e2ee','#dcd5e4','#cfc4da'],HOLO:['#fff','#b9bed0','#f5f7ff'],EX:['#fff6d8','#d9a92e','#fff0bd'],'FULL ART':['#efe9ff','#9d8be0','#e6f0ff'],EINZELKARTE:['#e6fff3','#5fd0a6','#f0ffd9']}[art];
  const q=g.createLinearGradient(0,0,w,h);R.forEach((c,k)=>q.addColorStop(k/2,c));g.fillStyle=q;g.fillRect(0,0,w,h);
- g.fillStyle=ty[0];g.fillRect(22,22,w-44,h-44);const v=g.createLinearGradient(0,0,w,h);v.addColorStop(0,'rgba(255,255,255,.55)');v.addColorStop(.5,'rgba(255,255,255,.12)');v.addColorStop(1,'rgba(20,6,40,.35)');g.fillStyle=v;g.fillRect(22,22,w-44,h-44);
+ if(art==='FULL ART'){vollbild(g,22,22,w-44,h-44,ty,seed);
+  g.lineJoin='round';g.textAlign='left';g.font='800 50px "Exo 2"';g.lineWidth=12;g.strokeStyle='#160a22';g.strokeText(art,44,84);g.fillStyle='#fff';g.fillText(art,44,84);
+  g.fillStyle='#fff';g.beginPath();g.arc(w-66,66,22,0,7);g.fill();g.fillStyle=ty[0];g.beginPath();g.arc(w-66,66,15,0,7);g.fill();
+  [[440,300,22],[474,380,12],[498,340,12],[546,280,22],[580,390,12],[604,310,12]].forEach(([y,b,k])=>{g.fillStyle='rgba(22,10,34,.75)';g.fillRect(40,y-4,b+8,k+8);g.fillStyle='#fff';g.fillRect(44,y,b,k)})}
+ else{g.fillStyle=ty[0];g.fillRect(22,22,w-44,h-44);const v=g.createLinearGradient(0,0,w,h);v.addColorStop(0,'rgba(255,255,255,.55)');v.addColorStop(.5,'rgba(255,255,255,.12)');v.addColorStop(1,'rgba(20,6,40,.35)');g.fillStyle=v;g.fillRect(22,22,w-44,h-44);
  g.fillStyle='#1a0d28';g.font='800 44px "Exo 2"';g.textAlign='left';g.fillText(art,44,78);g.fillStyle=ty[2];g.beginPath();g.arc(w-66,62,22,0,7);g.fill();
  g.fillStyle='#fff8';g.fillRect(38,96,w-76,304);gelaende(g,46,104,w-92,288,ty,seed);
- g.fillStyle='rgba(26,13,40,.82)';[[440,300,22],[474,380,12],[498,340,12],[546,280,22],[580,390,12],[604,310,12]].forEach(([y,b,k])=>g.fillRect(44,y,b,k));
+ g.fillStyle='rgba(26,13,40,.82)';[[440,300,22],[474,380,12],[498,340,12],[546,280,22],[580,390,12],[604,310,12]].forEach(([y,b,k])=>g.fillRect(44,y,b,k))}
  if(glanz){g.globalCompositeOperation='overlay';for(let k=0;k<7;k++){const l=g.createLinearGradient(k*110-160,0,k*110-20,120);l.addColorStop(0,'rgba(120,160,255,0)');l.addColorStop(.35,'rgba(120,255,240,.5)');l.addColorStop(.6,'rgba(235,255,210,.5)');l.addColorStop(1,'rgba(255,255,120,0)');g.save();g.transform(1,0,-.5,1,h*.25,0);g.fillStyle=l;g.fillRect(k*110-160,0,140,h);g.restore()}g.globalCompositeOperation='source-over'}})}
 /* Plätze: 0 Common, 5 Holo, 7 EX, 9 Full Art, 6 Einzelkarte */
 const PLATZ={0:['COMMON',7],3:['COMMON',7],5:['HOLO',10],7:['EX',31],8:['EX',31],9:['FULL ART',52],10:['FULL ART',52],6:['EINZELKARTE',17]};

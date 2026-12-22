@@ -197,6 +197,12 @@ h2 .pd-sym{height:.82em;margin-left:.2em}
 .t-foot a{color:var(--t-muted);text-decoration:none;font-size:14px;display:inline-block;padding-block:6px}
 .t-foot a:hover{color:#fff}
 .t-foot .motto{font-family:var(--font-display);font-stretch:118%;font-weight:800}
+.t-clip{margin:0;padding:12px;border-radius:32px}
+.t-clip video{display:block;width:100%;height:auto;aspect-ratio:1280/528;object-fit:cover;border-radius:22px;background:#120a24}
+.t-clip figcaption{padding:12px 10px 4px;font-weight:600}
+.t-fotos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.t-fotos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:24px;border:1px solid rgba(255,255,255,.22)}
+@media (max-width:640px){ .t-fotos{grid-template-columns:1fr} }
 @media (max-width:480px){ .t-hero h1{font-stretch:100%;font-size:clamp(32px,9.6vw,44px)} }
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important;animation:none!important} .pill:hover,.pill:active{transform:none} }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .glass{background:rgba(40,26,72,.92)} }
@@ -297,6 +303,10 @@ T_BODY = '''<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i></d
           <p class="countdown" id="countdown" hidden>Noch <b id="cd-days"></b> bis zum Turnier</p>
         </div>
       </article>
+      <div class="t-fotos">
+        <img src="fotos/turnier-spieltisch.jpg" alt="Laufendes Pokémon-TCG-Match auf einer Spielmatte mit Mega-Rayquaza ex und Terapagos ex" width="1200" height="900" loading="lazy">
+        <img src="fotos/booster-und-boosterbundle.jpg" alt="Booster aus Delta-Herrschaft und ein Boosterbundle Reisegefährten" width="1200" height="900" loading="lazy">
+      </div>
     </div>
   </section>
 
@@ -317,7 +327,7 @@ T_BODY = '''<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i></d
     </div>
   </section>
 
-  <section id="punkte" style="scroll-margin-top:96px">
+  __REGIONAL__<section id="punkte" style="scroll-margin-top:96px">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">Rangliste</span>
@@ -367,6 +377,11 @@ T_JS = r"""(function(){
   var start=new Date(2026,11,27), now=new Date(); now.setHours(0,0,0,0);
   var d=Math.round((start-now)/864e5);
   if(d>0){ document.getElementById('cd-days').textContent=d===1?'1 Tag':d+' Tage'; document.getElementById('countdown').hidden=false; }
+  // Kurzer Clip: läuft einmal, sobald er im Bild ist, und bleibt dann auf dem letzten Bild stehen
+  var v=document.getElementById('clip');
+  if(v && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    new IntersectionObserver(function(e){ if(e[0].isIntersecting){ v.currentTime=0; var p=v.play(); if(p) p.catch(function(){}); } else v.pause(); },{threshold:.6}).observe(v);
+  }
 })();"""
 
 def turnier_page():
@@ -379,7 +394,19 @@ def turnier_page():
 {meta_tags("turniere.html", "Pokémon-Turniere im Saarland: CollectorsGuild-Liga in Dillingen", "Pokémon-TCG-Turniere im Saarland: die CollectorsGuild-Liga in der Trading Card Cave in Dillingen. Erstes Turnier am 27.12.2026, Ticket 9 €.", bild="vorschau-turniere.jpg")}{FONTS_TURNIERE}
 <style>{FONT_CSS_TURNIERE}{T_CSS}</style>
 '''
-    content = typo(T_BODY) + f"\n<script>{T_JS}</script>\n"
+    clip = ""
+    if os.path.exists(os.path.join(HERE, "..", "video", "stuttgart-regional-2026.mp4")):
+        clip = '''<section style="padding-top:0">
+    <div class="wrap">
+      <figure class="glass t-clip">
+        <video id="clip" muted playsinline preload="metadata" poster="video/stuttgart-regional-2026.jpg" width="1280" height="528" aria-label="Drei Leinwände über der Bühne der Stuttgart Regional Championships"><source src="video/stuttgart-regional-2026.mp4" type="video/mp4"></video>
+        <figcaption>Stuttgart Regional Championships 2026</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  '''
+    content = typo(T_BODY.replace("__REGIONAL__", clip)) + f"\n<script>{T_JS}</script>\n"
     full = ('<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             + head + '</head>\n<body>\n' + content + '</body>\n</html>\n')
