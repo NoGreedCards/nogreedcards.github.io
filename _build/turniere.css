@@ -1,0 +1,119 @@
+/* ===== Turnierseite (wird nur in turniere.html eingebunden) ===== */
+/* Punktetabelle und Abschluss, gleiche Regeln wie im Shop */
+#los{--sz:#0b0410;background:#0b0410;padding-bottom:clamp(40px,5vw,72px)}
+.st-los{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 48px}
+.st-los h2{font-size:clamp(38px,5vw,64px);line-height:1.04}
+.st-los .btn{font-size:20px;padding:22px 34px 24px}
+.vk-tab{width:100%;border-collapse:collapse;text-align:left}
+.vk-tab thead th{padding:0 0 12px;font-size:16px;color:var(--muted);font-weight:700}
+.vk-tab :is(td,thead th:not(:first-child)){text-align:right;white-space:nowrap;padding-left:16px}
+.vk-tab tbody tr{border-top:4px solid #1b7e6b}
+.vk-tab tbody th{padding:12px 0;font-weight:800;font-size:19px;line-height:1.2}
+.vk-tab small{display:block;font-weight:500;font-size:15px;color:var(--muted);margin-top:2px}
+.vk-tab td{font-family:var(--pixel);font-size:clamp(34px,3.4vw,46px);line-height:1;color:#fff}
+.vk-tab td:last-child{color:var(--gold)}.vk-tab thead th:last-child{color:var(--gold)}
+@media (max-width:480px){ .vk-tab tbody th{font-size:16px}.vk-tab td{font-size:30px}.vk-tab :is(td,thead th:not(:first-child)){padding-left:10px} }
+
+.tu section{scroll-margin-top:0}
+/* Kopf: Überschrift über dem Spieltisch, der Tisch läuft über die ganze Breite */
+.tu-kopf{padding-bottom:clamp(56px,6vw,96px);background:radial-gradient(50% 46% at 50% 62%,rgba(40,120,150,.42),transparent 100%),linear-gradient(180deg,#0b0410 0%,#0c1030 52%,#1a1458 100%)}
+.tu-kopf > .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding-top:clamp(40px,5vw,72px)}
+.tu-kopf h1{display:grid;gap:14px;font-weight:800;letter-spacing:-.03em;line-height:.95}
+.tu-kopf h1 em{font-style:normal;font-size:clamp(46px,7vw,90px);padding-bottom:.08em;background:linear-gradient(180deg,#d8f7a8 18%,#5fd0a6 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tu-kopf h1 span{font-size:clamp(25px,3.1vw,40px);letter-spacing:-.015em;line-height:1.08}
+.tu-tisch{display:block;width:min(1500px,112vw);max-width:none;height:auto;margin:-12px 0 0 50%;transform:translateX(-50%)}
+
+/* Season als Levelkarte: ein Weg mit fünf Feldern, der zum Finale ansteigt */
+#season{--sz:#241a72;background:linear-gradient(180deg,#241a72,#4338b8 70%,#5a55d6)}
+#season > .kulisse{--bild:url(bilder/land-nacht.png)}
+#season .lead{color:#dfe2ff}
+.tu-karte{position:relative}
+.tu-karte svg{position:absolute;left:0;top:42px;width:100%;height:200px;overflow:visible}
+.tu-karte path{fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:10;stroke-dasharray:10 10;vector-effect:non-scaling-stroke}
+.tu-karte path.da{stroke:#5fd0a6;stroke-opacity:1;stroke-dasharray:none}
+.tu-karte ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.tu-karte li{position:relative;display:grid;justify-items:center;align-content:start;gap:20px;text-align:center;padding:0 12px}
+.tu-karte li:nth-child(1){margin-top:160px}.tu-karte li:nth-child(2){margin-top:100px}.tu-karte li:nth-child(3){margin-top:130px}.tu-karte li:nth-child(4){margin-top:70px}.tu-karte li:nth-child(5){margin-top:20px}
+.tu-feld{display:flex;justify-content:center;align-items:center;min-width:84px;height:84px;padding:0 14px 8px;box-sizing:border-box;background:var(--box);border:4px solid #fff;box-shadow:0 0 0 4px var(--nacht);font:400 50px/1 var(--pixel);color:#fff;white-space:nowrap}
+.war .tu-feld{background:#5fd0a6;color:#04231b}
+.next .tu-feld{background:#fff;color:#0c2420;border-color:#5fd0a6}
+.finale .tu-feld{background:var(--gold);color:#241400;padding-inline:20px}
+.handel .tu-feld{padding:0 10px;gap:5px}.handel .tu-feld img{width:36px;height:auto;display:block}.handel .tu-feld img:first-child{margin-top:-14px}.handel .tu-feld img:last-child{margin-top:14px}
+.tu-next{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);padding:7px 12px 10px;background:#fff;color:#0c2420;font:400 25px/1 var(--pixel);white-space:nowrap}
+.tu-next::after{content:"";position:absolute;left:50%;top:100%;margin-left:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+@media (prefers-reduced-motion:no-preference){ .tu-next{animation:tu-hops 1.2s steps(2) infinite} }
+@keyframes tu-hops{50%{transform:translate(-50%,-6px)}}
+.tu-karte h3{font-size:24px}.tu-karte b{display:block;margin-top:6px;font-size:17px;font-weight:700;color:#b6f0d5}.tu-karte p{margin:6px 0 0;font-size:16px;color:#dfe2ff}
+.tu-karte .finale b{color:#ffe28a}
+
+/* Anmeldung */
+#anmeldung{--sz:#12083a;background:#12083a;padding-bottom:clamp(124px,13vw,176px)}
+.tu-an{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px 80px;align-items:center}
+.tu-an .lead{margin-top:18px;max-width:60ch}
+.tu .steps{grid-template-columns:1fr 1fr;gap:32px 40px;margin:36px 0 0}
+.tu .steps li{background:none;border:0;padding:0 0 0 62px;position:relative}
+.tu .steps li::before{position:absolute;left:0;top:0}
+.tu .steps b{font-size:21px;font-weight:800;line-height:1.15}.tu .steps span{font-size:16px;color:var(--muted)}
+.tu-an .hero-actions{margin-top:36px;align-items:center}
+.tu-pa{padding:0 24px 26px;display:grid;gap:14px;margin-right:8px}
+.tu-pa-kopf{display:flex;justify-content:space-between;margin:0 -24px 8px;padding:12px 24px 14px;background:#5fd0a6;color:#04231b;font:400 26px/1 var(--pixel)}
+.tu-pa h3{font-size:34px;line-height:1}.tu-pa p{margin:0;color:#d5deea}
+.tu-voll b{font:400 64px/.7 var(--pixel);color:var(--gold);margin-right:6px}
+.tu-voll{margin-top:14px!important;font-weight:700}
+.tu-bl{display:flex;gap:4px}.tu-bl i{flex:1;max-width:44px;height:22px;background:#5fd0a6;box-shadow:inset 0 -5px 0 rgba(11,80,66,.55);font-style:normal}
+.tu-bl .frei{background:none;box-shadow:inset 0 0 0 3px #6a5aa8}
+.tu-pa .btn{margin-top:10px}
+
+/* Turniertag */
+#season{--kx:-150px;--funke:#8fa2ff}#termin{--kx:-420px}#clip-sec{--kx:-640px;--funke:#1b9a7d}#punkte{--kx:-300px}
+#termin{--sz:#e6f6ee;background:#e6f6ee;padding-bottom:clamp(124px,12vw,168px)}
+.tu-tag{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px 56px;align-items:center;margin-top:36px}
+.tu-foto{margin:0}.tu-foto img,.tu-preise img{display:block;width:100%;height:auto;object-fit:cover;border:4px solid #0c2420;box-sizing:border-box}
+.tu-tag dl{margin:0;display:grid}
+.tu-tag dl div{padding:18px 0;border-top:4px solid #8cc9b1}.tu-tag dl div:last-child{border-bottom:4px solid #8cc9b1}
+.tu-tag dt{font-weight:800;font-size:21px}.tu-tag dd{margin:4px 0 0;font-size:18px;color:#33514a}
+.tu-mehr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px 56px;margin-top:64px;align-items:start}
+.tu-mehr h3{font-size:28px;line-height:1.1}.tu-mehr p{color:#33514a;margin:12px 0 0}
+.tu-runden{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:16px}
+.tu-runden li{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:20px;align-items:center;font-weight:700}
+.tu-runden b{font:400 34px/1 var(--pixel);color:#0d6e5a}
+.tu-runden .tu-bl i{height:30px;max-width:46px;background:#1b9a7d}
+.tu-preise{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:24px;align-items:center}
+.tu-preise img{aspect-ratio:1}
+
+/* Clip */
+#clip-sec{--sz:#0b0410;background:#0b0410;padding-block:40px clamp(124px,12vw,168px)}
+#clip-sec .c4k-film{background:var(--box)}#clip-sec video{aspect-ratio:1280/528;background:var(--box)}
+
+/* Punkte */
+#punkte{--sz:#0a3b3a;background:linear-gradient(180deg,#0a3b3a,#15685b 75%,#2c927b)}
+#punkte > .kulisse{--bild:url(bilder/land-wald.png)}
+#punkte .lead,#punkte p{color:#dcf8ea}
+.tu-pkt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 80px;align-items:start}
+#punkte .vk-tab thead th:not(:last-child){color:#dcf8ea}
+#punkte .vk-tab tbody tr{border-color:rgba(255,255,255,.35)}#punkte .vk-tab td{font-size:clamp(34px,4.2vw,58px)}
+#punkte .vk-tab tbody th{font-size:21px;padding-block:14px 18px;vertical-align:middle}
+.tu-regeln{display:grid;gap:10px;justify-items:start}.tu-regeln p{margin:0 0 20px}.tu-regeln h3{font-size:28px;line-height:1.1}
+.tu-top{display:grid;gap:16px;width:100%}
+.acht i{display:grid;place-items:center;max-width:none;height:48px;padding-bottom:4px;box-sizing:border-box;font:400 30px/1 var(--pixel);color:#04231b}.acht .frei{color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+.acht i:nth-child(8){margin-right:12px}
+#punkte .tu-klein{font-size:16px}
+
+@media (max-width:860px){
+  .tu-kopf > .wrap,.tu-an,.tu-tag,.tu-mehr,.tu-pkt{grid-template-columns:minmax(0,1fr)}
+  .tu-tisch{width:max(168vw,640px);margin-top:-14px}
+  .tu-karte svg{display:none}
+  .tu-karte ol{grid-template-columns:minmax(0,1fr)}
+  .tu-karte li,.tu-karte li:nth-child(n){margin:0;padding:0 0 36px;grid-template-columns:112px minmax(0,1fr);gap:20px;justify-items:start;text-align:left}
+  .tu-karte li > .tu-feld{justify-self:center}
+  .tu-karte li:not(:last-child)::before{content:"";position:absolute;left:51px;top:0;bottom:0;width:10px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.5) 0 10px,transparent 10px 20px)}
+  .tu-karte li.war::before{background:#5fd0a6}
+  .tu-feld{position:relative;font-size:44px}.finale .tu-feld{padding-inline:10px;font-size:40px}
+  .tu-next{position:static;transform:none;grid-column:2;justify-self:start;animation:none;margin-bottom:-8px}.tu-next::after{display:none}
+  .next .tu-feld{grid-row:1/3}
+}
+@media (max-width:560px){ .tu .steps{grid-template-columns:minmax(0,1fr)} .tu-runden li{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}.tu-runden .tu-bl{grid-column:1/-1;grid-row:2} .tu-preise{grid-template-columns:minmax(0,1fr)}.tu-preise img{aspect-ratio:16/10} .acht i{height:40px;font-size:26px}.acht i:nth-child(8){margin-right:4px}.tu-pa{padding-inline:18px}.tu-pa-kopf{margin-inline:-18px;padding-inline:18px} }
+.tu #los h2{font-size:clamp(34px,4.1vw,52px)}
+@media (max-width:480px){ #punkte .vk-tab thead th{font-size:14px} }
+.tu-kopf::before,.tu-kopf::after{display:none}
+@media (min-width:760px) and (max-width:1180px){ .tu section.szene.land{padding-bottom:350px} }
