@@ -13,12 +13,12 @@ SEASON = [  # Feld auf der Karte, Datum, Name, Text, Stand
     ("Top 8", "Termin folgt", "Finale", "Die Top 8 der Rangliste. Swiss, Best of 3, Ticket 9&nbsp;€.", "finale"),
 ]
 def tu_season():
-    return "".join(f'<li class="{s}"><span class="tu-feld" aria-hidden="true">{f}</span>'
+    return "".join(f'<li class="{s}" style="--i:{i}"><span class="tu-feld" aria-hidden="true">{f}</span>'
                    + ('<em class="tu-next">Als Nächstes</em>' if s == "next" else "")
-                   + f'<div><h3>{n}</h3><b>{d}</b><p>{t}</p></div></li>' for f, d, n, t, s in SEASON)
+                   + f'<div><h3>{n}</h3><b>{d}</b><p>{t}</p></div></li>' for i, (f, d, n, t, s) in enumerate(SEASON))
 
 def tu_bloecke(voll, leer=0):
-    return '<span class="tu-bl" aria-hidden="true">' + "<i></i>" * voll + '<i class="frei"></i>' * leer + "</span>"
+    return '<span class="tu-bl" aria-hidden="true">' + "".join(f'<i style="--i:{i}"{" class=frei" if i >= voll else ""}></i>' for i in range(voll + leer)) + "</span>"
 
 T_BODY = f'''<main class="tu">
   <div class="buehne tu-kopf">
@@ -29,7 +29,11 @@ T_BODY = f'''<main class="tu">
         <div class="hero-actions"><a class="btn btn-gold" href="#anmeldung">Ticket &amp; Anmeldung</a><a class="btn btn-line" href="#season">Alle Termine</a></div>
       </div>
     </div>
-    <img class="tu-tisch" src="bilder/spieltisch.webp" alt="Spieltisch mit zwei Matten, Kartenstapeln und Würfeln, zwei Karten stehen sich gegenüber" width="1870" height="860">
+    <div class="tu-tisch" role="img" aria-label="Spieltisch mit zwei Matten, Kartenstapeln und Würfeln, zwei Karten stehen sich gegenüber">
+      <img src="bilder/spieltisch-grund.webp" alt="" width="1870" height="860"><img class="rahmen" src="bilder/spieltisch-rahmen.webp" alt="" width="1870" height="860">
+      <img class="funken" src="bilder/spieltisch-funken.webp" alt="" width="1870" height="860"><img class="funken zwei" src="bilder/spieltisch-funken.webp" alt="" width="1870" height="860">
+      <span class="wf"></span><span class="tk fa"><i></i></span><span class="tk ex"><i></i></span>
+    </div>
   </div>
 
   <section id="season" class="szene land"><div class="kulisse" aria-hidden="true"></div>
@@ -62,7 +66,7 @@ T_BODY = f'''<main class="tu">
         <span class="tu-pa-kopf"><span>PlayAgainst</span><span>Beendet</span></span>
         <h3>Turnier #1</h3>
         <p>Sonntag, <span class="nb">27. Dezember 2026</span>, 14&nbsp;Uhr<br>Trading Card Cave, Dillingen</p>
-        <p class="tu-voll"><b>12</b> von 16 Plätzen belegt</p>
+        <p class="tu-voll"><b data-zahl>12</b> von 16 Plätzen belegt</p>
         {tu_bloecke(12, 4)}
         <a class="btn btn-line" href="{PA_TURNIER_1}" target="_blank" rel="noopener">Ergebnisse ansehen&nbsp;↗</a>
       </div>
@@ -92,7 +96,7 @@ T_BODY = f'''<main class="tu">
           <p>Unter 4 Anmeldungen wird abgesagt und das Ticket erstattet.</p>
         </div>
         <div class="tu-preise">
-          <img src="fotos/booster-und-boosterbundle.jpg" alt="Booster aus Delta-Herrschaft und ein Boosterbundle Reisegefährten" width="1200" height="900" loading="lazy">
+          <div class="tu-pb"><img src="fotos/booster-und-boosterbundle.jpg" alt="Booster aus Delta-Herrschaft und ein Boosterbundle Reisegefährten" width="1200" height="900" loading="lazy"></div>
           <div><h3>Tickets werden zu Preisen</h3><p>Was wir mit den Tickets einnehmen, stecken wir wieder in Preise für euch.</p></div>
         </div>
       </div>
@@ -109,17 +113,17 @@ T_BODY = f'''<main class="tu">
         <table class="vk-tab">
           <thead><tr><th>Bei 16 Leuten</th><th>Platz</th><th>Mitspielen</th><th>Punkte</th></tr></thead>
           <tbody>
-            <tr><th>Platz 1</th><td>16</td><td>+2</td><td>18</td></tr>
-            <tr><th>Platz 2</th><td>15</td><td>+2</td><td>17</td></tr>
-            <tr><th>Platz 8</th><td>9</td><td>+2</td><td>11</td></tr>
-            <tr><th>Platz 16</th><td>1</td><td>+2</td><td>3</td></tr>
+            <tr><th>Platz 1</th><td><span data-zahl>16</span></td><td>+<span data-zahl>2</span></td><td><span data-zahl>18</span></td></tr>
+            <tr><th>Platz 2</th><td><span data-zahl>15</span></td><td>+<span data-zahl>2</span></td><td><span data-zahl>17</span></td></tr>
+            <tr><th>Platz 8</th><td><span data-zahl>9</span></td><td>+<span data-zahl>2</span></td><td><span data-zahl>11</span></td></tr>
+            <tr><th>Platz 16</th><td><span data-zahl>1</span></td><td>+<span data-zahl>2</span></td><td><span data-zahl>3</span></td></tr>
           </tbody>
         </table>
         <div class="tu-regeln">
           <h3>Deine besten 2 Turniere zählen</h3>
           <p>Größere Turniere bringen mehr Punkte, kleine weniger. Die Rangliste steht auf PlayAgainst.</p>
           <h3>Die Top 8 spielen das Finale</h3>
-          <p class="tu-top"><span class="tu-bl acht" aria-hidden="true">{"".join(f"<i>{n}</i>" for n in range(1, 9))}<i class="frei">9</i><i class="frei">10</i></span>Sagt jemand ab, rückt Platz&nbsp;9 nach, dann Platz&nbsp;10. Gespielt wird wie sonst auch: Swiss, Best of 3.</p>
+          <p class="tu-top"><span class="tu-bl acht" aria-hidden="true">{"".join(f'<i style="--i:{n - 1}"{" class=frei" if n > 8 else ""}>{n}</i>' for n in range(1, 11))}</span>Sagt jemand ab, rückt Platz&nbsp;9 nach, dann Platz&nbsp;10. Gespielt wird wie sonst auch: Swiss, Best of 3.</p>
           <p class="tu-klein">Disqualifikation: 0&nbsp;Punkte für das Turnier, je nach Fall Bann für die Season. Die Regeln ändern sich während der Season nicht.</p>
           <a class="btn btn-line" href="{PA_LIGA}" target="_blank" rel="noopener">Rangliste ansehen&nbsp;↗</a>
         </div>
@@ -146,12 +150,36 @@ T_CLIP = '''<section id="clip-sec" class="szene">
 
   '''
 
-# Kurzer Clip ohne Ton: läuft einmal, sobald er im Bild ist, und bleibt dann auf dem letzten Bild stehen
+# Bewegung: läuft nur, wenn das Gerät nicht auf weniger Bewegung gestellt ist. Ohne JavaScript steht alles sofort da.
+# Der Clip ohne Ton läuft einmal, sobald er im Bild ist, und bleibt dann auf dem letzten Bild stehen.
 T_JS = r"""(function(){
-  var v=document.getElementById('clip');
-  if(v && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    new IntersectionObserver(function(e){ if(e[0].isIntersecting){ v.currentTime=0; var p=v.play(); if(p) p.catch(function(){}); } else v.pause(); },{threshold:.6}).observe(v);
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var tu=document.querySelector('.tu'), alle=function(q){ return [].slice.call(tu.querySelectorAll(q)); };
+  tu.classList.add('an');
+  // Tisch: Karten drehen sich, wenn man sie berührt, die Würfel rollen neu
+  alle('.tk,.wf').forEach(function(e){
+    var name=e.classList.contains('wf')?'rollt':'dreht';
+    e.addEventListener('pointerenter',function(){ e.classList.add(name); });
+    e.addEventListener('animationend',function(){ e.classList.remove(name); });
+  });
+  // Fotos bauen sich aus Pixeln auf
+  alle('.tu-foto,.tu-pb').forEach(function(f){
+    var d=document.createElement('span'), h='', n=f.classList.contains('tu-pb')?64:192;
+    for(var i=0;i<n;i++) h+='<i style="transition-delay:'+Math.floor(Math.random()*16)*50+'ms"></i>';
+    d.className='tu-px'; d.setAttribute('aria-hidden','true'); d.innerHTML=h; f.appendChild(d);
+  });
+  function zaehl(e){
+    var z=+e.textContent, t0=0, d=Math.min(1100,260+z*70); e.textContent=0;
+    requestAnimationFrame(function f(t){ t0=t0||t; var k=Math.min(1,(t-t0)/d); e.textContent=Math.round(z*k); if(k<1) requestAnimationFrame(f); });
   }
+  var io=new IntersectionObserver(function(L){ L.forEach(function(x){
+    if(!x.isIntersecting) return;
+    var e=x.target; io.unobserve(e); e.classList.add('da');
+    (e.hasAttribute('data-zahl')?[e]:[].slice.call(e.querySelectorAll('[data-zahl]'))).forEach(zaehl);
+  }); },{threshold:.35});
+  alle('.tu-karte,.tu-karte li,.tu .steps li,.tu-pa,.tu-runden li,.tu-foto,.tu-pb,#punkte tbody tr,.tu-top').forEach(function(e){ io.observe(e); });
+  var v=document.getElementById('clip');
+  new IntersectionObserver(function(e){ if(e[0].isIntersecting){ v.currentTime=0; var p=v.play(); if(p) p.catch(function(){}); } else v.pause(); },{threshold:.6}).observe(v);
 })();"""
 
 page("turniere.html", "Pokémon-Turniere im Saarland: CollectorsGuild-Liga in Dillingen",

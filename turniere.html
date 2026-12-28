@@ -1107,7 +1107,7 @@ header nav a{white-space:nowrap}
 .tu-kopf h1{display:grid;gap:14px;font-weight:800;letter-spacing:-.03em;line-height:.95}
 .tu-kopf h1 em{font-style:normal;font-size:clamp(46px,7vw,90px);padding-bottom:.08em;background:linear-gradient(180deg,#d8f7a8 18%,#5fd0a6 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tu-kopf h1 span{font-size:clamp(25px,3.1vw,40px);letter-spacing:-.015em;line-height:1.08}
-.tu-tisch{display:block;width:min(1500px,112vw);max-width:none;height:auto;margin:-12px 0 0 50%;transform:translateX(-50%)}
+.tu-tisch{position:relative;width:min(1500px,112vw);aspect-ratio:1870/860;margin:-12px 0 0 50%;transform:translateX(-50%)}
 
 /* Season als Levelkarte: ein Weg mit fünf Feldern, der zum Finale ansteigt */
 #season{--sz:#241a72;background:linear-gradient(180deg,#241a72,#4338b8 70%,#5a55d6)}
@@ -1154,7 +1154,7 @@ header nav a{white-space:nowrap}
 #season{--kx:-150px;--funke:#8fa2ff}#termin{--kx:-420px}#clip-sec{--kx:-640px;--funke:#1b9a7d}#punkte{--kx:-300px}
 #termin{--sz:#e6f6ee;background:#e6f6ee;padding-bottom:clamp(124px,12vw,168px)}
 .tu-tag{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px 56px;align-items:center;margin-top:36px}
-.tu-foto{margin:0}.tu-foto img,.tu-preise img{display:block;width:100%;height:auto;object-fit:cover;border:4px solid #0c2420;box-sizing:border-box}
+.tu-foto{margin:0}.tu-foto,.tu-pb{position:relative}.tu-foto img,.tu-preise img{display:block;width:100%;height:auto;object-fit:cover;border:4px solid #0c2420;box-sizing:border-box}
 .tu-tag dl{margin:0;display:grid}
 .tu-tag dl div{padding:18px 0;border-top:4px solid #8cc9b1}.tu-tag dl div:last-child{border-bottom:4px solid #8cc9b1}
 .tu-tag dt{font-weight:800;font-size:21px}.tu-tag dd{margin:4px 0 0;font-size:18px;color:#33514a}
@@ -1203,6 +1203,68 @@ header nav a{white-space:nowrap}
 @media (max-width:480px){ #punkte .vk-tab thead th{font-size:14px} }
 .tu-kopf::before,.tu-kopf::after{display:none}
 @media (min-width:760px) and (max-width:1180px){ .tu section.szene.land{padding-bottom:350px} }
+
+/* ===== Bewegung =====
+   Spieltisch in Ebenen: Grundbild, Leuchtrahmen, Funken, Würfel und zwei Karten als Bildstreifen mit 4 x 4 Bildern.
+   Ruhebild der Karten ist das erste, Ruhebild der Würfel das letzte Bild. */
+.tu-tisch > img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tu-tisch .rahmen{opacity:0}
+.tk,.wf{position:absolute;display:block}
+.tk i,.wf{background-repeat:no-repeat;background-size:400% 400%}
+.tk i{display:block;width:100%;height:100%}
+.tk.ex{left:38.075%;top:30.930%;width:9.412%;height:29.302%}.tk.ex i{background-image:url(bilder/spieltisch-ex.webp)}
+.tk.fa{left:52.406%;top:22.093%;width:8.556%;height:26.512%}.tk.fa i{background-image:url(bilder/spieltisch-fa.webp)}
+.wf{left:51.551%;top:46.279%;width:32.941%;height:31.628%;background-image:url(bilder/spieltisch-wuerfel.webp);background-position:100% 100%;clip-path:inset(0)}
+.tu-px{position:absolute;inset:0;display:grid;grid-template-columns:repeat(16,1fr);grid-auto-rows:1fr;pointer-events:none}
+.tu-pb .tu-px{grid-template-columns:repeat(8,1fr)}
+.tu-px i{background:#e6f6ee;margin:0 -1px -1px 0;transition:opacity .01s linear}
+.da .tu-px i{opacity:0}
+@keyframes tu-dreh{0.00%{background-position:0.000% 0.000%}6.25%{background-position:33.333% 0.000%}12.50%{background-position:66.667% 0.000%}18.75%{background-position:100.000% 0.000%}25.00%{background-position:0.000% 33.333%}31.25%{background-position:33.333% 33.333%}37.50%{background-position:66.667% 33.333%}43.75%{background-position:100.000% 33.333%}50.00%{background-position:0.000% 66.667%}56.25%{background-position:33.333% 66.667%}62.50%{background-position:66.667% 66.667%}68.75%{background-position:100.000% 66.667%}75.00%{background-position:0.000% 100.000%}81.25%{background-position:33.333% 100.000%}87.50%{background-position:66.667% 100.000%}93.75%{background-position:100.000% 100.000%}100%{background-position:0 0}}
+@keyframes tu-dreh-neu{0.00%{background-position:0.000% 0.000%}6.25%{background-position:33.333% 0.000%}12.50%{background-position:66.667% 0.000%}18.75%{background-position:100.000% 0.000%}25.00%{background-position:0.000% 33.333%}31.25%{background-position:33.333% 33.333%}37.50%{background-position:66.667% 33.333%}43.75%{background-position:100.000% 33.333%}50.00%{background-position:0.000% 66.667%}56.25%{background-position:33.333% 66.667%}62.50%{background-position:66.667% 66.667%}68.75%{background-position:100.000% 66.667%}75.00%{background-position:0.000% 100.000%}81.25%{background-position:33.333% 100.000%}87.50%{background-position:66.667% 100.000%}93.75%{background-position:100.000% 100.000%}100%{background-position:0 0}}
+@keyframes tu-wurf{0.00%{background-position:0.000% 0.000%}6.25%{background-position:33.333% 0.000%}12.50%{background-position:66.667% 0.000%}18.75%{background-position:100.000% 0.000%}25.00%{background-position:0.000% 33.333%}31.25%{background-position:33.333% 33.333%}37.50%{background-position:66.667% 33.333%}43.75%{background-position:100.000% 33.333%}50.00%{background-position:0.000% 66.667%}56.25%{background-position:33.333% 66.667%}62.50%{background-position:66.667% 66.667%}68.75%{background-position:100.000% 66.667%}75.00%{background-position:0.000% 100.000%}81.25%{background-position:33.333% 100.000%}87.50%{background-position:66.667% 100.000%}93.75%{background-position:100.000% 100.000%}100%{background-position:100% 100%}}
+@keyframes tu-wurf-neu{0.00%{background-position:0.000% 0.000%}6.25%{background-position:33.333% 0.000%}12.50%{background-position:66.667% 0.000%}18.75%{background-position:100.000% 0.000%}25.00%{background-position:0.000% 33.333%}31.25%{background-position:33.333% 33.333%}37.50%{background-position:66.667% 33.333%}43.75%{background-position:100.000% 33.333%}50.00%{background-position:0.000% 66.667%}56.25%{background-position:33.333% 66.667%}62.50%{background-position:66.667% 66.667%}68.75%{background-position:100.000% 66.667%}75.00%{background-position:0.000% 100.000%}81.25%{background-position:33.333% 100.000%}87.50%{background-position:66.667% 100.000%}93.75%{background-position:100.000% 100.000%}100%{background-position:100% 100%}}
+@keyframes tu-auf{0%{opacity:0;transform:translateY(46%) scale(.35)}12%{opacity:1}72%{transform:translateY(-9%) scale(1.06)}100%{transform:none}}
+@keyframes tu-schweb{from{translate:0 3%}to{translate:0 -5%}}
+@keyframes tu-licht{0%,100%{opacity:.05}50%{opacity:.75}}
+@keyframes tu-funk{0%{opacity:.15;translate:0 2%}50%{opacity:1}100%{opacity:.15;translate:0 -3%}}
+@keyframes tu-da{from{opacity:0}to{opacity:1}}
+@keyframes tu-pop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.14)}100%{opacity:1;transform:none}}
+@keyframes tu-block{0%{opacity:0;transform:translateY(-16px)}70%{opacity:1;transform:translateY(3px)}100%{opacity:1;transform:none}}
+@keyframes tu-text{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes tu-weg{to{stroke-dashoffset:-20}}
+@keyframes tu-tausch-l{0%,38%,100%{transform:none}50%,88%{transform:translate(41px,14px)}}
+@keyframes tu-tausch-r{0%,38%,100%{transform:none}50%,88%{transform:translate(-41px,-14px)}}
+@keyframes tu-glanz{0%,60%{background-position:130% 0,0 0}100%{background-position:-60% 0,0 0}}
+@media (prefers-reduced-motion:no-preference){
+  .wf{animation:tu-da .01s .25s backwards,tu-wurf 1.15s .25s step-end backwards}
+  .tk{animation:tu-schweb 2.4s ease-in-out infinite alternate}.tk.fa{animation-duration:2.9s;animation-delay:-1.1s}
+  .tk i{animation:tu-auf .95s 1s cubic-bezier(.3,.7,.4,1) backwards,tu-dreh .95s 1s step-end backwards}.tk.fa i{animation-delay:1.35s}
+  /* die ersten Einträge bleiben stehen, sonst liefe der Auftritt danach noch einmal */
+  .tk.dreht i{animation:tu-auf .95s 1s cubic-bezier(.3,.7,.4,1) backwards,tu-dreh .95s 1s step-end backwards,tu-dreh-neu .8s step-end}.tk.fa.dreht i{animation-delay:1.35s,1.35s,0s}
+  .wf.rollt{animation:tu-da .01s .25s backwards,tu-wurf 1.15s .25s step-end backwards,tu-wurf-neu 1s step-end}
+  .tu-tisch .rahmen{animation:tu-licht 2.4s 1s ease-in-out infinite}
+  .tu-tisch .funken{animation:tu-funk 5s ease-in-out infinite}.tu-tisch .zwei{scale:-1 1;animation-duration:6.4s;animation-delay:-3s}
+  .tu-karte path:not(.da){animation:tu-weg 1.1s linear infinite}
+  .finale .tu-feld{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) 130% 0/220% 100% no-repeat,linear-gradient(var(--gold),var(--gold));animation:tu-glanz 3.6s linear infinite}
+  .handel .tu-feld img{animation:tu-tausch-l 4.6s steps(9) infinite;position:relative}.handel .tu-feld img:last-child{animation-name:tu-tausch-r}
+  /* Einblenden beim Scrollen: .an setzt das Skript, .da kommt, sobald das Teil im Bild ist */
+  .an .tu-karte svg{clip-path:inset(-30px 100% -30px -10px)}.an .tu-karte.da svg{clip-path:inset(-30px -10px -30px -10px);transition:clip-path 1.9s steps(38)}
+  .an .tu-karte li:not(.da) > *,.an .steps li:not(.da),.an .tu-runden li:not(.da) .tu-bl i,.an .tu-pa:not(.da) .tu-bl i,.an .tu-top:not(.da) i,.an #punkte tbody tr:not(.da){opacity:0}
+  .an .tu-karte li.da{--v:calc(var(--i)*.42s)}
+  .an .tu-karte li.da > .tu-feld{animation:tu-pop .45s var(--v) ease-out backwards}
+  .an .tu-karte li.finale.da > .tu-feld{animation:tu-pop .45s var(--v) ease-out backwards,tu-glanz 3.6s 2.4s linear infinite}
+  .an .tu-karte li.da > div{animation:tu-text .4s calc(var(--v) + .2s) ease-out backwards}
+  .an .tu-karte li.da > .tu-next{animation:tu-da .01s calc(var(--v) + .5s) backwards,tu-hops 1.2s steps(2) infinite}
+  .an .steps li.da{animation:tu-text .4s ease-out backwards}.an .steps li:nth-child(2n).da{animation-delay:.12s}
+  .an .tu-bl i{--v:calc(var(--i)*.09s)}
+  .an .da .tu-bl i,.an .tu-top.da i{animation:tu-block .32s var(--v) ease-out backwards}
+  .an #punkte tbody tr.da{animation:tu-text .35s ease-out backwards}
+  .tu-foto,.tu-pb{overflow:hidden}
+}
+@media (max-width:860px) and (prefers-reduced-motion:no-preference){
+  .an .tu-karte li.da{--v:0s}
+  .an .tu-karte li.da > .tu-next{animation:tu-da .01s .3s backwards}
+}
 </style>
 </head>
 <body>
@@ -1234,7 +1296,11 @@ header nav a{white-space:nowrap}
         <div class="hero-actions"><a class="btn btn-gold" href="#anmeldung">Ticket &amp; Anmeldung</a><a class="btn btn-line" href="#season">Alle Termine</a></div>
       </div>
     </div>
-    <img class="tu-tisch" src="bilder/spieltisch.webp" alt="Spieltisch mit zwei Matten, Kartenstapeln und Würfeln, zwei Karten stehen sich gegenüber" width="1870" height="860">
+    <div class="tu-tisch" role="img" aria-label="Spieltisch mit zwei Matten, Kartenstapeln und Würfeln, zwei Karten stehen sich gegenüber">
+      <img src="bilder/spieltisch-grund.webp" alt="" width="1870" height="860"><img class="rahmen" src="bilder/spieltisch-rahmen.webp" alt="" width="1870" height="860">
+      <img class="funken" src="bilder/spieltisch-funken.webp" alt="" width="1870" height="860"><img class="funken zwei" src="bilder/spieltisch-funken.webp" alt="" width="1870" height="860">
+      <span class="wf"></span><span class="tk fa"><i></i></span><span class="tk ex"><i></i></span>
+    </div>
   </div>
 
   <section id="season" class="szene land"><div class="kulisse" aria-hidden="true"></div>
@@ -1245,7 +1311,7 @@ header nav a{white-space:nowrap}
       </div>
       <div class="tu-karte">
         <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path class="da" d="M100 160H200V100H300"/><path d="M300 100H400V130H500H600V70H700H800V20H900"/></svg>
-        <ol><li class="war"><span class="tu-feld" aria-hidden="true">#1</span><div><h3>Turnier #1</h3><b>So, 27.12.2026</b><p>Gespielt mit 12 Leuten.</p></div></li><li class="next"><span class="tu-feld" aria-hidden="true">#2</span><em class="tu-next">Als Nächstes</em><div><h3>Turnier #2</h3><b>Termin folgt</b><p>Swiss, Best of 3. Punkte für die Rangliste.</p></div></li><li class="handel"><span class="tu-feld" aria-hidden="true"><img src="bilder/karte-holo.webp" alt="" width="420" height="587"><img src="bilder/karte-ex.webp" alt="" width="420" height="587"></span><div><h3>Trade Night</h3><b>Termin folgt</b><p>Kostenlos. Tauschen ja, Verkaufen nein.</p></div></li><li class=""><span class="tu-feld" aria-hidden="true">#3</span><div><h3>Turnier #3</h3><b>Termin folgt</b><p>Swiss, Best of 3. Punkte für die Rangliste.</p></div></li><li class="finale"><span class="tu-feld" aria-hidden="true">Top 8</span><div><h3>Finale</h3><b>Termin folgt</b><p>Die Top 8 der Rangliste. Swiss, Best of 3, Ticket 9&nbsp;€.</p></div></li></ol>
+        <ol><li class="war" style="--i:0"><span class="tu-feld" aria-hidden="true">#1</span><div><h3>Turnier #1</h3><b>So, 27.12.2026</b><p>Gespielt mit 12 Leuten.</p></div></li><li class="next" style="--i:1"><span class="tu-feld" aria-hidden="true">#2</span><em class="tu-next">Als Nächstes</em><div><h3>Turnier #2</h3><b>Termin folgt</b><p>Swiss, Best of 3. Punkte für die Rangliste.</p></div></li><li class="handel" style="--i:2"><span class="tu-feld" aria-hidden="true"><img src="bilder/karte-holo.webp" alt="" width="420" height="587"><img src="bilder/karte-ex.webp" alt="" width="420" height="587"></span><div><h3>Trade Night</h3><b>Termin folgt</b><p>Kostenlos. Tauschen ja, Verkaufen nein.</p></div></li><li class="" style="--i:3"><span class="tu-feld" aria-hidden="true">#3</span><div><h3>Turnier #3</h3><b>Termin folgt</b><p>Swiss, Best of 3. Punkte für die Rangliste.</p></div></li><li class="finale" style="--i:4"><span class="tu-feld" aria-hidden="true">Top 8</span><div><h3>Finale</h3><b>Termin folgt</b><p>Die Top 8 der Rangliste. Swiss, Best of 3, Ticket 9&nbsp;€.</p></div></li></ol>
       </div>
     </div>
   </section>
@@ -1267,8 +1333,8 @@ header nav a{white-space:nowrap}
         <span class="tu-pa-kopf"><span>PlayAgainst</span><span>Beendet</span></span>
         <h3>Turnier #1</h3>
         <p>Sonntag, <span class="nb">27. Dezember 2026</span>, 14&nbsp;Uhr<br>Trading Card Cave, Dillingen</p>
-        <p class="tu-voll"><b>12</b> von 16 Plätzen belegt</p>
-        <span class="tu-bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="frei"></i><i class="frei"></i><i class="frei"></i><i class="frei"></i></span>
+        <p class="tu-voll"><b data-zahl>12</b> von 16 Plätzen belegt</p>
+        <span class="tu-bl" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12" class=frei></i><i style="--i:13" class=frei></i><i style="--i:14" class=frei></i><i style="--i:15" class=frei></i></span>
         <a class="btn btn-line" href="https://playagainst.xyz/e/collectors-guild/2026-12-27" target="_blank" rel="noopener">Ergebnisse ansehen&nbsp;↗</a>
       </div>
     </div>
@@ -1290,14 +1356,14 @@ header nav a{white-space:nowrap}
         <div>
           <h3>Wie viele Runden?</h3>
           <ul class="tu-runden">
-            <li><span>4 bis 8 Leute</span><span class="tu-bl" aria-hidden="true"><i></i><i></i><i></i></span><b>3 Runden</b></li>
-            <li><span>9 bis 12 Leute</span><span class="tu-bl" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>4 Runden</b></li>
-            <li><span>13 bis 16 Leute</span><span class="tu-bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>5 Runden</b></li>
+            <li><span>4 bis 8 Leute</span><span class="tu-bl" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span><b>3 Runden</b></li>
+            <li><span>9 bis 12 Leute</span><span class="tu-bl" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span><b>4 Runden</b></li>
+            <li><span>13 bis 16 Leute</span><span class="tu-bl" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span><b>5 Runden</b></li>
           </ul>
           <p>Unter 4 Anmeldungen wird abgesagt und das Ticket erstattet.</p>
         </div>
         <div class="tu-preise">
-          <img src="fotos/booster-und-boosterbundle.jpg" alt="Booster aus Delta-Herrschaft und ein Boosterbundle Reisegefährten" width="1200" height="900" loading="lazy">
+          <div class="tu-pb"><img src="fotos/booster-und-boosterbundle.jpg" alt="Booster aus Delta-Herrschaft und ein Boosterbundle Reisegefährten" width="1200" height="900" loading="lazy"></div>
           <div><h3>Tickets werden zu Preisen</h3><p>Was wir mit den Tickets einnehmen, stecken wir wieder in Preise für euch.</p></div>
         </div>
       </div>
@@ -1323,17 +1389,17 @@ header nav a{white-space:nowrap}
         <table class="vk-tab">
           <thead><tr><th>Bei 16 Leuten</th><th>Platz</th><th>Mitspielen</th><th>Punkte</th></tr></thead>
           <tbody>
-            <tr><th>Platz 1</th><td>16</td><td>+2</td><td>18</td></tr>
-            <tr><th>Platz 2</th><td>15</td><td>+2</td><td>17</td></tr>
-            <tr><th>Platz 8</th><td>9</td><td>+2</td><td>11</td></tr>
-            <tr><th>Platz 16</th><td>1</td><td>+2</td><td>3</td></tr>
+            <tr><th>Platz 1</th><td><span data-zahl>16</span></td><td>+<span data-zahl>2</span></td><td><span data-zahl>18</span></td></tr>
+            <tr><th>Platz 2</th><td><span data-zahl>15</span></td><td>+<span data-zahl>2</span></td><td><span data-zahl>17</span></td></tr>
+            <tr><th>Platz 8</th><td><span data-zahl>9</span></td><td>+<span data-zahl>2</span></td><td><span data-zahl>11</span></td></tr>
+            <tr><th>Platz 16</th><td><span data-zahl>1</span></td><td>+<span data-zahl>2</span></td><td><span data-zahl>3</span></td></tr>
           </tbody>
         </table>
         <div class="tu-regeln">
           <h3>Deine besten 2 Turniere zählen</h3>
           <p>Größere Turniere bringen mehr Punkte, kleine weniger. Die Rangliste steht auf PlayAgainst.</p>
           <h3>Die Top 8 spielen das Finale</h3>
-          <p class="tu-top"><span class="tu-bl acht" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i class="frei">9</i><i class="frei">10</i></span>Sagt jemand ab, rückt Platz&nbsp;9 nach, dann Platz&nbsp;10. Gespielt wird wie sonst auch: Swiss, Best of 3.</p>
+          <p class="tu-top"><span class="tu-bl acht" aria-hidden="true"><i style="--i:0">1</i><i style="--i:1">2</i><i style="--i:2">3</i><i style="--i:3">4</i><i style="--i:4">5</i><i style="--i:5">6</i><i style="--i:6">7</i><i style="--i:7">8</i><i style="--i:8" class=frei>9</i><i style="--i:9" class=frei>10</i></span>Sagt jemand ab, rückt Platz&nbsp;9 nach, dann Platz&nbsp;10. Gespielt wird wie sonst auch: Swiss, Best of 3.</p>
           <p class="tu-klein">Disqualifikation: 0&nbsp;Punkte für das Turnier, je nach Fall Bann für die Season. Die Regeln ändern sich während der Season nicht.</p>
           <a class="btn btn-line" href="https://playagainst.xyz/e/collectors-guild" target="_blank" rel="noopener">Rangliste ansehen&nbsp;↗</a>
         </div>
@@ -1376,10 +1442,33 @@ header nav a{white-space:nowrap}
   </div>
 </footer>
 <script>(function(){
-  var v=document.getElementById('clip');
-  if(v && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    new IntersectionObserver(function(e){ if(e[0].isIntersecting){ v.currentTime=0; var p=v.play(); if(p) p.catch(function(){}); } else v.pause(); },{threshold:.6}).observe(v);
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var tu=document.querySelector('.tu'), alle=function(q){ return [].slice.call(tu.querySelectorAll(q)); };
+  tu.classList.add('an');
+  // Tisch: Karten drehen sich, wenn man sie berührt, die Würfel rollen neu
+  alle('.tk,.wf').forEach(function(e){
+    var name=e.classList.contains('wf')?'rollt':'dreht';
+    e.addEventListener('pointerenter',function(){ e.classList.add(name); });
+    e.addEventListener('animationend',function(){ e.classList.remove(name); });
+  });
+  // Fotos bauen sich aus Pixeln auf
+  alle('.tu-foto,.tu-pb').forEach(function(f){
+    var d=document.createElement('span'), h='', n=f.classList.contains('tu-pb')?64:192;
+    for(var i=0;i<n;i++) h+='<i style="transition-delay:'+Math.floor(Math.random()*16)*50+'ms"></i>';
+    d.className='tu-px'; d.setAttribute('aria-hidden','true'); d.innerHTML=h; f.appendChild(d);
+  });
+  function zaehl(e){
+    var z=+e.textContent, t0=0, d=Math.min(1100,260+z*70); e.textContent=0;
+    requestAnimationFrame(function f(t){ t0=t0||t; var k=Math.min(1,(t-t0)/d); e.textContent=Math.round(z*k); if(k<1) requestAnimationFrame(f); });
   }
+  var io=new IntersectionObserver(function(L){ L.forEach(function(x){
+    if(!x.isIntersecting) return;
+    var e=x.target; io.unobserve(e); e.classList.add('da');
+    (e.hasAttribute('data-zahl')?[e]:[].slice.call(e.querySelectorAll('[data-zahl]'))).forEach(zaehl);
+  }); },{threshold:.35});
+  alle('.tu-karte,.tu-karte li,.tu .steps li,.tu-pa,.tu-runden li,.tu-foto,.tu-pb,#punkte tbody tr,.tu-top').forEach(function(e){ io.observe(e); });
+  var v=document.getElementById('clip');
+  new IntersectionObserver(function(e){ if(e[0].isIntersecting){ v.currentTime=0; var p=v.play(); if(p) p.catch(function(){}); } else v.pause(); },{threshold:.6}).observe(v);
 })();</script>
 </body>
 </html>

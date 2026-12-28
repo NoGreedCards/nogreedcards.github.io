@@ -8,7 +8,7 @@ Alle Seiten im Hauptordner werden aus diesen Dateien erzeugt:
 - `prices.js`: Ankaufpreise je Karte nach Kategorie (seit 22.12.2026)
 - `datenschutz.html`: Text der Datenschutzerklärung
 - `glass.css`: Glas-Optik (Kopfzeile, Karten, Knöpfe, Farbflächen), wird an das CSS aller Ankaufseiten angehängt
-- `turniere.py` und `turniere.css`: Turnierseite. Termine und Stand der Season stehen oben in `SEASON`. Das Bild `bilder/spieltisch.webp` kommt aus `quelle-bilder/spieltisch.js`.
+- `turniere.py` und `turniere.css`: Turnierseite. Termine und Stand der Season stehen oben in `SEASON`. Die Ebenen `bilder/spieltisch-*.webp` kommen aus `quelle-bilder/spieltisch.js` und `spieltisch-ebenen.js`.
 - `build.py`: Unterseiten (Ankauf, Danke, Versand, Ablauf, Impressum, Datenschutz) und gemeinsames Design
 - `seiten.py`: Seiten für die Google-Suche (Saarland, Einzelkarten, Ratgeber). `ABHOLORTE` oben nennt die Beispielorte.
 
