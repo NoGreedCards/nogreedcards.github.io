@@ -378,7 +378,6 @@ CSS = BASE_CSS.replace("--green:#39ff8c;", "--green:#39ff8c;\n  --warn:#e8896b; 
 FONT_CSS = """
 @font-face{font-family:"Rubik";font-style:normal;font-display:swap;font-weight:300 900;src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2")}
 """
-FONT_CSS_TURNIERE, FONTS_TURNIERE = FONT_CSS, '<link rel="preload" href="fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'  # Turnierseite bleibt bei Rubik
 FONT_CSS = """
 @font-face{font-family:"Exo 2";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/exo-2-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"Jersey 15";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/jersey-15-latin-400-normal.woff2) format("woff2")}
@@ -528,7 +527,7 @@ def buehne(klasse="b3d", mengen=(1000, 1000, 10, 2)):
                 f'<img class="fk" src="bilder/karte-{karte}.webp" alt="" width="420" height="587"><div class="tm"><img src="bilder/turm-{k}.webp" alt="" width="{w0}" height="{h0}"></div></div>')
     return aus + '</div>'
 
-def page(name, title, desc, cur, body, script="", jsonld="", noindex=False):
+def page(name, title, desc, cur, body, script="", jsonld="", noindex=False, bild="vorschau.jpg", css=""):
     body = body.replace("__BUEHNE__", buehne())
     if name == "bulk-wert.html":
         body = body.replace('<div class="wrap page-hero">', '<div class="wrap page-hero mit-bild">' + buehne("ph-bild b3d", (8000, 1500, 120, 30)))
@@ -544,8 +543,8 @@ def page(name, title, desc, cur, body, script="", jsonld="", noindex=False):
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b0410">
-{meta_tags(name, title, desc, jsonld, noindex)}{FONTS}
-<style>{FONT_CSS}{CSS}</style>
+{meta_tags(name, title, desc, jsonld, noindex, bild)}{FONTS}
+<style>{FONT_CSS}{CSS}{css}</style>
 '''
     content = ORBS + typo(f"{header(cur)}\n{body}\n{FOOTER}\n") + (f"<script>{script}</script>\n" if script else "")
     full = ('<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
